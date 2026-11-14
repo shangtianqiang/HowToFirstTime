@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-01 坐飞机 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-01 坐飞机 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：接到「航空客服」退改签理赔电话，屏幕共享后被划走 180 余万元</a><a href="#sec-1">案例 2：行李架上的锂电池自燃，CA139 航班起火备降浦东</a><a href="#sec-2">案例 3：「八折代购机票」先给真凭证再取消订单，6 人共被骗 3 万余元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自深圳市公安局官方通报、每日经济新闻和天津日报（检察机关供稿）报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9D%90%E9%A3%9E%E6%9C%BA.html">A-01 第一次坐飞机</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：接到「航空客服」退改签理赔电话，屏幕共享后被划走 180 余万元</h2>
+<ul>
+<li>来源：<a href="https://ga.sz.gov.cn/JMHD/YWZSK/XJGL_ZS/content/post_11449006.html">深圳市公安局防范机票「退改签」诈骗典型案例（2024-07）</a></li>
+</ul>
+<p><strong>经过</strong>：受害人购票几天后接到自称「航空客服」的电话，称飞机故障导致航班延误，可以领取理赔款。对方准确报出其姓名和航班信息，还引导他访问了一个假冒的「中国民航」网页，页面做得像模像样。随后受害人被诱导下载视频会议软件、开启屏幕共享，并按对方要求扫码「开通支付宝服务」、绑定银行卡、输入对方提供的验证码。资金随即被转走，共损失 180 余万元。深圳公安在通报中把套路拆成三步：非法获取航班信息冒充客服、以理赔为饵装 APP、屏幕共享骗验证码。</p>
+<p><strong>哪一步走错</strong>：第一错是把「对方能报出我的航班信息」当成了官方证明，不知道购票信息早已在黑市流通。第二错是按陌生人指引下载软件、开启屏幕共享——屏幕开着，银行卡号和验证码等于当面念给骗子听。第三错是没有挂断电话，通过航司官方 App 或客服电话回拨核实一次，哪怕只要一分钟。</p>
+<p><strong>正确做法</strong>：买票只走航司官网、官方 App 或正规票务平台（对应正文 1.1「买票与退改」），航班动态只看航司通知和机场大屏，不信来电里的「延误理赔」。不点不明链接、不装来历不明的 APP、绝不开屏幕共享，验证码谁都不给。涉及退改签，先挂断，用官网公布的客服电话回拨核实。</p>
+<p><strong>结果</strong>：钱款转入骗子账户，受害人损失 180 余万元。深圳公安借此案提醒：正规渠道购票、官方渠道核实航班，是挡住这类骗子的第一道门。</p>
+<h2 id="sec-1">案例 2：行李架上的锂电池自燃，CA139 航班起火备降浦东</h2>
+<ul>
+<li>来源：<a href="https://news.qq.com/rain/a/20251018A04F4700">每日经济新闻：国航 CA139 航班旅客手提行李内锂电池自燃备降（2025-10-18）</a></li>
+</ul>
+<p><strong>经过</strong>：2025 年 10 月 18 日，国航由杭州飞往仁川的 CA139 航班起飞后不久，行李架上一名旅客手提行李内的锂电池自燃，客舱行李架出现明火和烟雾。机组按程序立即处置，火情被扑灭，机上人员没有受伤。为确保安全，航班备降上海浦东机场，国航随后调配另一架飞机继续执飞。起火点就在头顶行李架里，离旅客头顶只有几十厘米。</p>
+<p><strong>哪一步走错</strong>：旅客把锂电池放进了手提行李整体塞上行李架，没有按安全提示对电池做独立包装、电极保护——锂电池受挤压、碰撞后内部易短路，鼓包、冒烟到起火可能就在几分钟内。放在行李堆里，冒烟初期很难第一时间被发现。机上自燃不是小事：这个航班的原定目的地是韩国，全机旅客都因这块电池改变了行程。</p>
+<p><strong>正确做法</strong>：对应正文 1.2 与 Q3：充电宝只能随身携带、不能托运，单块额定能量不超过 100Wh、标识清楚，100–160Wh 要提前经航司批准，超过 160Wh 不能带；2025 年 6 月 28 日起境内航班还禁带无 3C 标识、标识不清和被召回批次的充电宝。备用电池独立包装，避免和钥匙、硬币挤在一起。上飞机前确认设备电源关闭。</p>
+<p><strong>结果</strong>：航班安全备降浦东，无人受伤，但行程被严重打乱。国航事后向旅客通报了处置情况——一块来路不明的锂电池，代价是一整班国际航班的改航。</p>
+<h2 id="sec-2">案例 3：「八折代购机票」先给真凭证再取消订单，6 人共被骗 3 万余元</h2>
+<ul>
+<li>来源：<a href="https://tj.sina.cn/news/2026-06-05/detail-iniaeqha3869621.d.html">天津日报（天津市和平区人民检察院供稿）：王某低价代购机票诈骗获刑</a></li>
+</ul>
+<p><strong>经过</strong>：王某在二手交易平台发布「八折代购机票」的信息。买家上钩后，他先真的用买家信息订好机票，把订票凭证发给对方看；买家确认后付款，他立刻取消订单、退回票款，购票款留在了自己手里。他还主动要求买家跳过平台、私下转账，省下「平台费」。事发后他拉黑了所有被害人，共骗取李先生等 6 人，获利 3 万余元。天津市和平区人民检察院审查后提起公诉。</p>
+<p><strong>哪一步走错</strong>：被害人看到一张「订票凭证」截图就认定出票成功，不知道订单随时可以取消、凭证不等于机票。更关键的一步是同意脱离平台私下转账——平台担保一断，付款记录、申诉渠道全都没有了。低价是饵，「先给甜头再下手」是这套骗术的全部骨架。</p>
+<p><strong>正确做法</strong>：对应正文 1.1「买票与退改」：只在航司官网、官方 App 或正规票务平台下单，交易全程留在平台内。看到明显低于市场价的「内部票」「代订票」，先当成风险信号。付款前把退改规则页看完，出票以航司官方渠道可查为准，不以对方截图为准。</p>
+<p><strong>结果</strong>：法院以诈骗罪判处王某有期徒刑一年，并处罚金 3 万元。检察官提醒：买机票认正规渠道，别为省折扣跳过平台直接转账。</p>
+<hr>
+<p>以上案例对应正文的三条主线：退改签只认官方渠道、锂电池上机前看清 Wh 数和 3C 标识、买票不脱离平台私下转账。赶飞机的路上，谁替你「着想」得越周到，越要先想他图什么。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>公积金账户从开户到提取的全周期详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">公积金账户从开户到提取的全周期详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">账户与缴存：钱是怎么进来的</a><a href="#sec-1">提取：五种情形与材料对照</a><a href="#sec-2">提取与贷款的取舍：余额倍数法</a><a href="#sec-3">贷款资格与流程</a><a href="#sec-4">存量贷款的利率自动调整</a><a href="#sec-5">断缴、跳槽与跨城转移</a><a href="#sec-6">特殊情形的处理入口</a><a href="#sec-7">一张全年日历</a><a href="#sec-8">五种提取情形的材料对照详解</a><a href="#sec-9">组合贷与提前还款详解</a><a href="#sec-10">结息与账户管理</a><a href="#sec-11">五种提取情形的材料对照详解</a><a href="#sec-12">组合贷与提前还款详解</a><a href="#sec-13">结息与账户管理</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-13-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8F%90%E5%8F%96%E5%85%AC%E7%A7%AF%E9%87%91%E4%B8%8E%E5%8A%9E%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%B7%E6%AC%BE.html">G-13 第一次提取公积金与办公积金贷款</a> 的专题长文，按「账户建立 → 缴存与结息 → 提取 → 贷款 → 跨城转移」的全周期展开。数字口径全部出自正文；各城市提取情形与额度差异大，以当地公积金中心最新公告为准。</p>
+</blockquote>
+<h2 id="sec-0">账户与缴存：钱是怎么进来的</h2>
+<p>正文开篇口径：单位和你按同一比例缴，全部进你的个人账户。职工入职当月由单位开户，离职后单位停缴、账户转为封存状态（正文 1.1）。</p>
+<p>每年 6 月 30 日结息，按央行规定的一年期定期存款基准利率计息，利息也归个人（正文 Q1）。查账户用当地公积金 App、小程序或支付宝/微信城市服务（正文 30 秒速查）。</p>
+<h2 id="sec-1">提取：五种情形与材料对照</h2>
+<p>正文 1.2 按用途列出材料，整理成对照表：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>材料</th>
+<th>关键时限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>租房提取</td>
+<td>身份证、租赁合同，部分城市要备案回执或发票</td>
+<td>每城市有额度和频次限制</td>
+</tr>
+<tr>
+<td>购房提取</td>
+<td>购房合同或不动产权证书、发票或契税凭证、银行卡</td>
+<td>合同生效或拿证后 1 年内办，同一套房通常只提一次</td>
+</tr>
+<tr>
+<td>偿还房贷提取</td>
+<td>贷款合同、还款流水</td>
+<td>不受购房提取 1 年时限限制</td>
+</tr>
+<tr>
+<td>离职销户提取</td>
+<td>身份证、离职证明</td>
+<td>多数城市要求封存满 6 个月未再缴存</td>
+</tr>
+<tr>
+<td>退休销户提取</td>
+<td>身份证、退休证明</td>
+<td>可全额取出并销户</td>
+</tr>
+</tbody></table></div>
+<p>渠道：线上（当地公积金 App、小程序、政务服务平台，一般当天到几个工作日到账）或线下大厅（正文 2.1、2.2）。公积金业务不收费，遇到收费的要警惕（正文费用表）。</p>
+<h2 id="sec-2">提取与贷款的取舍：余额倍数法</h2>
+<p>正文 Q4 与避坑的口径：常见算法是账户余额乘以倍数（各地 10–40 倍不等），再和最高限额、还贷能力、贷款成数取低。例：余额 2 万、当地 20 倍、上限 60 万，可贷 40 万。</p>
+<p>由此推出的两条决策规则（正文避坑）：</p>
+<ol>
+<li>计划贷款买房的，先试算贷款额度，再决定提多少——提空余额会让贷款额度大幅缩水。</li>
+<li>购房提取有时限（合同生效或拿证后 1 年内），错过就改走还贷提取——两种提取不是互斥关系，按人生阶段排好顺序。</li>
+</ol>
+<h2 id="sec-3">贷款资格与流程</h2>
+<p>资格自查四项（正文 1.3）：连续足额缴存满 6 个月以上（以当地为准）；申请时账户处于缴存状态；无未结清公积金贷款（全国联网可查）；征信无逾期。</p>
+<p>四步流程（正文 2.3）：额度试算 → 提交申请（身份证、户口簿、购房合同、首付凭证、征信授权）→ 审批签约并办抵押 → 抵押落实后放款，次月起月供。全流程 2–6 周（正文费用表），组合贷偏慢。</p>
+<p>利率口径（正文 30 秒速查与 Q6）：2025 年 5 月 8 日起首套 5 年以上 2.6%，显著低于同期商业房贷，几十万贷款总利息差以万计。</p>
+<h2 id="sec-4">存量贷款的利率自动调整</h2>
+<p>正文 Q7 的口径：2025 年 5 月 8 日利率下调后，此前发放的未结清贷款自 2026 年 1 月 1 日起自动按新利率执行，不需要自己申请。存量贷款人每年 1 月核对一次还款计划表即可。</p>
+<h2 id="sec-5">断缴、跳槽与跨城转移</h2>
+<ul>
+<li><strong>断缴</strong>：正文 Q5 与避坑的口径——连续足额缴存月数断一次就清零重算；跳槽前问清新旧单位的衔接。</li>
+<li><strong>跨城</strong>：正文 Q9 的口径——通过全国住房公积金小程序或当地中心申请转移接续，余额转到新城市，缴存年限累计计算，不影响贷款资格。</li>
+<li><strong>销户的取舍</strong>：正文避坑「离职销户一时冲动」——销户提取后重新缴存从头计算年限，未来一两年要贷款的别急着销户。</li>
+</ul>
+<h2 id="sec-6">特殊情形的处理入口</h2>
+<p>正文 5 的五类情形对应入口：单位没缴——向公积金中心投诉责令补缴、拨 12329；夫妻合并贷——提供婚姻证明合并计算；异地贷款——先确认购房城市支持、缴存证明在全国小程序开具；提取或贷款被拒——看驳回原因补正重报，仍不行的 12329 申诉。</p>
+<h2 id="sec-7">一张全年日历</h2>
+<ol>
+<li><strong>每月</strong>：确认单位正常缴存（正文 1.1 查缴存状态）。</li>
+<li><strong>每年 6 月 30 日</strong>：结息日，核对利息入账（正文 Q1）。</li>
+<li><strong>租房族</strong>：按当地频次规则按月或按季提取（正文 Q2）。</li>
+<li><strong>计划买房</strong>：先试算额度再决定提取（正文避坑第一条）。</li>
+<li><strong>换城市</strong>：办转移接续，年限累计（正文 Q9）。</li>
+</ol>
+<h2 id="sec-8">五种提取情形的材料对照详解</h2>
+<p>正文 1.2 的清单展开成对照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>核心材料</th>
+<th>关键条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>租房提取</td>
+<td>身份证、租赁合同（部分城市要备案回执或发票）</td>
+<td>额度频次按城市</td>
+</tr>
+<tr>
+<td>购房提取</td>
+<td>购房合同或不动产权证书、发票或契税凭证、银行卡</td>
+<td>1 年内办，同一套房通常只提一次</td>
+</tr>
+<tr>
+<td>偿还房贷提取</td>
+<td>贷款合同、还款流水</td>
+<td>不受购房 1 年时限限制</td>
+</tr>
+<tr>
+<td>离职销户提取</td>
+<td>身份证、离职证明</td>
+<td>多数城市封存满 6 个月未再缴存</td>
+</tr>
+<tr>
+<td>退休销户提取</td>
+<td>身份证、退休证明</td>
+<td>全额取出并销户</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-9">组合贷与提前还款详解</h2>
+<p>正文 2.4 的组合贷口径：公积金贷款满额度后，缺口部分同时向同一家银行申请商业贷款，两笔一起审批、一起抵押；放款比纯商贷慢，有的卖家不接受——签约前确认。</p>
+<p>正文 Q12 的提前还款口径：公积金贷款利率低，通常是最便宜的负债，提前还款优先级一般排在商贷和高息负债之后；部分城市对提前还款有次数或金额限制，以合同为准。</p>
+<h2 id="sec-10">结息与账户管理</h2>
+<p>正文 Q1 的口径：每年 6 月 30 日结息，按央行一年期定期存款基准利率计息，利息归个人。正文避坑的账户纪律：不把余额提空（影响贷款额度）、不找「代提」中介（骗提记入信用记录）、不冲动销户（年限清零）、跳槽前问清衔接（连续缴存月数清零重算）。</p>
+<h2 id="sec-11">五种提取情形的材料对照详解</h2>
+<p>正文 1.2 的清单展开成对照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>核心材料</th>
+<th>关键条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>租房提取</td>
+<td>身份证、租赁合同（部分城市要备案回执或发票）</td>
+<td>额度频次按城市</td>
+</tr>
+<tr>
+<td>购房提取</td>
+<td>购房合同或不动产权证书、发票或契税凭证、银行卡</td>
+<td>1 年内办，同一套房通常只提一次</td>
+</tr>
+<tr>
+<td>偿还房贷提取</td>
+<td>贷款合同、还款流水</td>
+<td>不受购房 1 年时限限制</td>
+</tr>
+<tr>
+<td>离职销户提取</td>
+<td>身份证、离职证明</td>
+<td>多数城市要求封存满 6 个月未再缴存</td>
+</tr>
+<tr>
+<td>退休销户提取</td>
+<td>身份证、退休证明</td>
+<td>全额取出并销户</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-12">组合贷与提前还款详解</h2>
+<p>正文 2.4 的组合贷口径：公积金贷款满额度后，缺口部分同时向同一家银行申请商业贷款，两笔一起审批、一起抵押；放款比纯商贷慢，有的卖家不接受——签约前确认。</p>
+<p>正文 Q12 的提前还款口径：公积金贷款利率低，通常是最便宜的负债，提前还款优先级一般排在商贷和高息负债之后；部分城市对提前还款有次数或金额限制，以合同为准。</p>
+<h2 id="sec-13">结息与账户管理</h2>
+<p>正文 Q1 的口径：每年 6 月 30 日结息，按央行一年期定期存款基准利率计息，利息归个人。正文避坑的账户纪律：不把余额提空（影响贷款额度）、不找「代提」中介（骗提记入信用记录）、不冲动销户（年限清零）、跳槽前问清衔接（连续缴存月数清零重算）。</p>
+<p><a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-13-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8F%90%E5%8F%96%E5%85%AC%E7%A7%AF%E9%87%91%E4%B8%8E%E5%8A%9E%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%B7%E6%AC%BE.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>劳动仲裁证据准备详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">劳动仲裁证据准备详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">全流程时间轴</a><a href="#sec-1">证据清单：七类材料的收集要点</a><a href="#sec-2">仲裁申请书怎么写</a><a href="#sec-3">管辖与费用</a><a href="#sec-4">一裁终局：单位和劳动者的不对称保护</a><a href="#sec-5">保全与执行：打赢只是第一步</a><a href="#sec-6">特殊情形的处理入口</a><a href="#sec-7">一张提交前的自查表</a><a href="#sec-8">一裁终局与起诉窗口详解</a><a href="#sec-9">财产保全与强制执行详解</a><a href="#sec-10">一裁终局与起诉窗口详解</a><a href="#sec-11">财产保全与强制执行详解</a><a href="#sec-12">一裁终局与起诉窗口详解</a><a href="#sec-13">财产保全与强制执行详解</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%B3%E5%8A%A8%E4%BB%B2%E8%A3%81%E6%89%93%E5%AE%98%E5%8F%B8.html">G-10 第一次劳动仲裁/打官司</a> 的专题长文，把仲裁全流程按时间轴展开，重点讲证据怎么收、申请书怎么写、每一步的时限。数字口径出自正文所引《劳动争议调解仲裁法》及办案规则。</p>
+</blockquote>
+<h2 id="sec-0">全流程时间轴</h2>
+<p>正文 30 秒速查与 2 的口径串起来就是一张时间表：</p>
+<ol>
+<li>知道权利被侵害起 <strong>1 年内</strong>申请仲裁（欠薪在劳动关系存续期间不受 1 年限制，正文 Q2）。</li>
+<li>仲裁委 <strong>5 日内</strong>决定是否受理（正文 2.2）。</li>
+<li>受理后向双方送达开庭通知，确定开庭时间。</li>
+<li>开庭：陈述、质证（正文 2.3）。</li>
+<li><strong>45 日内</strong>作出裁决，复杂可延长 <strong>15 日</strong>（正文 2.4）。</li>
+<li>收到裁决书 <strong>15 日内</strong>不服可向法院起诉（正文 2.5）；一裁终局案件单位不能起诉、劳动者仍可起诉（正文 Q6）。</li>
+<li>单位不履行裁决，向法院申请强制执行（正文 2.5）。</li>
+</ol>
+<h2 id="sec-1">证据清单：七类材料的收集要点</h2>
+<p>正文 1.2 列了七类证据。逐类说收集要点：</p>
+<ol>
+<li><strong>劳动合同</strong>：原件为主；没有合同的，这条空着，用下面的证据链证明劳动关系（正文 Q3）。</li>
+<li><strong>工资条、银行流水</strong>：银行流水要去银行打印盖章版，截图效力弱。</li>
+<li><strong>考勤记录</strong>：纸质打卡表拍照、电子考勤录屏，保留原始载体（正文避坑「聊天记录要原始载体」）。</li>
+<li><strong>工作群聊天记录</strong>：不要只截屏，保留手机原始记录，必要时当庭出示。</li>
+<li><strong>邮件、工作成果</strong>：能体现你参与工作的客观痕迹。</li>
+<li><strong>解除通知、录音</strong>：解除通知要书面；只有口头辞退的，录音开头先说明时间、人物、场合。</li>
+<li><strong>工牌、工服、门禁记录</strong>：证明劳动关系存在的事实凭证。</li>
+</ol>
+<p>正文 Q3 的口径：没有劳动合同也能仲裁——工资流水、工作群、工牌、考勤记录可以证明劳动关系。</p>
+<h2 id="sec-2">仲裁申请书怎么写</h2>
+<p>正文 1.3 的四个部分展开：</p>
+<ol>
+<li><strong>申请人信息</strong>：姓名、身份证号、住址、电话。</li>
+<li><strong>被申请人信息</strong>：单位全称（以营业执照或工商信息为准）、地址、法定代表人。</li>
+<li><strong>仲裁请求</strong>：每一项写金额和计算方式——例如「支付 X 年 X 月至 X 月拖欠工资 X 元」而不是「要回工资」。</li>
+<li><strong>事实与理由</strong>：按时间顺序写入职时间、岗位、争议经过；证据清单逐份列名称、页数、证明目的。</li>
+</ol>
+<p>正文避坑「诉求写不清，金额和计算方式要具体」——这一条直接决定仲裁请求能不能被支持。</p>
+<h2 id="sec-3">管辖与费用</h2>
+<ul>
+<li><strong>管辖</strong>（正文 Q4）：劳动合同履行地或用人单位所在地的劳动人事争议仲裁委员会，两地都可以申请时选方便出庭的。</li>
+<li><strong>费用</strong>（正文 Q1、6）：劳动仲裁不收费；不服裁决起诉到法院，劳动争议案件受理费 10 元；律师费几千到几万元，可选；经济困难的可申请法律援助，拨 12348（正文 Q8）。</li>
+</ul>
+<h2 id="sec-4">一裁终局：单位和劳动者的不对称保护</h2>
+<p>正文 Q6 的口径：追索劳动报酬、工伤医疗费、经济补偿或赔偿金不超过当地月最低工资 12 个月金额的争议，以及工作时间、休息休假、社会保险等标准争议，裁决对单位终局——单位不能起诉，但可申请撤销；劳动者不服仍可在 15 日内起诉。</p>
+<p>理解这个不对称：法律对劳动者的救济更宽，别因为「单位说不能告」就放弃起诉权。</p>
+<h2 id="sec-5">保全与执行：打赢只是第一步</h2>
+<p>正文 Q9 与 Q10 的口径：单位有转移财产迹象的，申请财产保全（提供担保）；裁决生效后单位不履行的，向法院申请强制执行，提供单位财产线索。</p>
+<p>正文避坑「不申请保全，赢了拿不到钱」——在仲裁阶段就盯紧对方的经营状态，注销、跑路的征兆越早发现越好（正文 5：单位注销的，将股东或清算义务人列为被申请人）。</p>
+<h2 id="sec-6">特殊情形的处理入口</h2>
+<p>正文 5 的口径汇总：工伤的先认定工伤再做劳动能力鉴定再仲裁待遇；群体欠薪联合申请推选代表并向劳动监察投诉；被威胁的报警留证；经济困难的申请法律援助。</p>
+<h2 id="sec-7">一张提交前的自查表</h2>
+<ol>
+<li>时效：1 年内了吗？欠薪类确认劳动关系是否存续。</li>
+<li>证据：七类材料齐了几类？原始载体还在吗？</li>
+<li>诉求：每项有金额和计算方式吗？</li>
+<li>管辖：选履行地还是单位所在地？</li>
+<li>保全：单位有转移财产迹象吗？</li>
+<li>裁决后：15 日起诉窗口记住了吗？</li>
+</ol>
+<h2 id="sec-8">一裁终局与起诉窗口详解</h2>
+<p>正文 Q6 的口径展开：两类争议对单位终局——追索劳动报酬、工伤医疗费、经济补偿或赔偿金不超过当地月最低工资标准 12 个月金额的争议；工作时间、休息休假、社会保险等标准争议。</p>
+<p>不对称的两种救济（正文 Q7）：劳动者不服裁决可在收到裁决书 15 日内向法院起诉；单位对终局裁决不能起诉，但可以申请撤销裁决。避坑「放弃起诉，不服裁决要及时起诉」说的就是这个 15 日窗口。</p>
+<h2 id="sec-9">财产保全与强制执行详解</h2>
+<p>正文 Q9 与 Q10 的口径展开：单位有转移财产迹象的，在仲裁阶段申请财产保全、提供担保；裁决生效后单位不履行的，向法院申请强制执行并提供单位财产线索（账户、车辆、应收款）。</p>
+<p>正文 5 的配套口径：单位注销的，将股东或清算义务人列为被申请人；群体欠薪的联合申请、推选代表，并向劳动监察投诉；被威胁的报警留证。打赢只是第一步，执行到位才算结束。</p>
+<h2 id="sec-10">一裁终局与起诉窗口详解</h2>
+<p>正文 Q6 的口径展开：两类争议对单位终局——追索劳动报酬、工伤医疗费、经济补偿或赔偿金不超过当地月最低工资标准 12 个月金额的争议；工作时间、休息休假、社会保险等标准争议。</p>
+<p>不对称的两种救济（正文 Q7）：劳动者不服裁决可在收到裁决书 15 日内向法院起诉；单位对终局裁决不能起诉，但可以申请撤销裁决。避坑「放弃起诉，不服裁决要及时起诉」说的就是这个 15 日窗口。</p>
+<h2 id="sec-11">财产保全与强制执行详解</h2>
+<p>正文 Q9 与 Q10 的口径展开：单位有转移财产迹象的，在仲裁阶段申请财产保全、提供担保；裁决生效后单位不履行的，向法院申请强制执行并提供单位财产线索（账户、车辆、应收款）。</p>
+<p>正文 5 的配套口径：单位注销的，将股东或清算义务人列为被申请人；群体欠薪的联合申请、推选代表，并向劳动监察投诉；被威胁的报警留证。打赢只是第一步，执行到位才算结束。</p>
+<h2 id="sec-12">一裁终局与起诉窗口详解</h2>
+<p>正文 Q6 的口径展开：两类争议对单位终局——追索劳动报酬、工伤医疗费、经济补偿或赔偿金不超过当地月最低工资标准 12 个月金额的争议；工作时间、休息休假、社会保险等标准争议。</p>
+<p>不对称的两种救济（正文 Q7）：劳动者不服裁决可在收到裁决书 15 日内向法院起诉；单位对终局裁决不能起诉，但可以申请撤销裁决。避坑「放弃起诉，不服裁决要及时起诉」说的就是这个 15 日窗口。</p>
+<h2 id="sec-13">财产保全与强制执行详解</h2>
+<p>正文 Q9 与 Q10 的口径展开：单位有转移财产迹象的，在仲裁阶段申请财产保全、提供担保；裁决生效后单位不履行的，向法院申请强制执行并提供单位财产线索（账户、车辆、应收款）。</p>
+<p>正文 5 的配套口径：单位注销的，将股东或清算义务人列为被申请人；群体欠薪的联合申请、推选代表，并向劳动监察投诉；被威胁的报警留证。打赢只是第一步，执行到位才算结束。</p>
+<p><a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%B3%E5%8A%A8%E4%BB%B2%E8%A3%81%E6%89%93%E5%AE%98%E5%8F%B8.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

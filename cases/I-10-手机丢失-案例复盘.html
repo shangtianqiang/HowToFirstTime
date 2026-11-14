@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>I-10 手机丢失 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">I-10 手机丢失 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：手机没设锁屏密码、相册存着证件照，26000 余元一天被搬空</a><a href="#sec-1">案例 2：支付密码是「123456」，丢失手机 41180 元被分次转走</a><a href="#sec-2">案例 3：捡手机要价 5000 元还谎称「弄丢」，法院判赔 8500 元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决和检察机关、政府官方发布的真实报道；教训部分对应 <a href="../book/09-%E6%95%B0%E5%AD%97%E4%B8%8E%E7%BD%91%E7%BB%9C/I-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%8B%E6%9C%BA%E4%B8%A2%E5%A4%B1%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86.html">I-10 第一次手机丢失应急处理</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：手机没设锁屏密码、相册存着证件照，26000 余元一天被搬空</h2>
+<ul>
+<li>来源：<a href="https://www.cqnews.net/1/detail/1196488188083671040/web/content_1196488188083671040.html">华龙网（2023）：重庆巴南蔡某捡手机重置支付密码盗刷案</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 5 月 29 日下午，小蒋的手机遗失在重庆某工业园区座椅上——没设锁屏密码，微信钱包和零钱通里共有 26000 余元，微信支付也没有单独设密码，相册里还存着身份证和银行卡照片。蔡某捡到手机后关机带回、拔掉电话卡，用相册里的证件信息修改了微信支付密码，当晚就借朋友加油卡充值套现 2000 元，之后不到一天在巴南、九龙坡等地消费、转账、套现，把 26000 余元挥霍一空。机主次日发现被盗刷后报警，几天后蔡某被抓获。</p>
+<p><strong>哪一步走错</strong>：机主把「所有门的钥匙」放在了同一部手机里——不设锁屏密码、支付不设密码、证件照躺在相册，等于把打开的钱包摆在椅子上。捡拾者的错是犯罪，但这些疏漏让一台手机变成了一整套身份资料加支付工具。</p>
+<p><strong>正确做法</strong>：锁屏密码用强密码，支付密码与锁屏密码分开设置——正文避坑提醒原话「锁屏密码和支付密码相同，等于一道锁管所有门」；身份证、银行卡照片不长期存在手机相册。手机一丢立即按正文 2.1 的黄金顺序做三件事：先拨运营商挂失 SIM 卡，再拨 95188 冻结支付宝、95017 按 9 冻结微信支付，最后报警拿回执。</p>
+<p><strong>结果</strong>：巴南区检察院以盗窃罪提起公诉，法院判处蔡某有期徒刑十一个月，并处罚金 8000 元。</p>
+<h2 id="sec-1">案例 2：支付密码是「123456」，丢失手机 41180 元被分次转走</h2>
+<ul>
+<li>来源：<a href="https://sc.sina.cn/news/b/2022-09-26/detail-imqqsmrp0452389.d.html">新浪四川（2022-09-26）：崇州两人捡手机破解密码转走 4 万余元获刑</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年 5 月 1 日中午，曹先生的手机在崇州市街子镇附近遗失，手机没设锁屏密码，微信支付密码是「123456」。捡到手机的袁某、柴某先用扫码付款把微信零钱里的 180 元转走，随后 6 次扫码转账，共盗取 41180 元，给失主留下 1 万余元后删掉银行提示短信、把手机丢弃。曹先生报警后，警方很快将两人抓获。</p>
+<p><strong>哪一步走错</strong>：一部没有锁屏密码、支付密码只有六位连号数字的手机，在捡到的人手里约等于免密支付。失主的两道防线——锁屏和支付密码——同时形同虚设，41180 元才会在几小时内被搬空；对方还能删短信、丢手机，说明失主连「挂失冻结」的窗口都没给自己留。</p>
+<p><strong>正确做法</strong>：支付密码不用生日和连续数字（对应正文 1.1「锁屏密码用强密码，支付密码与锁屏密码不同」）；手机丢失后第一时间挂失 SIM 卡、冻结微信支付和支付宝，用别人的手机就能完成，不给对方扫码转账的时间窗口；发现已被盗刷的，立即冻结并拨打平台客服申报，同时报警拿回执——支付平台的赔付流程要报案回执（对应正文 2.4）。</p>
+<p><strong>结果</strong>：崇州市法院认定二人构成盗窃罪共同犯罪，二人退还全部赃款 41180 元并赔偿手机损失 5000 元，袁某获刑一年一个月、柴某获刑一年，均宣告缓刑二年，各处罚金 5000 元。</p>
+<h2 id="sec-2">案例 3：捡手机要价 5000 元还谎称「弄丢」，法院判赔 8500 元</h2>
+<ul>
+<li>来源：<a href="https://www.tongren.gov.cn/2024/0709/320997.shtml">铜仁市人民政府网（2024-07-09）：捡到手机要价5000元才肯归还！石阡法院判了</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 2 月，石阡县城某蛋糕店员工陈某外出送蛋糕时，把刚花 9500 元买的苹果手机弄丢。她通过朋友圈失物招领联系上捡到手机的邓某，主动提出付 1000 元感谢费，邓某却开价 5000 元，还要求陈某「从县城一路放火炮到我家里」才肯归还；民警陪同协商仍被拒绝，邓某随后改口称手机已被孙子玩丢。陈某起诉到石阡县法院。</p>
+<p><strong>哪一步走错</strong>：两边各错一步——邓某以为「捡到就是我的」，把归还变成要挟；陈某报警并留了沟通记录这一点做对了，但联系上拾得人后陷入了私下拉锯，而不是走「交派出所认领」的正规渠道，被漫天要价拖了一个多月。</p>
+<p><strong>正确做法</strong>：捡到手机应归还失主或就近交派出所、交给工作人员，解锁查看隐私、拒不归还有法律风险（对应正文 Q5）；失主遇到高额索酬不要私下转账，保留聊天记录，请警方协调或直接起诉——民法典明确拾得遗失物应当返还权利人，因故意或重大过失致其灭失的还要承担赔偿责任。</p>
+<p><strong>结果</strong>：法院认定邓某构成不当得利，判决其赔偿陈某手机经济损失 8500 元；铜仁市中级人民法院 2024 年 7 月公布该案，提示「拾金索酬」不能狮子大开口，恶意侵占还可能涉嫌犯罪。</p>
+<hr>
+<p>三起案例的共同教训，对应正文的两条主线：丢之前的设置（锁屏、支付密码分开，证件照不进相册）比丢之后的补救更值钱；丢之后的顺序（挂失 SIM、冻结支付、报警拿回执）要在半小时内做完。捡到手机的人也不是局外人——归还或送派出所是唯一不出事的选项。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

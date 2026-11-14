@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-10 劳动仲裁 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-10 劳动仲裁 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：离职 10 个月才申请加班费，公司拿「超时效」抗辩失败了</a><a href="#sec-1">案例 2：劳动者交了打卡记录，单位拒绝交考勤——承担不利后果</a><a href="#sec-2">案例 3：合同写「收薪 3 日不异议视为认可」，公司扣绩效照样要还</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院与人社部联合发布的典型案例、北京市劳动人事争议仲裁十大典型案例（2024），人物按发布口径脱敏；来源附于每个案例开头。教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%B3%E5%8A%A8%E4%BB%B2%E8%A3%81%E6%89%93%E5%AE%98%E5%8F%B8.html">G-10 第一次劳动仲裁打官司</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：离职 10 个月才申请加班费，公司拿「超时效」抗辩失败了</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/319151.html">最高人民法院、人社部联合发布第二批劳动人事争议典型案例（2021-08-26）案例 10：张某与某建筑公司加班费争议案</a></li>
+</ul>
+<p><strong>经过</strong>：张某 2016 年 7 月入职某建筑公司从事施工管理工作，2019 年 2 月离职。2019 年 12 月，他申请劳动仲裁索要在职期间的加班费，公司抗辩说早已超过一年的仲裁时效。</p>
+<p><strong>哪一步走错</strong>：误区在单位一方。加班费属于劳动报酬，适用特别时效——劳动关系存续期间不受一年限制，终止后自终止之日起一年内提出即可；张某 2019 年 2 月离职、12 月申请，没有超时。</p>
+<p><strong>正确做法</strong>：劳动报酬类的请求，在职期间随时可以主张，不必担心「越拖越没戏」而放弃金额；真正要盯时限的是劳动关系已经终止的情形——从离职之日起算，1 年内必须把仲裁申请交上去，正文速查表写的「时效一年」就是这个意思。</p>
+<p><strong>结果</strong>：法院判决某建筑公司支付张某加班费 18120 元，判决已生效。</p>
+<h2 id="sec-1">案例 2：劳动者交了打卡记录，单位拒绝交考勤——承担不利后果</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/319151.html">最高人民法院、人社部联合发布第二批劳动人事争议典型案例（2021-08-26）案例 6：林某与某教育咨询公司加班费争议案</a></li>
+</ul>
+<p><strong>经过</strong>：林某 2020 年 1 月入职某教育咨询公司，月工资 6000 元，7 月离职。他主张加班费，提交了实名打卡 APP 的记录（周一至周六 9:00 至 18:00）和工资条打印件；公司否认这些证据的真实性，却拒不提交自己掌握管理的考勤记录和工资发放记录。</p>
+<p><strong>哪一步走错</strong>：又一次出在单位——劳动者已经初步举证，且能证明考勤、工资记录由单位掌握管理，单位不提供就要承担不利后果。对劳动者而言，这一案也是正面示范：他交证据时用的是打卡记录这种客观凭证，而不是只讲「我天天加班」的道理。</p>
+<p><strong>正确做法</strong>：申请仲裁前，把打卡记录、排班表、工作群聊天记录、工资条都按原始载体保存好；证据在单位手里的，在申请和庭审中明确指出这一点，请求仲裁委责令其提交，正文「只讲道理不带证据」的坑就避开了。</p>
+<p><strong>结果</strong>：仲裁裁决公司支付林某加班费 10000 元，属终局裁决。</p>
+<h2 id="sec-2">案例 3：合同写「收薪 3 日不异议视为认可」，公司扣绩效照样要还</h2>
+<ul>
+<li>来源：<a href="https://rsj.beijing.gov.cn/bm/ztzl/dxal/202412/t20241217_3968004.html">北京市人社局《2024 年北京市劳动人事争议仲裁十大典型案例》（2024-12-17）案例 3：马某与某体育用品公司绩效工资争议案</a></li>
+</ul>
+<p><strong>经过</strong>：马某与某体育用品公司的劳动合同约定，收到工资 3 日内不提异议即视为认可。公司以绩效未达标为由扣发马某的绩效工资，马某主张差额。仲裁程序中，公司既拿不出经民主程序制定的考核制度依据，也举证不了马某绩效确实不达标。</p>
+<p><strong>哪一步走错</strong>：又在单位——「视为认可」的条款挡不住劳动者事后主张工资权利；主张扣减的一方负有举证责任，举证不能就要认。对劳动者来说要注意的反面是：拿到异常工资时，最好当场书面提出异议并留证，免得争议时多费口舌。</p>
+<p><strong>正确做法</strong>：诉求写清楚——主张多少绩效差额、按哪个月工资标准、怎么算出来的，一项一项列进申请书；工资条、考核通知、沟通记录附成证据清单，正文「诉求写不清」和「证据不全」两条提醒就都踩实了。</p>
+<p><strong>结果</strong>：经仲裁主持调解，公司向马某支付绩效工资差额 2250 元。</p>
+<hr>
+<p>以上案例的共同教训，对应正文的三条主线：时效一年盯紧（劳动报酬在职期间不受限）、证据比道理重要、诉求的金额和算法要写具体。仲裁免费、先仲裁后诉讼，程序走对了，钱才追得回。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

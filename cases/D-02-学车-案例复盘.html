@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-02 学车 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-02 学车 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：网红驾校「猪兼强」宣告破产，3 万名学员近 2 亿元学费打水漂</a><a href="#sec-1">案例 2：交了 4100 元一天没练车，驾校承诺退 2880 元又反悔，法院判按承诺退还</a><a href="#sec-2">案例 3：科目二考满 5 次全挂，起诉驾校索赔误工费，法院全部驳回</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例一来自界面新闻对「猪兼强」驾校破产的报道，案例二、三来自《工人日报》调查报道和凤凰网报道，人物按报道口径脱敏。来源附于每个案例开头。教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-02-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%AD%A6%E8%BD%A6.html">D-02 第一次学车</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：网红驾校「猪兼强」宣告破产，3 万名学员近 2 亿元学费打水漂</h2>
+<ul>
+<li>来源：<a href="https://www.jiemian.com/article/6591230.html">界面新闻：猪兼强破产，拖欠3万学员近2亿元学费的驾校巨头倒下了</a></li>
+</ul>
+<p><strong>经过</strong>：曾宣称「不挂靠、不中介、全直营」的广东驾培平台「猪兼强」，五年营销投入超 4 亿元，累计融资却只有 2.4 亿元。2019 年 3 月起公司陷入诉讼，股权和资金被冻结，融资增资迟迟未到账，很快无力承担运营成本，学员无法正常练车。2020 年 7 月广州中院受理破产清算，据央视财经 2020 年 9 月报道，公司共拖欠约 3 万名学员学费近 2 亿元，总部及外地办公地均已人去楼空。2021 年 8 月 31 日，法院裁定宣告其破产。</p>
+<p><strong>哪一步走错</strong>：学员被低价和「直营」宣传吸引，一次交清全部学费，交给了预收费模式下资金链已经紧绷的公司。黑猫投诉平台上 376 条不退款投诉，商家从未回复——维权时才发现公司早已资不抵债。</p>
+<p><strong>正确做法</strong>：报名前查驾校资质、场地和口碑，对照正文避坑提醒「低价班的后续收费」和「异地班和挂靠班」逐条核对；尽量选择学费托管或分阶段付费等有资金监管的渠道，别为便宜一次性预付大额学费。</p>
+<p><strong>结果</strong>：法院受理破产清算一年多后正式宣告破产，学员学费进入破产债权清偿程序；报道未披露学员退费的具体分配方案。</p>
+<h2 id="sec-1">案例 2：交了 4100 元一天没练车，驾校承诺退 2880 元又反悔，法院判按承诺退还</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.com.cn/jjxw/2026-09-10/doc-inirhvxa5348825.shtml">新浪财经转载《工人日报》调查：「一天车都没练，退费却被扣1000多元」驾校怎样退费才合理？</a></li>
+</ul>
+<p><strong>经过</strong>：东莞刘先生交了 4100 元报名学车，因工作调动一天车都没练，向驾校提出退费。驾校曾通过微信承诺退还 2880 元，随后又反悔不付。刘先生起诉到法院，同篇报道里的另一名学员万女士交 4000 元报名费后从未练车，退费被扣近 2000 元、「扣费标准完全不透明」，维权大半年才拿回 2000 多元。报道援引上海数据：2026 年 7 月 1944 件驾培投诉工单中，退费类达 1621 件，占比 83.38%。</p>
+<p><strong>哪一步走错</strong>：报名时没问清退费条款、扣费标准就交了钱，也没有留下书面凭证。万女士的遭遇说明，没有合同和票据，「扣多少全凭驾校说」，维权要拖上大半年。</p>
+<p><strong>正确做法</strong>：签培训合同时看清收费项目、退费条款再付款，微信承诺要截图留证；中途退学按实际未培训部分主张退费，「一律不予退费」的格式条款法律上不认。对应正文 2.1——「合同里的收费项目、退费条款、练车安排」是报名时必须看清的三件事。</p>
+<p><strong>结果</strong>：东莞市第三人民法院判决驾校及其分公司按微信承诺的金额退还 2880 元培训费，并支付逾期付款利息。</p>
+<h2 id="sec-2">案例 3：科目二考满 5 次全挂，起诉驾校索赔误工费，法院全部驳回</h2>
+<ul>
+<li>来源：<a href="https://i.ifeng.com/c/8t5MtwbL1wi">凤凰网：科目二考5次没过，起诉驾校退费并赔偿误工费，法院驳回</a></li>
+</ul>
+<p><strong>经过</strong>：这名学员缴纳 3680 元报考驾驶证，先以 C1 车型参加科目二考试两次均未通过，心灰意冷后申请变更为 C2，科目三提前参考未过，C2 科目二第三次考试仍未通过。随后他「瞒着驾校自行预约并参加了 C2 科目二第四次、第五次考试」，还是没过，另向教练支付了 1500 元 C2 培训费。调解无果后他起诉驾校，请求退还培训费并赔偿误工费和交通费。</p>
+<p><strong>哪一步走错</strong>：把五次挂科当成了驾校的责任。科目二、科目三各最多预约 5 次，第 5 次仍不合格，已合格科目的成绩作废——这是报考时就该清楚的规则；自行预约、频繁更换车型更是打乱了自己的节奏。</p>
+<p><strong>正确做法</strong>：挂科先从自己的练车时长和考试状态找原因，按正文流程「练不会的项目，问教练能不能加练」，补考费按当地标准另算；对驾校服务不满要凭合同主张，而不是把误工费、交通费一并算到驾校头上。</p>
+<p><strong>结果</strong>：法院认为驾校已提供培训服务并为其考试报名，对考试未通过无明显过错，学员也无证据证明培训不足；误工费、交通费属于考取驾照的必要支出，判决驳回全部诉讼请求。</p>
+<hr>
+<p>以上案例的共同教训，对应正文的三条主线：报名看资质、看合同、别迷信低价，预付学费要防跑路；退费按合同和实际培训进度算，微信承诺留好截图；考试规则（预约次数、补考费用）报前问清，挂科先找原因再谈责任。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

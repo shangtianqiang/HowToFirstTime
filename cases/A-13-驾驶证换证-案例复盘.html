@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-13 驾驶证换证 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-13 驾驶证换证 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：一个「分串串」团伙买分卖分，8 人全被拘留罚款</a><a href="#sec-1">案例 2：花一两百元「P 图」改驾龄，4 人因变造驾驶证被刑事追责</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自公安交管部门查处通报和权威媒体报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-13-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%A9%BE%E9%A9%B6%E8%AF%81%E6%9C%9F%E6%BB%A1%E6%8D%A2%E8%AF%81%E4%B8%8E%E5%A4%84%E7%90%86%E6%89%A3%E5%88%86.html">A-13 第一次驾驶证期满换证与处理扣分</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：一个「分串串」团伙买分卖分，8 人全被拘留罚款</h2>
+<ul>
+<li>来源：<a href="https://sc.sina.cn/news/b/2024-09-06/detail-incneshq8253912.d.html">川观新闻报道：成都交警&quot;净窗&quot;行动全链条查处&quot;买分卖分&quot;团伙（2024-09-06，新浪四川转载）</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 8 月 14 日，饶某某在成都车管服务大厅一口气处理 47 笔电子警察违法记录，民警询问时他含糊其辞，引起警觉，由此深挖出一个以杜某为首的「买分卖分」团伙。司机苏某因为违法记分太多，找「分串串」杜某买分；杜某以每分 40 元的价格收购，再以约每分 150 元的价格转卖给苏某，组织饶某某等 6 名「卖分人」替苏某顶包处理了共记 63 分的违法。这单生意杜某个人获利 7100 元，6 名卖分人合计获利 2520 元。最终包括买分人苏某、中间人杜某和 6 名卖分人在内，8 人全部被行政拘留五日并罚款 200 元。</p>
+<p><strong>哪一步走错</strong>：把「分不够，买点就行」当成和停车费一样的市场价，以为卖分只是举手之劳赚个零花钱。但处理违法必须由违法行为人本人接受调查，卖分人签的每一份笔录都是「提供虚假证言」——警方明确提示，买卖记分构成提供虚假证言，不看是否牟利，亲友之间代扣分同样违法。</p>
+<p><strong>正确做法</strong>：自己的分自己消化，这是正文避坑提醒「找黄牛代扣分：买卖分双方都要被处罚，得不偿失」的直接注脚。分不够用就走 12123 的「学法减分」：网上学习考试，合格一次减 1 分，一个周期最多减 6 分，免费合法。拿到违法记录先逐条核对，有异议的先申诉再处理，而不是找人顶包。</p>
+<p><strong>结果</strong>：8 人各被行政拘留五日、罚款 200 元；买卖链条上的钱全部打了水漂——苏某记分照样要处理，杜某的 7100 元「利润」换来一纸拘留决定书。</p>
+<h2 id="sec-1">案例 2：花一两百元「P 图」改驾龄，4 人因变造驾驶证被刑事追责</h2>
+<ul>
+<li>来源：<a href="https://m.bjnews.com.cn/detail/1760152720129991.html">新京报报道：上海警方查获 P 图变造驾驶证骗取网约车运营资质案（2025-10-11）</a></li>
+</ul>
+<p><strong>经过</strong>：2025 年 10 月，上海公安与交通执法部门联合整治网约车运营乱象时查实：几名不法人员按「客户」要求，用修图软件修改驾驶证、行驶证照片信息——把不满 3 年的驾龄改成满 3 年，把行驶证上的非营运车辆改成营运车辆，帮人通过网约车平台审核，每单收费 100 元至 200 元。截至案发，警方共查获变造驾驶证、行驶证 80 余张，非法牟利 1.5 万余元。4 名犯罪嫌疑人因涉嫌变造国家机关证件罪被依法采取刑事强制措施；另有 45 名不具备资质的网约车驾驶员被移送交通执法部门处理。</p>
+<p><strong>哪一步走错</strong>：以为「就是 P 一下图，又不是伪造实体证」，把驾驶证当成一张可以按需改字的图片。驾驶证、行驶证都是国家机关证件，改动照片上的信息再用于平台审核，就触碰了《刑法》第 280 条的变造国家机关证件罪——修图软件几步操作，性质和刻假章、印假证没有区别。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「找黄牛」系列在这里升级成了刑事版本：证件上的任何信息都不能动手脚，驾龄不够、车辆性质不符，就按平台规则等条件满足再注册。驾驶员发现自己的证件信息被他人冒用或变造的，按正文第 5 节的应急路径，到交管部门申诉并核查，确认后撤销不属于自己的记分和记录。</p>
+<p><strong>结果</strong>：4 名做「P 图生意」的人被采取刑事强制措施，涉嫌变造国家机关证件罪，案件进一步侦办中；45 名花钱买「包装」的网约车司机被移送交通执法，平台资质归零。</p>
+<hr>
+<p>以上案例对应正文的两条底线：记分问题只能用学法减分和满分学习这些法定程序解决，买卖分连「罚款了事」都保不住；驾驶证是国家机关证件，从纸面到照片上的每一个字都不能改。真正省钱的路径正文已经写明：到期前 90 日内、先体检再在 12123 上申请，工本费 10 元。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

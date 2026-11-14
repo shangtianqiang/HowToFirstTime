@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>工伤待遇与流程时间轴详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">工伤待遇与流程时间轴详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">出事后 24 小时：证据窗口</a><a href="#sec-1">三条时限的并行关系</a><a href="#sec-2">没签合同：事实劳动关系的证明清单</a><a href="#sec-3">认定决定后的下一步：劳动能力鉴定</a><a href="#sec-4">待遇计算：一次性伤残补助金的等级对照</a><a href="#sec-5">单位没缴工伤保险：待遇不落空</a><a href="#sec-6">争议的救济路径</a><a href="#sec-7">全流程时间轴汇总表</a><a href="#sec-8">七步流程的逐节点自查</a><a href="#sec-9">上下班途中与突发疾病两个高频疑问</a><a href="#sec-10">七个环节的待遇对照表</a><a href="#sec-11">上下班途中与突发疾病的认定边界</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-15-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B7%A5%E4%BC%A4%E8%AE%A4%E5%AE%9A%E4%B8%8E%E7%94%B3%E6%8A%A5.html">C-15 第一次工伤认定与申报</a> 的专题长文，按「出事 → 申报 → 认定 → 鉴定 → 待遇」的时间轴展开，把正文里的每个数字放进对应环节。数字口径出自正文所引《工伤保险条例》（国务院令第 586 号）、《工伤认定办法》（人社部令第 8 号）等来源。</p>
+</blockquote>
+<h2 id="sec-0">出事后 24 小时：证据窗口</h2>
+<p>正文 1.2 的六项动作对应的证据价值：</p>
+<ol>
+<li>就医——病历上的受伤时间、地点、经过是认定工伤的核心依据（正文 2.1「请医生把经过写进病历」）。</li>
+<li>现场照片——环境、设备、地面状况、伤情。</li>
+<li>同事姓名电话——证言来源。</li>
+<li>向单位报告的聊天截图——证明你履行了报告义务（正文 2.2）。</li>
+<li>上下班车祸的交警责任认定书——「非本人主要责任」的判断依据（正文 Q2）。</li>
+<li>突发疾病的抢救起止时间记录——48 小时内抢救无效死亡视同工伤（正文 5 与避坑）。</li>
+</ol>
+<h2 id="sec-1">三条时限的并行关系</h2>
+<p>正文里最容易搞混的三个数字：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>时限</th>
+<th>主体</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30 日</td>
+<td>单位的申报义务</td>
+<td>超时不报，期间的工伤待遇费用由单位负担</td>
+</tr>
+<tr>
+<td>1 年</td>
+<td>你、近亲属或工会的申请时限</td>
+<td>超过不再受理，全部待遇落空</td>
+</tr>
+<tr>
+<td>60 日（明确 15 日）</td>
+<td>人社局的认定时限</td>
+<td>事实清楚、权利义务明确的 15 日内作出</td>
+</tr>
+</tbody></table></div>
+<p>正文避坑「只等单位办」的要点：30 日是单位的义务时限，不是你的等待期（正文 2.3）——第 31 天还不见动静就自己交。</p>
+<h2 id="sec-2">没签合同：事实劳动关系的证明清单</h2>
+<p>正文 Q4 的口径：申请材料允许提交与用人单位存在劳动关系（包括事实劳动关系）的其他证明材料。可作参照的凭证（所引劳社部发〔2005〕12 号）：工资支付记录、社保缴费记录、工作证、招工登记表、考勤记录、其他劳动者证言。</p>
+<p>劳动关系有争议的，通常要先经劳动仲裁确认，再继续认定（正文 5）——确认流程见 <a href="G-10-%E5%8A%B3%E5%8A%A8%E4%BB%B2%E8%A3%81%E8%AF%81%E6%8D%AE%E5%87%86%E5%A4%87%E8%AF%A6%E8%A7%A3.html">G-10 劳动仲裁证据准备详解</a>。</p>
+<h2 id="sec-3">认定决定后的下一步：劳动能力鉴定</h2>
+<p>正文 2.6 的口径：治疗伤情相对稳定后仍留残疾、影响劳动能力的，向设区的市级劳动能力鉴定委员会申请；60 日内出结论，必要时延长 30 日；劳动功能障碍分 10 级，一级最重；不服市级结论的，15 日内向省级委员会申请再次鉴定，省级结论为最终结论。</p>
+<p>鉴定是待遇的计算基准——正文避坑「不做鉴定就去谈赔偿」：没有等级就没有补助金的计算依据。</p>
+<h2 id="sec-4">待遇计算：一次性伤残补助金的等级对照</h2>
+<p>正文 2.7 的口径：一次性伤残补助金按等级乘本人工资——一级 27 个月、二级 25 个月、三级 23 个月、四级 21 个月、五级 18 个月、六级 16 个月、七级 13 个月、八级 11 个月、九级 9 个月、十级 7 个月。</p>
+<p>其他待遇同步记：停工留薪期原工资福利不变、一般不超 12 个月（严重可延长不超过 12 个月）；一至四级有伤残津贴；离职时还有一次性工伤医疗补助金（基金付）和一次性伤残就业补助金（单位付），标准以省级规定为准。</p>
+<h2 id="sec-5">单位没缴工伤保险：待遇不落空</h2>
+<p>正文 Q9 与 2.7 的口径：应当参保而未参保的单位，职工发生工伤的，由单位按条例规定的待遇项目和标准支付。单位不付的走劳动仲裁（G-10）。</p>
+<p>这解释了为什么「认定+鉴定」仍然必要：即便基金不出钱，认定决定书和鉴定等级也是向单位主张待遇的计算依据。</p>
+<h2 id="sec-6">争议的救济路径</h2>
+<p>正文 2.5 与 Q11：对不予认定工伤不服，可申请行政复议或提起行政诉讼——先复议还是直接起诉，结合情况问 12333 或当地人社局。劳动能力鉴定结论不服的，走省级再鉴定（15 日内），而不是复议。</p>
+<h2 id="sec-7">全流程时间轴汇总表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>时限</th>
+<th>关键产物</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>就医与证据</td>
+<td>出事后 24 小时内</td>
+<td>病历、诊断证明、照片、同事联系方式</td>
+</tr>
+<tr>
+<td>单位申报</td>
+<td>30 日内</td>
+<td>单位义务，不是你的等待期</td>
+</tr>
+<tr>
+<td>本人申请</td>
+<td>1 年内</td>
+<td>受理决定书；补正 15 日内一次性告知</td>
+</tr>
+<tr>
+<td>认定决定</td>
+<td>受理后 60 日（明确 15 日）</td>
+<td>认定/不予认定决定书，20 日内送达</td>
+</tr>
+<tr>
+<td>劳动能力鉴定</td>
+<td>60 日（可延 30 日）</td>
+<td>鉴定结论书；省级再鉴定 15 日内</td>
+</tr>
+<tr>
+<td>待遇落地</td>
+<td>按鉴定等级</td>
+<td>补助金 7–27 个月本人工资 + 两金</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-8">七步流程的逐节点自查</h2>
+<p>正文 2.1–2.7 的七步展开为自查要点：</p>
+<ol>
+<li><strong>就医并管好病历</strong>（2.1）：说「这是工作时候受的伤」，请医生写进病历；病历写错的请医院按流程更正。</li>
+<li><strong>向单位报告</strong>（2.2）：文字消息或邮件报告，保留凭证——这是「你履行了报告义务」的证明。</li>
+<li><strong>别干等 30 日</strong>（2.3）：材料齐了随时自己交，第 31 天单位没动静就直接走下一步。</li>
+<li><strong>交申请</strong>（2.4）：三样材料——申请表、劳动关系证明、医疗诊断证明；补正 15 日内一次性告知。</li>
+<li><strong>等认定</strong>（2.5）：60 日内出决定（明确 15 日），20 日内送达；单位不认为是工伤的，由单位举证。</li>
+<li><strong>劳动能力鉴定</strong>（2.6）：伤情稳定后申请，10 级分级；不服市级结论 15 日内申省级再鉴定。</li>
+<li><strong>按等级领待遇</strong>（2.7）：补助金月数、停工留薪期工资、离职两金逐项对照。</li>
+</ol>
+<h2 id="sec-9">上下班途中与突发疾病两个高频疑问</h2>
+<p><strong>上下班途中</strong>（正文 Q2 与 5）：受到交通事故或城市轨道交通、客运轮渡、火车事故伤害，且非本人主要责任的，应当认定为工伤；自己走路摔倒一般不在列。第一步打 122 拿事故责任认定书——它是申请的核心材料。</p>
+<p><strong>突发疾病</strong>（正文 5 与避坑）：在工作时间和工作岗位突发疾病死亡，或 48 小时内经抢救无效死亡的，视同工伤。抢救起止时间的完整记录是关键证据——第一时间送医并要求医院如实记录时间点。</p>
+<h2 id="sec-10">七个环节的待遇对照表</h2>
+<p>正文 2.7 的待遇构成，按「谁支付」拆开：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>待遇</th>
+<th>支付方</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>医疗费</td>
+<td>工伤保险基金</td>
+<td>符合工伤保险诊疗项目目录、药品目录、住院服务标准</td>
+</tr>
+<tr>
+<td>停工留薪期工资</td>
+<td>单位按月支付</td>
+<td>原工资福利待遇不变，一般不超 12 个月，延长不超过 12 个月</td>
+</tr>
+<tr>
+<td>一次性伤残补助金</td>
+<td>工伤保险基金</td>
+<td>按等级乘本人工资：一级 27 个月至十级 7 个月</td>
+</tr>
+<tr>
+<td>伤残津贴（一至四级）</td>
+<td>工伤保险基金</td>
+<td>按月发放；五级六级单位难以安排工作的也有津贴</td>
+</tr>
+<tr>
+<td>一次性工伤医疗补助金</td>
+<td>工伤保险基金</td>
+<td>离职时支付，标准由省级规定</td>
+</tr>
+<tr>
+<td>一次性伤残就业补助金</td>
+<td>单位</td>
+<td>离职时支付，标准由省级规定</td>
+</tr>
+<tr>
+<td>单位未参保</td>
+<td>单位承担全部</td>
+<td>按条例的项目和标准支付</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-11">上下班途中与突发疾病的认定边界</h2>
+<p><strong>上下班途中</strong>（正文 Q2）：受到交通事故或城市轨道交通、客运轮渡、火车事故伤害，且本人非主要责任的，应当认定为工伤；自己走路摔倒一般不在列。以交警的责任认定和人社部门的结论为准。</p>
+<p><strong>突发疾病</strong>（正文 5 与避坑）：在工作时间和工作岗位突发疾病死亡，或 48 小时内经抢救无效死亡的，视同工伤。抢救起止时间的完整记录是关键证据——第一步送医时就要提出。</p>
+<p>两类情形的特殊性在于边界容易模糊：上下班的「合理路线与合理时间」、48 小时的起算点，都依赖客观记录。这也回到本条目的主线——就医、报告、留痕越早越完整，认定越顺。</p>
+<p><a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-15-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B7%A5%E4%BC%A4%E8%AE%A4%E5%AE%9A%E4%B8%8E%E7%94%B3%E6%8A%A5.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

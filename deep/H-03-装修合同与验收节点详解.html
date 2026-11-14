@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>装修合同与验收节点详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">装修合同与验收节点详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">合同：闭口价与增项规则</a><a href="#sec-1">节点一：报物业与拆改</a><a href="#sec-2">节点二：水电（隐蔽工程，拍照最关键）</a><a href="#sec-3">节点三：防水与闭水试验</a><a href="#sec-4">节点四：泥木油漆</a><a href="#sec-5">节点五：安装与竣工验收</a><a href="#sec-6">付款节点与金额的对应</a><a href="#sec-7">保修与入住</a><a href="#sec-8">纠纷的处理顺序</a><a href="#sec-9">水电与防水两个隐蔽工程的验收详解</a><a href="#sec-10">保修与甲醛的入住标准详解</a><a href="#sec-11">增项与付款的攻防详解</a><a href="#sec-12">纠纷的证据与路径详解</a><a href="#sec-13">水电与防水两个隐蔽工程的验收详解</a><a href="#sec-14">保修与甲醛的入住标准详解</a><a href="#sec-15">增项与付款的攻防详解</a><a href="#sec-16">纠纷的证据与路径详解</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/08-%E5%B1%85%E4%BD%8F%E4%B8%8E%E7%94%9F%E6%B4%BB/H-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%A3%85%E4%BF%AE.html">H-03 第一次装修</a> 的专题长文，按「签约 → 拆改 → 水电 → 防水 → 泥木 → 安装 → 竣工」的节点顺序展开，每个节点讲「验什么、留什么、付多少」。数字口径出自正文所引《住宅室内装饰装修管理办法》《建设工程质量管理条例》等来源；价格分城市，以当地为准。</p>
+</blockquote>
+<h2 id="sec-0">合同：闭口价与增项规则</h2>
+<p>正文 Q4 的口径：闭口合同总价固定、增项少；开口合同按实结算、容易超支——第一次装修建议闭口或写明增项上限。</p>
+<p>合同里必须写死的四件事（正文 30 秒速查与避坑）：</p>
+<ol>
+<li><strong>总价口径</strong>：闭口价，或写明增项需书面确认、单价和工程量提前约定（正文 Q5）——口头同意的增项可以拒付。</li>
+<li><strong>付款节点</strong>：按节点付，留 5%–10% 尾款验收后付，不一次性付全款（正文 Q9）——「公司跑路」的避坑靠的就是尾款杠杆。</li>
+<li><strong>工期与违约</strong>：工期写明起止，延误的违约处理写明。</li>
+<li><strong>保修条款</strong>：基础工程 2 年，厨房、卫生间和外墙面防渗漏 5 年（正文 Q3 所引《建设工程质量管理条例》口径）。</li>
+</ol>
+<p>选公司的三个动作（正文 1.2）：看营业执照和装修资质；看在建工地不只看样板间；问清是否转包、工人是否自有——合同主体与收款账户要一致。</p>
+<h2 id="sec-1">节点一：报物业与拆改</h2>
+<p>报物业（正文 1.3 与 Q1）：装修前告知物业、办理登记、交保证金，办施工人员出入证——材料含房产证明、身份证、方案图纸、公司资质。</p>
+<p>拆改的红线（正文 Q2 所引《住宅室内装饰装修管理办法》）：不得擅自变动建筑主体和承重结构，不得扩大门窗洞口。只拆非承重墙；拆前确认水电走向、关闭总阀；垃圾袋装按物业指定位置堆放。</p>
+<h2 id="sec-2">节点二：水电（隐蔽工程，拍照最关键）</h2>
+<p>正文 2.2 与 Q6 的口径：弹线开槽；电线分路，厨房、空调、卫生间独立回路；水管打压测试；拍照记录走向、保留图纸。</p>
+<p>为什么拍照最关键（正文避坑「水电不拍照，后期打孔打穿管线」）：封槽之后走向看不见了，照片和图纸是日后打孔挂物、维修改造的唯一依据。验收合格再让封槽。</p>
+<h2 id="sec-3">节点三：防水与闭水试验</h2>
+<p>正文 2.3 与 Q7 的口径：卫生间、厨房、阳台做防水，墙面高度按规范；闭水试验 24–48 小时，到楼下看是否渗漏；合格后签字——这个签字是防水验收的凭证，楼下漏水的责任划分靠它。</p>
+<h2 id="sec-4">节点四：泥木油漆</h2>
+<p>正文 2.4 的验收要点：瓷砖空鼓检查、木作收边、墙面找平；油漆前保护成品、保持通风。空鼓锤逐块敲、发现空鼓当场标记整改。</p>
+<h2 id="sec-5">节点五：安装与竣工验收</h2>
+<p>正文 2.5 与 2.6 的口径：橱柜、卫浴、灯具、门、地板安装时核对型号数量、检查划痕；竣工验收逐项验收、列整改清单、通水通电通气测试，索要水电走向图、保修卡、发票；尾款在验收签字后结清。</p>
+<p>整改单要写明项目、责任方和完成期限——「留尾款」的意义就是整改没人管时还有抓手（正文避坑）。</p>
+<h2 id="sec-6">付款节点与金额的对应</h2>
+<p>正文 Q9 与费用表串起来看：预算分硬装、主材、家具、家电，留 10%–20% 备用（正文 1.1）；硬装行情 800–2000 元/平方米按城市。付款按节点分批，每笔对应一个已验收的节点；甲醛检测（CMA 机构，几百元）单独留预算（正文 Q8 与费用表）。</p>
+<h2 id="sec-7">保修与入住</h2>
+<p>正文 Q3 与 Q8 的口径：保修期内出问题凭保修卡要求返修；入住前通风 3–6 个月，做 CMA 资质机构检测，达标再住；「零甲醛」是营销话术，材料都有甲醛、通风最有效（正文避坑）。</p>
+<h2 id="sec-8">纠纷的处理顺序</h2>
+<p>正文 Q10 与 5 的口径：先协商；再向市场监管、住建部门投诉；必要时诉讼。全过程留四样东西：合同、付款凭证、聊天记录、验收单。装修公司跑路的立即报警并向市场监管投诉，联合业主维权；施工事故拨 120、110，保留现场，通知公司。</p>
+<h2 id="sec-9">水电与防水两个隐蔽工程的验收详解</h2>
+<p><strong>水电</strong>（正文 2.2 与 Q6）：弹线开槽，走顶或走地按方案；电线分路，厨房、空调、卫生间独立回路；水管打压测试。验收三动作：打压测试合格、绝缘测试合格、拍照记录走向并保留图纸。避坑的对应口径：水电不拍照，后期打孔打穿管线——照片和图纸是入住后打孔挂物的唯一依据。</p>
+<p><strong>防水</strong>（正文 2.3 与 Q7）：卫生间、厨房、阳台做防水，墙面高度按规范；闭水试验 24–48 小时，到楼下看是否渗漏；合格签字后再进入下一工序。避坑口径：防水不做闭水，楼下漏水要赔偿。</p>
+<h2 id="sec-10">保修与甲醛的入住标准详解</h2>
+<p><strong>保修</strong>（正文 Q3 所引《建设工程质量管理条例》口径）：基础装修工程保修 2 年，厨房、卫生间和外墙面防渗漏保修 5 年。保修卡、发票、水电走向图在竣工验收时索要（正文 2.6）——这三样是保修期内主张返修的凭证。</p>
+<p><strong>甲醛</strong>（正文 Q8 与避坑）：通风 3–6 个月，入住前做 CMA 资质机构检测，达标再住；「零甲醛」是营销话术，材料都有甲醛、通风最有效；超标的继续通风、找专业治理、复检。</p>
+<h2 id="sec-11">增项与付款的攻防详解</h2>
+<p>正文 Q4 与避坑的口径：闭口合同总价固定、增项少；开口合同按实结算容易超支——预算 10 万结算 15 万的教训来自增项失控。</p>
+<p>合同里的四条防线：增项需书面确认；单价和工程量提前约定；按节点付款、留 5%–10% 尾款验收后付；不一次性付全款。每一条都对应一种失控场景：口头增项、低价签约高价结算、全款后消极施工。</p>
+<h2 id="sec-12">纠纷的证据与路径详解</h2>
+<p>正文 Q10 与 5 的口径：先协商，再向市场监管、住建部门投诉，必要时诉讼。四样证据贯穿全程：合同、付款凭证、聊天记录、验收单。装修公司跑路的立即报警并向市场监管投诉，联合业主维权；施工事故拨 120、110，保留现场，通知公司。</p>
+<h2 id="sec-13">水电与防水两个隐蔽工程的验收详解</h2>
+<p><strong>水电</strong>（正文 2.2 与 Q6）：弹线开槽，走顶或走地按方案；电线分路，厨房、空调、卫生间独立回路；水管打压测试。验收三动作：打压测试合格、绝缘测试合格、拍照记录走向并保留图纸。避坑的对应口径：水电不拍照，后期打孔打穿管线——照片和图纸是入住后打孔挂物的唯一依据。</p>
+<p><strong>防水</strong>（正文 2.3 与 Q7）：卫生间、厨房、阳台做防水，墙面高度按规范；闭水试验 24–48 小时，到楼下看是否渗漏；合格签字后再进入下一工序。避坑口径：防水不做闭水，楼下漏水要赔偿。</p>
+<h2 id="sec-14">保修与甲醛的入住标准详解</h2>
+<p><strong>保修</strong>（正文 Q3 所引《建设工程质量管理条例》口径）：基础装修工程保修 2 年，厨房、卫生间和外墙面防渗漏保修 5 年。保修卡、发票、水电走向图在竣工验收时索要（正文 2.6）——这三样是保修期内主张返修的凭证。</p>
+<p><strong>甲醛</strong>（正文 Q8 与避坑）：通风 3–6 个月，入住前做 CMA 资质机构检测，达标再住；「零甲醛」是营销话术，材料都有甲醛、通风最有效；超标的继续通风、找专业治理、复检。</p>
+<h2 id="sec-15">增项与付款的攻防详解</h2>
+<p>正文 Q4 与避坑的口径：闭口合同总价固定、增项少；开口合同按实结算容易超支——预算 10 万结算 15 万的教训来自增项失控。</p>
+<p>合同里的四条防线：增项需书面确认；单价和工程量提前约定；按节点付款、留 5%–10% 尾款验收后付；不一次性付全款。每一条都对应一种失控场景：口头增项、低价签约高价结算、全款后消极施工。</p>
+<h2 id="sec-16">纠纷的证据与路径详解</h2>
+<p>正文 Q10 与 5 的口径：先协商，再向市场监管、住建部门投诉，必要时诉讼。四样证据贯穿全程：合同、付款凭证、聊天记录、验收单。装修公司跑路的立即报警并向市场监管投诉，联合业主维权；施工事故拨 120、110，保留现场，通知公司。</p>
+<p><a href="../book/08-%E5%B1%85%E4%BD%8F%E4%B8%8E%E7%94%9F%E6%B4%BB/H-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%A3%85%E4%BF%AE.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

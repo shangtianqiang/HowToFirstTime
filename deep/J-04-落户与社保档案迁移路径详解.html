@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>落户、社保、公积金、档案迁移路径详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">落户、社保、公积金、档案迁移路径详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">迁移顺序总览</a><a href="#sec-1">第一线：居住登记与落户</a><a href="#sec-2">第二线：社保转移</a><a href="#sec-3">第三线：公积金转移</a><a href="#sec-4">第四线：档案转移</a><a href="#sec-5">第五线：证件与生活接入</a><a href="#sec-6">一张总时间表</a><a href="#sec-7">特殊情形入口</a><a href="#sec-8">居住证与落户的条件详解</a><a href="#sec-9">三条转移线的操作入口详解</a><a href="#sec-10">断缴与入学的两个时限</a><a href="#sec-11">居住证与落户的条件详解</a><a href="#sec-12">三条转移线的操作入口详解</a><a href="#sec-13">断缴与入学的两个时限</a><a href="#sec-14">车牌、驾驶证与异地就医详解</a><a href="#sec-15">社保断缴的连锁影响详解</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/10-%E4%BA%BA%E7%94%9F%E8%8A%82%E7%82%B9/J-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B7%A8%E5%9F%8E%E5%AE%9A%E5%B1%85.html">J-04 第一次跨城定居</a> 的专题长文，把跨城定居的四条迁移线（落户、社保、公积金、档案）按办理路径逐一展开。口径出自正文；落户条件和学区政策分城市，以当地为准。</p>
+</blockquote>
+<h2 id="sec-0">迁移顺序总览</h2>
+<p>正文 30 秒速查的顺序展开成六步：工作 → 住处 → 居住证/落户 → 社保公积金 → 档案 → 车牌/子女入学。两条原则贯穿全程：社保尽量无缝衔接（正文避坑「社保断缴影响医保和购房资格」）；档案走机要转递、不自己拿（正文 Q3）。</p>
+<h2 id="sec-1">第一线：居住登记与落户</h2>
+<p><strong>居住登记先行</strong>（正文 2.1）：到派出所或社区登记居住信息，住满半年后申领居住证——不办登记，居住证来不及（正文避坑）。居住证的用途（正文 Q4）：子女入学、医保、驾照、车牌、职业资格考试。</p>
+<p><strong>落户的常见通道</strong>（正文 1.3 与 Q5）：人才引进、积分落户、投靠落户，条件各城市不同，常见看学历、社保年限、房产、积分。</p>
+<p><strong>落户的三步路径</strong>（正文 2.2）：网上申请或公安窗口提交学历、社保、房产材料 → 拿准迁证，回原籍办迁移证 → 到新户籍地落户，拿到新户口簿。</p>
+<p>避坑（正文）：轻信「包落户」中介有材料造假风险；落户被拒的问清原因，补材料或走其他通道。</p>
+<h2 id="sec-2">第二线：社保转移</h2>
+<p>正文 2.3 与 Q1 的口径：养老保险关系可转移，缴费年限累计计算；医保转移按两地政策。办理入口是国家社会保险公共服务平台或社保经办机构，核对的两个数字是缴费年限和个人账户金额。</p>
+<p>断缴的风险（正文避坑与 Q10）：医保待遇、购房资格、落户积分都可能受影响——换城市时尽量无缝衔接。</p>
+<p>异地就医衔接（正文 Q6 与 30 秒速查）：先备案，选定点医院，出院直接结算或回参保地报销；不备案异地看病报销比例低。</p>
+<h2 id="sec-3">第三线：公积金转移</h2>
+<p>正文 2.4 与 Q2 的口径：通过全国住房公积金小程序或公积金中心申请异地转移接续，账户余额和缴存年限按规定合并。</p>
+<p>可选的另一条路（正文 30 秒速查）：公积金也可提取——看当地政策。转移还是提取的取舍，结合贷款计划判断（详见 <a href="G-13-%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%B7%E6%AC%BE%E4%B8%8E%E6%8F%90%E5%8F%96%E8%AF%A6%E8%A7%A3.html">G-13 公积金长文</a>）。</p>
+<h2 id="sec-4">第四线：档案转移</h2>
+<p>正文 2.5 与 Q3 的口径：由新单位或人才中心开具调档函；档案走机要或专人转递，不自己拿；个人自带可能不被接收。</p>
+<p>档案自己拆封的后果（正文避坑）：失效，重新建档麻烦。档案丢失的（正文 5）：向原单位、人才中心查询，补建。</p>
+<h2 id="sec-5">第五线：证件与生活接入</h2>
+<p>正文 2.6 的清单逐项过：手机号去留、银行与医保定点变更、车牌与驾驶证地址变更（Q9：可到新居住地车管所办转入，带身份证、驾驶证、照片）、子女入学报名（Q8：联系转入地教育局和学校办学籍转接）。</p>
+<p>车牌的判断（正文 Q7）：看当地限行和迁入政策，外地车牌可能受限。入学报名的时效（正文避坑）：错过报名时间孩子上学麻烦。</p>
+<h2 id="sec-6">一张总时间表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>事项</th>
+<th>时限要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>到达当月</td>
+<td>居住登记、入职参保</td>
+<td>居住登记满半年才能申领居住证</td>
+</tr>
+<tr>
+<td>前 3 个月</td>
+<td>社保与公积金转移、档案调转</td>
+<td>转移接续官方渠道免费</td>
+</tr>
+<tr>
+<td>半年内</td>
+<td>申领居住证</td>
+<td>住满半年的凭证</td>
+</tr>
+<tr>
+<td>按需</td>
+<td>落户申请</td>
+<td>各城市条件不同</td>
+</tr>
+<tr>
+<td>按需</td>
+<td>车牌、子女入学</td>
+<td>报名窗口期短，别错过</td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-7">特殊情形入口</h2>
+<p>正文 5 的口径：落户被拒问清原因补材料或换通道；社保转移失败核对身份信息、联系两地经办机构；档案丢失向原单位和人才中心查补建；子女无法入学联系教育局统筹；医保不能结算先自费留发票回参保地报销；租房纠纷按合同处理（G-02）。</p>
+<h2 id="sec-8">居住证与落户的条件详解</h2>
+<p><strong>居住证</strong>（正文 2.1 与 Q4）：先到派出所或社区登记居住信息，住满半年后申领。用途（正文 Q4）：子女入学、医保、驾照、车牌、职业资格考试——不办登记，居住证来不及（正文避坑）。</p>
+<p><strong>落户</strong>（正文 2.2 与 Q5）：常见通道有人才引进、积分落户、投靠落户，各城市看学历、社保年限、房产、积分。三步路径：网上申请或公安窗口 → 拿准迁证 → 回原籍办迁移证 → 新户籍地落户。</p>
+<p>避坑（正文）：轻信「包落户」中介有材料造假风险；落户被拒的问清原因，补材料或走其他通道。</p>
+<h2 id="sec-9">三条转移线的操作入口详解</h2>
+<p><strong>社保</strong>（正文 2.3 与 Q1）：养老保险关系可转移、缴费年限累计计算；医保按两地政策。入口：国家社会保险公共服务平台或社保经办机构；核对缴费年限和个人账户金额。</p>
+<p><strong>公积金</strong>（正文 2.4 与 Q2）：全国住房公积金小程序或公积金中心申请异地转移接续，账户余额和缴存年限按规定合并；也可提取，看当地政策。</p>
+<p><strong>档案</strong>（正文 2.5 与 Q3）：新单位或人才中心开调档函；走机要或专人转递，不自己拿——个人自带可能不被接收。档案自己拆封的后果（正文避坑）：失效，重新建档麻烦。</p>
+<h2 id="sec-10">断缴与入学的两个时限</h2>
+<p><strong>社保断缴</strong>（正文 Q10 与避坑）：医保待遇、购房资格、落户积分可能受影响——换工作时尽量无缝衔接；异地就医先备案，否则报销比例低。</p>
+<p><strong>子女入学</strong>（正文避坑与 1.3）：报名窗口期短，错过孩子上学麻烦；入学条件和报名时间提前查（正文 1.3），转学的联系转入地教育局和学校办学籍转接（正文 Q8）。</p>
+<h2 id="sec-11">居住证与落户的条件详解</h2>
+<p><strong>居住证</strong>（正文 2.1 与 Q4）：先到派出所或社区登记居住信息，住满半年后申领。用途（正文 Q4）：子女入学、医保、驾照、车牌、职业资格考试——不办登记，居住证来不及（正文避坑）。</p>
+<p><strong>落户</strong>（正文 2.2 与 Q5）：常见通道有人才引进、积分落户、投靠落户，各城市看学历、社保年限、房产、积分。三步路径：网上申请或公安窗口 → 拿准迁证 → 回原籍办迁移证 → 新户籍地落户。</p>
+<p>避坑（正文）：轻信「包落户」中介有材料造假风险；落户被拒的问清原因，补材料或走其他通道。</p>
+<h2 id="sec-12">三条转移线的操作入口详解</h2>
+<p><strong>社保</strong>（正文 2.3 与 Q1）：养老保险关系可转移、缴费年限累计计算；医保按两地政策。入口：国家社会保险公共服务平台或社保经办机构；核对缴费年限和个人账户金额。</p>
+<p><strong>公积金</strong>（正文 2.4 与 Q2）：全国住房公积金小程序或公积金中心申请异地转移接续，账户余额和缴存年限按规定合并；也可提取，看当地政策。</p>
+<p><strong>档案</strong>（正文 2.5 与 Q3）：新单位或人才中心开调档函；走机要或专人转递，不自己拿——个人自带可能不被接收。档案自己拆封的后果（正文避坑）：失效，重新建档麻烦。</p>
+<h2 id="sec-13">断缴与入学的两个时限</h2>
+<p><strong>社保断缴</strong>（正文 Q10 与避坑）：医保待遇、购房资格、落户积分可能受影响——换工作时尽量无缝衔接；异地就医先备案，否则报销比例低。</p>
+<p><strong>子女入学</strong>（正文避坑与 1.3）：报名窗口期短，错过孩子上学麻烦；入学条件和报名时间提前查（正文 1.3），转学的联系转入地教育局和学校办学籍转接（正文 Q8）。</p>
+<h2 id="sec-14">车牌、驾驶证与异地就医详解</h2>
+<p><strong>车牌与驾驶证</strong>（正文 Q7 与 Q9）：车牌看当地限行和迁入政策，外地车牌可能受限，不查限行会被罚（正文避坑）；驾驶证可以到新居住地车管所办理转入，带身份证、驾驶证、照片。</p>
+<p><strong>异地就医</strong>（正文 Q6 与避坑）：先备案，选定点医院，出院直接结算或回参保地报销；不转医保备案，异地看病报销比例低——备案流程展开见 <a href="F-09-%E5%BC%82%E5%9C%B0%E5%B0%B1%E5%8C%BB%E5%A4%87%E6%A1%88%E4%B8%8E%E7%BB%93%E7%AE%97%E5%85%A8%E6%B5%81%E7%A8%8B.html">F-09 异地就医长文</a>。</p>
+<h2 id="sec-15">社保断缴的连锁影响详解</h2>
+<p>正文 Q10 与避坑的口径：医保待遇、购房资格、落户积分可能受影响，尽量无缝衔接。</p>
+<p>三个受影响面的具体机制：医保待遇——断缴期间就医报销受影响；购房资格——部分城市要求连续缴纳社保年限；落户积分——积分落户通常以连续社保为条件。对应的补救动作（正文 5）：医保不能结算的先自费保留发票回参保地报销；断缴的尽快以灵活就业身份续缴或在新单位续上。</p>
+<p><a href="../book/10-%E4%BA%BA%E7%94%9F%E8%8A%82%E7%82%B9/J-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B7%A8%E5%9F%8E%E5%AE%9A%E5%B1%85.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

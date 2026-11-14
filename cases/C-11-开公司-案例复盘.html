@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-11 开公司 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-11 开公司 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：注册资本认缴 1000 万拖着不缴，8 名股东把股权低价甩给「皮包公司」仍被判担责</a><a href="#sec-1">案例 2：注册资本 1 亿元减到 50 万元想甩掉 260 万元债务，二股东照样补充赔偿</a><a href="#sec-2">案例 3：身份证丢后被冒名登记成法定代表人，买动车票才发现自己被限高</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例一、二来自北京市海淀区人民法院 2025 年 5 月发布的涉股东出资责任纠纷典型案例（人物按发布口径脱敏），案例三来自新京报报道。来源附于每个案例开头。教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-11-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%BC%80%E5%85%AC%E5%8F%B8%E4%B8%AA%E4%BD%93%E6%88%B7.html">C-11 第一次开公司/个体户</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：注册资本认缴 1000 万拖着不缴，8 名股东把股权低价甩给「皮包公司」仍被判担责</h2>
+<ul>
+<li>来源：<a href="https://www.qiyelaw.com/partner/2025/0524/956.html">北京市海淀区人民法院涉股东出资责任纠纷典型案例（2025）：某装饰公司与杨某等股东损害公司债权人利益责任纠纷案</a></li>
+</ul>
+<p><strong>经过</strong>：某投资公司 2016 年成立，注册资本 1000 万元，发起股东杨某等 2 人，出资期限原为 2016 年，后来改成 2036 年。装饰公司对投资公司享有经生效判决确认的连带保证债权，执行却毫无收获。2021 年 12 月，还在诉讼期间，杨某等 8 名股东把全部股权转让给一家当月才成立、注册资本仅 5 万元的科技公司（90% 控股股东是位年近 90 岁的老人），出资期限又改成 2040 年。装饰公司起诉要求股东们担责。</p>
+<p><strong>哪一步走错</strong>：注册时把认缴当数字游戏——期限一拖再拖；负债缠身后又低价把股权转让给明显没有偿债能力的公司，想用「期限利益」把债务锁在公司壳里。认缴不是不缴，公司还不上钱时，期限利益是可以被击穿的。</p>
+<p><strong>正确做法</strong>：注册资本按实际需要和出资能力填，认缴期限别写几十年；公司经营不善要及早依法处理，转让股权也要找有实力的受让方，恶意转让逃债只会让期限利益丧失。对应正文避坑提醒——「注册资本虚高：认缴也是责任」。</p>
+<p><strong>结果</strong>：法院认定 8 名股东对转让原因和对价无法合理解释、受让方明显无偿债能力，存在逃债故意，出资期限利益丧失，判决 8 名股东在未出资本息范围内对转让前公司债务承担出资责任。</p>
+<h2 id="sec-1">案例 2：注册资本 1 亿元减到 50 万元想甩掉 260 万元债务，二股东照样补充赔偿</h2>
+<ul>
+<li>来源：<a href="https://www.qiyelaw.com/partner/2025/0524/956.html">北京市海淀区人民法院涉股东出资责任纠纷典型案例（2025）：某光电公司与王某、某唱片公司股东损害公司债权人利益责任纠纷案</a></li>
+</ul>
+<p><strong>经过</strong>：某投资公司 2014 年成立，注册资本 1 亿元，王某与某唱片公司各持股 50%。2015 年，公司正被某光电公司起诉期间，两名股东决议把注册资本减到 50 万元并办理了变更登记，没有通知债权人。此后法院判决投资公司应付 260 万元租赁费，执行时公司已无财产。光电公司起诉两名股东，要求他们在 9550 万元减资范围内承担补充赔偿责任。</p>
+<p><strong>哪一步走错</strong>：把减资当成逃债通道——在诉讼未了时火速减资、又不通知已知债权人。减资要依法编制资产负债表、通知债权人并公告，跳过这些程序，减资在法律上就视同抽逃出资。</p>
+<p><strong>正确做法</strong>：注册时就要对资本规模有敬畏，后续不管增资还是减资都走法定程序：股东会决议、编制报表、通知债权人、公告、变更登记一步不能少。对应正文避坑提醒——「不办许可证、乱写经营范围」之外，资本动作同样要合规。</p>
+<p><strong>结果</strong>：法院认定未通知已知债权人违反减资法定程序，通过减资免除实缴义务实质无异于抽逃出资，判决两名股东在投资公司不能清偿部分承担补充赔偿责任。</p>
+<h2 id="sec-2">案例 3：身份证丢后被冒名登记成法定代表人，买动车票才发现自己被限高</h2>
+<ul>
+<li>来源：<a href="https://m.bjnews.com.cn/detail/1735221801168372.html">新京报：男子被冒名登记为公司法定代表人，法院判决撤销登记</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 6 月，某汽车服务公司向北京市昌平区市场监管局申请把法定代表人、股东变更为徐某，提交了他的身份证复印件和带有「徐某」签名的股权转让协议，当日获准。公司实际用的是徐某 2018 年已挂失的旧身份证。2021 年 4 月，该公司被纳入失信被执行人名单、法定代表人被限制高消费，徐某买动车票时才发现自己「被限高」，于是起诉要求撤销登记。笔迹鉴定显示登记材料上的签名并非他本人书写。</p>
+<p><strong>哪一步走错</strong>：身份证丢失后虽然挂失了，但风险意识停在了挂失这一步；对「代办注册」「借用身份证」这类要求毫无防备。把身份证复印件随手给人，就可能替别人扛起一家公司的全部法律责任。</p>
+<p><strong>正确做法</strong>：身份证丢失立即挂失并保留回执，这是本案翻盘的关键证据；办公司要么本人到场、要么委托可信的人，复印件注明用途，绝不把证件借给他人注册「壳公司」。对应正文特殊情况——「被冒名登记：向登记机关申请撤销，保留报警和笔迹鉴定材料」。</p>
+<p><strong>结果</strong>：昌平法院认为市场监管局虽已尽形式审查义务，但签名非本人书写、身份证系被冒用，登记缺乏事实依据，判决撤销将徐某登记为该公司法定代表人和股东的登记行为。</p>
+<hr>
+<p>以上案例的共同教训，对应正文的一条主线：开公司登记的每一个数字、每一份签名都是法律责任。注册资本按能力认缴，资本变动走法定程序，身份证和签名管好——注册越随便，注销和担债越痛苦。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

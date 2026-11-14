@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>H-09 房屋报修 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">H-09 房屋报修 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：假冒 182 个品牌建「官方维修」网站，收维修费 1972 万余元</a><a href="#sec-1">案例 2：搜十个品牌售后，六个是假 400——「小病大修」维修费打水漂</a><a href="#sec-2">案例 3：楼上漏水七八年拒不配合，法院判决「必须修好为止」</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民检察院典型案例及权威媒体报道；教训部分对应 <a href="../book/08-%E5%B1%85%E4%BD%8F%E4%B8%8E%E7%94%9F%E6%B4%BB/H-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%88%BF%E5%B1%8B%E6%8A%A5%E4%BF%AE%E4%B8%8E%E6%89%BE%E7%BB%B4%E4%BF%AE%E5%B8%88%E5%82%85.html">H-09 第一次房屋报修与找维修师傅</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：假冒 182 个品牌建「官方维修」网站，收维修费 1972 万余元</h2>
+<ul>
+<li>来源：<a href="https://news.bjd.com.cn/2026/04/22/11703396.shtml">最高人民检察院知识产权保护典型案例之王某、魏某某假冒注册商标案（京报网 2026-04-22）</a></li>
+</ul>
+<p><strong>经过</strong>：2019 年 12 月，王某、魏某某成立一家网络科技有限公司经营家电维修服务。2022 年至 2024 年，二人在未经商标权利人许可的情况下，安排员工搭建假冒海尔、海信等 182 个知名家电品牌的维修网站。用户搜索品牌维修关键词后进入假冒网站，拨打上面的 400 电话，由假冒「官方客服」接单，再派维修人员上门。两年多时间他们收取维修服务费共计 1972 万余元，违法所得 815 万余元，涉及全国上千名消费者。2024 年 1 月二人被公安机关抓获。</p>
+<p><strong>哪一步走错</strong>：消费者把搜索引擎排在前面的「官方维修网站」当成了官方——正文避坑提醒第一条写明「搜索引擎直接打 400 报修：假冒官方售后重灾区」，正文 2.2 引用的媒体实测显示搜索结果里的 400 电话六成是假冒号码。这些假冒网站连品牌标志都与官网一致，靠肉眼看根本分不出，唯一的可靠来源只有产品说明书、品牌官网和官方 App。</p>
+<p><strong>正确做法</strong>：售后电话认说明书和官网——报修前先翻产品说明书或到品牌官网查公布的客服电话，正文 Q2 写明搜索引擎排名靠前的 400 电话不可信。上门维修当天要求师傅先出报价、确认再修，更换配件看是不是新品、旧件留给自己，修完拿报价单或收据并记下保修期。发现被假冒售后坑了，凭记录打 12315 投诉。</p>
+<p><strong>结果</strong>：2025 年 2 月 17 日青岛市市南区检察院以假冒注册商标罪提起公诉，同年 12 月 31 日青岛市市南区法院分别判处王某、魏某某有期徒刑三年九个月并处罚金。二人退缴违法所得并赔偿权利人经济损失 900 万元，判决已生效。该案被最高人民检察院列入 2026 年 4 月发布的知识产权保护典型案例。</p>
+<h2 id="sec-1">案例 2：搜十个品牌售后，六个是假 400——「小病大修」维修费打水漂</h2>
+<ul>
+<li>来源：<a href="https://www.thepaper.cn/newsDetail_forward_34283398">澎湃新闻「马上测」实测假冒 400 售后（2026-10-19），央视新闻同期报道</a></li>
+</ul>
+<p><strong>经过</strong>：澎湃新闻「马上测」通过搜索引擎实测十个家电品牌的售后电话，其中六个搜到假冒 400 号码，五个假冒网页出现在检索首页、三个位于首页顶部。接线人员以「品牌专修」「第三方合作维修」等话术回避身份，这些号码经品牌官方客服核实均为假冒。央视新闻报道的消费者遭遇是：搜索售后落入假冒 400 陷阱，「花费数百上千元维修费，家电故障未解决甚至进一步恶化」，维修方事后失联。报道还揭开了产业链：400 号码可被代理商批量办理、转包倒卖，登记主体与实际控制人不一致，难以追溯责任人。报道刊出后，两家关联维修企业被南京两区市场监管部门调查。</p>
+<p><strong>哪一步走错</strong>：消费者的第一反应是「搜一下官方电话」，却不知道搜索结果是可以花钱买的——假冒者靠竞价排名就能排到官网前面。电话里不问价就让人上门，等于把定价权完全交给对方，于是「几十块的故障」被报成「换整个部件」，正文 Q3 提醒的「整个部件都得换怎么办」正是这类套路的标准话术。</p>
+<p><strong>正确做法</strong>：报修电话只从机身铭牌、保修卡、品牌官网三个来源获取；电话里先问清上门费、检测费、配件怎么算钱，明显高出市场价数倍的报价当面拒修换人，只付上门费（正文 Q1 的行情是上门费几十元）。修完要收据或发票——正文 Q12 写明开不出来的本身就是一个信号。</p>
+<p><strong>结果</strong>：报道推动平台和监管行动：多个假冒 400 电话被关闭，社交平台治理改善，两家关联维修企业被市场监管部门调查。多家被冒名的家电企业回应称将持续监测、打击第三方冒充官方售后的行为。</p>
+<h2 id="sec-2">案例 3：楼上漏水七八年拒不配合，法院判决「必须修好为止」</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.com.cn/tech/2021-11-09/doc-iktzscyy4425603.shtml">广州日报·大洋网（新浪转载）：楼上漏水不配合维修，法院判令强制维修（2021-11-09）</a></li>
+</ul>
+<p><strong>经过</strong>：广州某小区 1402 房业主杨某夫妇自 2018 年 8 月起发现主卧、次卧卫生间的天花板和墙面不同程度漏水，楼上 1502 房业主曾某夫妇不愿配合，问题长期得不到解决。2019 年 4 月，杨某夫妇对漏水状况进行公证取证，5 月向广州市越秀区人民法院起诉。鉴定结论显示，漏水源于 1502 房次卧卫生间排污管与沉箱连接处不严密，以及主卧卫生间公共落水管井漏水。法院一审、二审均判曾某夫妇败诉。</p>
+<p><strong>哪一步走错</strong>：楼上业主以为「房子过了保修期就与我无关」「不配合你也拿我没办法」，把邻居的取证和沟通一拖再拖。正文 2.1 写明楼上邻居责任的路径是「先协商，物业可协助联系，不成的走侵权索赔」，本案法官也点明：房屋防渗漏工程有保修期限，但业主对房屋的法定管理义务没有期限。而受损一方的正确动作杨某夫妇都做了——公证取证、起诉索赔，这正是正文 5 特殊情况里「现场拍照，定责后按责任分担维修」的标准流程。</p>
+<p><strong>正确做法</strong>：发现漏水先固定证据——拍照、录音录像，必要时公证；漏点在他家侧的先请物业到场查看留记录，物业和社区协调不成再起诉，凭维修票据和鉴定主张赔偿（正文 Q6）。楼上住户拒不配合导致损失扩大的，法院可判其承担相应责任；判后仍不履行可申请强制执行。</p>
+<p><strong>结果</strong>：一审判决曾某夫妇须维修 1502 房两个卫生间直至不再漏水，并修复 1402 房受损的卫生间顶板，同时承担楼下业主的公证费和鉴定费；曾某夫妇上诉后，广州市中级人民法院二审驳回上诉、维持原判。该判决属于强制履行义务，而非单纯金钱赔偿——不修，法律可以一直追。</p>
+<hr>
+<p>以上案例对应正文的三条主线：报修电话认说明书和官网、先报价确认再修并留凭证、漏水纠纷先取证再走物业和法律程序。维修这行「搜来的官方」最危险，钱和证据抓在自己手里才有底气。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

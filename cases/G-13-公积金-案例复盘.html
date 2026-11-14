@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-13 公积金 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-13 公积金 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：伪造结婚证和购房合同提取 20 万元，两国企职工进了失信黑名单</a><a href="#sec-1">案例 2：内鬼加黑中介「一条龙」骗提，80 余人被列失信、9 名中介被逮捕</a><a href="#sec-2">案例 3：东莞一次通报 11 人违规提取，拒不退回的被申请法院强制执行</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自公积金管理部门官方通报和新华社报道；教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-13-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8F%90%E5%8F%96%E5%85%AC%E7%A7%AF%E9%87%91%E4%B8%8E%E5%8A%9E%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%B7%E6%AC%BE.html">G-13 第一次提取公积金与办公积金贷款</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：伪造结婚证和购房合同提取 20 万元，两国企职工进了失信黑名单</h2>
+<ul>
+<li>来源：<a href="https://gjj.hainan.gov.cn/hngjj/xgxw/201703/7f29a453a1e14101ac5497833a531b3e.shtml">海南省住房公积金管理局网站通报（2017-03-06，原载南国都市报）</a></li>
+</ul>
+<p><strong>经过</strong>：乐东某国企两名职工文某、吴某某想提取公积金，找到不良中介「阿海」。两人以购买保障性住房为由、以夫妻名义共同申请：文某申请提取 15 万元、吴某某 5 万元，合计 20 万元；结婚证、购房合同等全套材料都由中介伪造，两人实际并未购房，也不是夫妻关系，只需提供身份证复印件、照片和电话。因为申请材料「齐全」，这笔提取经初审、复审后顺利通过。乐东公积金管理局在事后稽核时向房管部门和售楼单位协查核实，发现造假，随后追回了全部骗提款项。</p>
+<p><strong>哪一步走错</strong>：把「找中介办提取、材料他来搞定」当成省事的捷径——实际上是花钱给自己买了两条违法记录：本人伪造材料骗提，中介伪造国家机关证件和印章。两人以为材料「做全套」就查不出来，但公积金中心的稽核会拿合同去房管部门和售楼处对质，一查一个准。</p>
+<p><strong>正确做法</strong>：对应正文 4 的避坑提醒「听信『代提公积金』中介：伪造租房合同、发票属于骗提，会被记入信用记录并追回资金，中介费也打水漂」。公积金提取本身不收费，按正文 1.2 用真实材料走正规情形——租房提取、购房提取、还贷提取都有对应通道，条件不够就等条件，不要制造条件。所有「内部提取」「帮你包装」的小广告，直接当骗局处理。</p>
+<p><strong>结果</strong>：两人被责令限期退还全部骗提资金，骗提行为通报所在单位，列入公积金管理局失信黑名单，一定期限内本人及配偶的提取申请和贷款申请均不受理；中介「阿海」因涉嫌伪造国家机关证件和印章被公积金管理局向公安机关报案，提请立案侦查。</p>
+<h2 id="sec-1">案例 2：内鬼加黑中介「一条龙」骗提，80 余人被列失信、9 名中介被逮捕</h2>
+<ul>
+<li>来源：<a href="http://www.news.cn/local/2022-01/20/c_1128283983.htm">新华社《不符合条件也能取公积金？——起底骗提套取公积金“黑色链条”》（2022-01-20）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 5 月，一张「内部提取公积金」的小广告被转发进百色市住房公积金管理中心的工作群，中心科长假扮职工致电摸清手法，锁定了中心原聘用人员王某祥。调查发现，王某祥与「黑中介」曾某城等人内外勾结：内鬼负责系统内操作，中介招揽客户，专人伪造购房合同、工程建设规划许可证和各类印章，客户只需提供身份证和银行卡，中介从中抽取骗提总额 15% 至 25% 的好处费。约 80 余人经此违规提取公积金，85 人被列入失信名单；团伙共 11 人被抓，已追回 538.78 万元，尚有 21 人未退回 230.11 万元。</p>
+<p><strong>哪一步走错</strong>：参与骗提的职工以为「钱是我的，怎么提是我的自由」——但住房公积金只能按《住房公积金管理条例》规定的情形提取，伪造合同、证明和印章骗提不是「提前取自己的钱」，而是违法行为，提供身份证和银行卡的那一刻就成了造假链条上的一环。中心系统里「业务激增、40 笔业务在非工作时间办理」这种异常，稽核系统看得一清二楚。</p>
+<p><strong>正确做法</strong>：对应正文 2.1「线上提取是多数情形首选」：用当地公积金中心 App、小程序按真实情形提交，可提金额系统按规则算好，不经过任何第三方；拿不准自己符合哪种情形，拨 12329 问，而不是找中介问。正文还提醒：离职销户、租房提取等都有正规通道和时限，宁可多等几个月，也不要在征信和信用记录上留永久污点。</p>
+<p><strong>结果</strong>：团伙中 9 人因涉嫌伪造、变造、买卖国家机关公文、证件、印章罪被逮捕；参与骗提的职工被责令限期退回资金，逾期不退的取消 3 至 5 年内提取和贷款资格、纳入社会信用体系失信黑名单，公职人员线索移交纪检监察部门。</p>
+<h2 id="sec-2">案例 3：东莞一次通报 11 人违规提取，拒不退回的被申请法院强制执行</h2>
+<ul>
+<li>来源：<a href="https://dggjj.dg.gov.cn/gkmlpt/content/4/4414/post_4414329.html">东莞市住房公积金管理中心《关于对违规提取住房公积金职工的通报》（2025-07-24）</a></li>
+</ul>
+<p><strong>经过</strong>：东莞市住房公积金管理中心在 2025 年上半年查处中，点名通报了罗海平、李可荣、黄泽鑫等 11 人，认定他们使用虚假资料、虚构住房消费行为提取住房公积金，违规提取金额从约 7.2 万元到 28 万元不等，其中罗海平 72190.36 元、蔡国军 28 万元为通报所列最高一笔。通报列明依据：《中华人民共和国治安管理处罚法》第五十二条、《住房公积金管理条例》第五条和第二十四条，以及《东莞市住房公积金提取管理办法》。由于这 11 人拒不退回违规提取的资金，中心已申请人民法院强制执行。</p>
+<p><strong>哪一步走错</strong>：11 个人的共同点是「虚构住房消费」——用假的租赁、购房资料把账户里的钱套出来。他们大概把公积金中心当成只审材料不查真伪的窗口，但虚构住房消费行为一经查实，处理不只停在「把钱退回去」：拒不退回就上法院强制执行，伪造资料本身还可能触发治安处罚。</p>
+<p><strong>正确做法</strong>：对应正文 1.2「按用途备材料」：租房提取要凭真实租赁合同，部分城市还要求备案或发票；购房提取要在合同生效或拿证后 1 年内办，材料是购房合同或不动产权证、发票或契税凭证。材料造假从来不是「技术处理」，而是正文 0 那句「先问当地公积金中心再动手」要拦住的事——每个城市 App 里都能在线试算可提额度，合法路径够用，不需要冒险。</p>
+<p><strong>结果</strong>：11 人被公开通报并申请人民法院强制执行退回违规提取资金。官方通报本身就是给所有缴存职工的警示：提取记录终身可查，执行到位之前，账户和信用都处在冻结状态。</p>
+<hr>
+<p>以上案例对应正文的三条主线：公积金是「条件提取」不是「想提就提」、「代提」中介包办的是伪造材料这条罪、违规提取的账单包括退钱加失信记录。租房、购房、还贷、销户每条正规通道都在正文 1.2 列了清单，先查当地规则，永远快过事后补救。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>B-09 身份证 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">B-09 身份证 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：丢证后户口没落实补不了，她自费办了张「真信息假证」被提起公诉</a><a href="#sec-1">案例 2：捡到一张身份证「物尽其用」，数罪并罚获刑五年四个月</a><a href="#sec-2">案例 3：身份证丢过一次、也补办了，四年后仍被冒名开公司卡住创业</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自《最高人民法院公报》刊载判例和权威媒体报道；教训部分对应 <a href="../book/02-%E8%AF%81%E4%BB%B6%E4%B8%8E%E8%B7%A8%E5%A2%83/B-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%9E%E8%BA%AB%E4%BB%BD%E8%AF%81%E4%B8%8E%E8%A1%A5%E5%8A%9E%E8%BA%AB%E4%BB%BD%E8%AF%81.html">B-09 第一次办身份证/补办身份证</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：丢证后户口没落实补不了，她自费办了张「真信息假证」被提起公诉</h2>
+<ul>
+<li>来源：<a href="http://gongbao.court.gov.cn/Details/3368e015e8bf057c3dbf2d4b56af4d.html">《最高人民法院公报》：张某华伪造居民身份证案（公诉机关上海市静安区人民检察院，终审裁定 (2004)沪二中刑终字第220号）</a></li>
+</ul>
+<p><strong>经过</strong>：张某华不慎遗失居民身份证，因户口未落实，无法向公安机关申请补办。2002 年 5 月底，她用自己的照片和真实的姓名、身份证号码、暂住地地址，出资让他人伪造了一张居民身份证。2004 年 3 月 18 日，她持这张证在上海中国银行普陀支行办理正常的银行卡取款业务时，被银行工作人员发现而案发。上海市静安区人民检察院以伪造居民身份证罪对她提起公诉，检察机关还提起抗诉，主张「内容真实不改变犯罪性质」。</p>
+<p><strong>哪一步走错</strong>：把「补办办不下来」当成了造假证的理由——证上的信息全是真的，她便以为这只是「补个证」。但她走的是伪造程序而不是法定补办程序，行为本身就违反身份证管理法规，最终要靠一审、抗诉、二审来确认罪与非罪的边界。今天身份证异地受理已全国通办（正文 Q5），当年那种「办不下来」的死角已大幅收窄，「办不下来所以造假」更站不住。</p>
+<p><strong>正确做法</strong>：正文 Q5 写明：身份证丢了人在外地也能补办，受理地公安机关以全国人口信息库核验身份，补领工本费 40 元；急着用就申领临时身份证，3 日内发放。户口登记有问题的，先按正文 1.1 的顺序把户口簿变更登记办妥，再办身份证——顺序可以多跑几趟，不能跳到「找人做一张」。</p>
+<p><strong>结果</strong>：一审法院认定她无实施违法犯罪的故意、仅用于正常生活，情节显著轻微，宣告无罪；检察院抗诉后，上海市第二中级人民法院于 2004 年 7 月 22 日裁定驳回抗诉、维持原判。无罪是法官对个案边界的把握，不是对「自己造证」的许可——换一个使用场景，结论可能完全不同。</p>
+<h2 id="sec-1">案例 2：捡到一张身份证「物尽其用」，数罪并罚获刑五年四个月</h2>
+<ul>
+<li>来源：<a href="https://www.zhijiangrongmei.cn/content/4695633">芷江融媒（县融媒体中心）报道：芷江法院判决王某冒用他人身份证案（2022-09-02）</a></li>
+</ul>
+<p><strong>经过</strong>：2017 年，80 后女子王某在怀化火车站捡到向某玲的居民身份证，没有上交，而是留作己用。2019 年至 2020 年间，她多次用这张证购买火车票、在长沙怀化等地住宿登记，还办理了工商营业执照；2020 年 3 月，她伙同李某刚凭伪造的村委会证明，以向某玲名义在银行办理借记卡；同年 7 月，又冒用向某玲身份在某金融公司办理 64932 元车辆按揭贷款购车，此后仅还了 8 期共 17477.52 元。案发时贷款尚欠本金 52582 元。</p>
+<p><strong>哪一步走错</strong>：把「捡到的证」当成可以随便刷的身份，从买票住宿一路滑到冒名贷款。每一步在法律上都在加码：冒用他人身份证可处 200 元至 1000 元罚款或 10 日以下拘留，冒名办卡贷款则进入妨害信用卡管理罪、盗用身份证件罪的射程。对失主向某玲来说，这正是正文避坑提醒「旧证留在手里有被冒用的风险」的反面——丢证不挂失，别人就能拿它开卡贷款。</p>
+<p><strong>正确做法</strong>：捡到他人身份证应交到派出所，不能留用，更不能拿去办任何业务；自己的证丢了，按正文 Q5 先挂失再补领（异地可办、补领 40 元），让丢的那张证尽早不再可用，急用就办 3 日可取的临时证。发现身份被冒用，第一时间报案并保存回执，办卡贷款记录逐笔向银行和金融公司申诉。</p>
+<p><strong>结果</strong>：芷江法院认定王某构成妨害信用卡管理罪、盗用身份证件罪、重婚罪，连同原犯诈骗罪（有期徒刑四年十个月、罚金 4 万元）数罪并罚，决定执行有期徒刑五年四个月，并处罚金 5.3 万元；同案李某刚被判拘役六个月、罚金 1 万元。未还的 5 万余元贷款本金最终由家属代为还清。</p>
+<h2 id="sec-2">案例 3：身份证丢过一次、也补办了，四年后仍被冒名开公司卡住创业</h2>
+<ul>
+<li>来源：<a href="http://legal.people.com.cn/n1/2019/0722/c42510-31246781.html">法制日报调查报道：身份证遗失被冒用注册公司维权记（2019-07-22，人民网转载）</a></li>
+</ul>
+<p><strong>经过</strong>：湖南的伍先生常年在外打工，四年前在火车站丢过一次身份证，当时已经挂失补办。他回乡创业，店铺装修完去办营业执照，却被告知办不了——他名下在武汉有一家 2017 年底因违规被吊销的投资公司，他已因此上了「黑名单」。可他 20 多年没去过武汉，注册用的正是那张早已挂失的旧证。工商部门表示无法直接注销，让他报案或起诉；派出所不受理报案，法院让他自费做笔迹鉴定；为开这张证明他骑摩托车跑了几百公里，十几次往返武汉，损失几十万元，店铺迟迟开不了业。</p>
+<p><strong>哪一步走错</strong>：他本人几乎没做错什么，真正的漏洞在于「挂失不等于旧证失效」——报道指出，被挂失的身份证其实还能用，每年丢失、被盗的二代证数以百万计，在网络黑市被公然叫卖。被冒名者事后维权，往往要自费笔迹鉴定、走行政诉讼，成本远高于丢证那一刻。</p>
+<p><strong>正确做法</strong>：丢证除了按正文 Q5 挂失补办，还要把后续动作做全：保留补办回执和报案记录，需要时登报或线上声明作废；定期查名下工商登记和个人征信，发现「被股东」「被法人」立即向公安机关报案并向登记机关申请撤销，不要拖到办业务被卡。换领新证拿到的，旧证按正文 Q11 的要求交回派出所，别当纪念品留着。</p>
+<p><strong>结果</strong>：报道刊发时，伍先生名下被冒名注册的公司仍未注销，创业计划搁置，损失已达几十万元；同期山西程先生被冒名在上海注册公司，仅律师费就约 2 万元、每个签名鉴定费 2000 多元。一张 40 元的补办业务，拖成了一场以年计的维权。</p>
+<hr>
+<p>以上案例对应正文的三句话：丢证当天就补办，异地可办、急用有临时证，别给「办不下来」找造假证的借口；捡到的证必须上交，冒用它的人从罚款一路走到数罪并罚；挂失补办不是终点，旧证上交、留好凭证、定期查名下异常，才算是把这张卡在别人手里的「身份」真正关掉。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

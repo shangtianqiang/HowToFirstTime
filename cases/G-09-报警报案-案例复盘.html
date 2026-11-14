@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-09 报警报案 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-09 报警报案 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：公安撤案后受害单位申请检察监督，案件重新立案并判决</a><a href="#sec-1">案例 2：醉酒后谎报「要跳桥」，行政拘留三日</a><a href="#sec-2">案例 3：患小脑萎缩的老人走失，家属报警后警方 17 小时找回</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民检察院指导性案例、公安机关官方通报和权威媒体报道；教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8A%A5%E8%AD%A6%E6%8A%A5%E6%A1%88.html">G-09 第一次报警/报案</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：公安撤案后受害单位申请检察监督，案件重新立案并判决</h2>
+<ul>
+<li>来源：<a href="https://dssqjcy.dg.gov.cn/dssqdsjcy/yasf/202512/64e4e8f4d25a422980706c3a91e07423.shtml">最高人民检察院第五十九批指导性案例（2025-12）：钟某某盗窃立案监督案（检例第239号）全文</a></li>
+</ul>
+<p><strong>经过</strong>：钟某某是物流公司聘用的货车司机，负责把畜牧公司的散装饲料运送到养殖户料仓。2021 年 2 月至 2022 年 2 月，他利用卸货环节秘密截留饲料，还提前录好虚假拆封和空厢视频应付微信群核验，转卖获利。2022 年 2 月 13 日，江西宁都县公安局以涉嫌盗窃罪立案，2 月 18 日提请批捕；检察院认为几方权利义务关系未查明、截留数量未查清，以事实不清、证据不足不批捕。此后补充侦查没有实质进展，2023 年 11 月 24 日公安机关以「不应对犯罪嫌疑人追究刑事责任」为由撤销案件。2024 年 1 月，涉案畜牧公司认为撤案不当，向宁都县检察院提出书面监督申请。</p>
+<p><strong>哪一步走错</strong>：对受害单位来说，立案不等于万事大吉——证据不足不捕、两年后撤案，如果对撤案消息不吭声，案子就真的死了。好在这家公司得知撤案后一个月左右就提交了书面监督申请，没有把「等通知」拖成「没下文」。</p>
+<p><strong>正确做法</strong>：报案后要跟进而不是干等——拿受案回执、记办案民警联系方式，定期询问进展（对应正文 2.4 跟进）。对不立案或撤案决定不服，按正文 2.5 的顺序走救济：向作出决定的公安机关申请复议，对复议不服向上一级公安机关申请复核，也可以向检察院申请立案监督。</p>
+<p><strong>结果</strong>：检察院调查核实后于 2024 年 9 月提出监督意见，公安机关 9 月 27 日对钟某某及涉嫌收赃的杨某某重新立案；经补充侦查查明盗窃饲料 4.3 万公斤、涉案 11.6 万余元，2025 年 1 月 14 日法院分别以盗窃罪、掩饰隐瞒犯罪所得罪判处二人刑罚。该案成为最高检第五十九批指导性案例（检例第 239 号）。</p>
+<h2 id="sec-1">案例 2：醉酒后谎报「要跳桥」，行政拘留三日</h2>
+<ul>
+<li>来源：<a href="https://gaj.gz.gov.cn/gkmlpt/content/9/9609/post_9609285.html">广州市公安局（2024-04-22）：醉酒状态乱报警、报假警？拘！</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 4 月 1 日清晨 6 时许，广州增城的刘某拨打 110，称自己准备在增城大桥轻生。民警赶到桥边却不见人影，电话也无法接通；事后查明，报警时他正在某饭馆里醉酒，并无轻生倾向。一起看似「人命关天」的警情，就此被证实是谎报。</p>
+<p><strong>哪一步走错</strong>：把 110 当成酒后发泄、博关注的工具，没想到每一次假警情都要真警力去核实——出警、排查、联系，占用的正是别人救命的时间。「喝了酒」不是免责理由，酒醒之后拘留照下。</p>
+<p><strong>正确做法</strong>：110 只报真实、紧急的警情，报警时如实说清地点、事件、人数、伤情、姓名电话（对应正文 2.1）；非紧急事项到派出所报案或拨 12345 咨询，别占用紧急线路；情绪失控时让清醒的同伴代为处理，酒后拿不准的事第二天再说。</p>
+<p><strong>结果</strong>：刘某因谎报警情、虚构事实扰乱公共秩序，被依据《治安管理处罚法》处以行政拘留三日。同批通报还公布了 4 月 8 日另一起报假警被拘案，并列出捏造警情、谩骂接警员、反复拨打骚扰、软件自动拨打占用线路等恶意报警行为，提醒切勿以身试法。</p>
+<h2 id="sec-2">案例 3：患小脑萎缩的老人走失，家属报警后警方 17 小时找回</h2>
+<ul>
+<li>来源：<a href="https://news.qq.com/rain/a/20250314A06FWE00">腾讯新闻（2025-03-14）：17小时走了40公里！苏州警方找回走失老人</a></li>
+</ul>
+<p><strong>经过</strong>：2025 年 3 月的一天早上 8 时，苏州杨先生患小脑萎缩的父亲没带手机，从姑苏区家中走出后失联。家人四处寻找无果后报警。光福派出所民警通过视频监控一路追踪，发现老人从友新、枫桥、科技城方向一路向太湖走；因初春夜间气温低、湖边风大湿冷，警方分成视频追踪和地面搜寻两组同时推进。老人被找到时已经走了约 40 公里，接近一个马拉松的距离。</p>
+<p><strong>哪一步走错</strong>：让患认知障碍的老人独自外出、身上没带手机和联系卡，风险在出门那一刻就埋下了；发现失联后先靠自己「四处找」了一圈才报警，错过的是监控里最好追踪的一段轨迹。所谓「失踪不满 24 小时警察不受理」纯属误区，越早报警，监控越完整。</p>
+<p><strong>正确做法</strong>：走失不需要等 24 小时，发现失联立即报警（对应正文 Q9）；报警时说清体貌特征、最后出现的时间和地点、老人患病情况——警方调监控、组织搜寻全靠这些信息定起点。平时给老人制作写有住址和联系方式的卡片随身携带，佩戴定位手环，尽量不让认知障碍老人独自外出。</p>
+<p><strong>结果</strong>：次日将近凌晨 1 时，民警在太湖一号桥附近找到老人，所幸无外伤，带回派出所照顾后交还家属；杨先生次日送锦旗致谢，民警叮嘱家属今后务必细心照看。</p>
+<hr>
+<p>三起案例对应正文的三件事：报案后拿回执、记民警、跟进展，不立案还有复议、复核和检察监督三条路；110 是生命线，谎报不但浪费警力还要拘留；走失、被侵害这类紧急情况，第一时间报警永远是对的——不存在「等满 24 小时」的说法。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

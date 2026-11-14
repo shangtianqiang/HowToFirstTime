@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>七项专项附加扣除逐项教程 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">七项专项附加扣除逐项教程</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">先搞清三个共同规则</a><a href="#sec-1">一、3 岁以下婴幼儿照护</a><a href="#sec-2">二、子女教育</a><a href="#sec-3">三、继续教育</a><a href="#sec-4">四、大病医疗</a><a href="#sec-5">五、住房贷款利息</a><a href="#sec-6">六、住房租金</a><a href="#sec-7">七、赡养老人</a><a href="#sec-8">扣除方式怎么选：按月扣还是汇算扣</a><a href="#sec-9">年度汇算与免办条件</a><a href="#sec-10">避坑清单（对应正文避坑提醒）</a><a href="#sec-11">分摊与冲突场景详解</a><a href="#sec-12">收入明细核对与申诉详解</a><a href="#sec-13">年度操作时间线</a><a href="#sec-14">汇算操作五步详解</a><a href="#sec-15">退税失败的排查与简易申报</a><a href="#sec-16">资料留存的明细清单</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%B8%AA%E7%A8%8E%E7%94%B3%E6%8A%A5.html">G-06 第一次个税申报</a> 的专题长文，按正文所引国发〔2018〕41号、国发〔2022〕8号、国发〔2023〕13号等文件口径，把 7 项专项附加扣除逐项展开：每项讲清条件、标准、填报入口和常见错误。所有标准数字以正文表格为准；资料留存 5 年。</p>
+</blockquote>
+<h2 id="sec-0">先搞清三个共同规则</h2>
+<p><strong>第一，扣的是什么</strong>：应纳税所得额 = 收入额 − 6 万元（每月 5000 元）− 专项扣除（社保、公积金个人部分）− 专项附加扣除 − 其他扣除（正文 1.1）。专项附加扣除是在 6 万元之上的额外减除。</p>
+<p><strong>第二，在哪填</strong>：「个人所得税」App 首页「专项附加扣除填报」，选扣除年度和扣除方式（正文 2.2）。扣除方式分两种：单位按月扣除，或年度汇算时扣除——大病医疗只能在年度汇算时扣，其余可二选一（正文 1.2）。</p>
+<p><strong>第三，留什么</strong>：相关资料留存 5 年（正文 1.2 与 2.6）。</p>
+<h2 id="sec-1">一、3 岁以下婴幼儿照护</h2>
+<ul>
+<li>标准：每个婴幼儿每月 2000 元。</li>
+<li>填报：在 App 里填婴幼儿身份信息，选扣除比例与方式。</li>
+<li>常见错误：孩子出生当年忘了从出生当月起填报；父母双方重复按全额填报。</li>
+</ul>
+<h2 id="sec-2">二、子女教育</h2>
+<ul>
+<li>标准：每个子女每月 2000 元。</li>
+<li>填报：填子女教育阶段与起止时间。</li>
+<li>常见错误：子女教育阶段变化（如升入新学段）后没有更新信息，导致年度汇算时比对异常。</li>
+</ul>
+<h2 id="sec-3">三、继续教育</h2>
+<ul>
+<li>标准：学历（学位）继续教育每月 400 元，最长 48 个月；取得职业资格证书当年可扣 3600 元（正文 1.2 表格）。</li>
+<li>填报：学历继续教育按月扣；职业资格证在取得证书当年填报。</li>
+<li>常见错误：把非目录内的培训证书按 3600 元填报——只有正文口径里的职业资格继续教育适用，拿不准拨 12366。</li>
+</ul>
+<h2 id="sec-4">四、大病医疗</h2>
+<ul>
+<li>标准：医保目录内自付累计超过 1.5 万元的部分，年度限额 8 万元（正文 1.2）。</li>
+<li>填报：只能在<strong>年度汇算时</strong>扣除（正文 1.2）；金额可在医保 App 或结算单里查。</li>
+<li>常见错误：平时在单位按月预填了大病医疗——填了也扣不了；忘了累计的是「医保目录内自付」部分。</li>
+</ul>
+<h2 id="sec-5">五、住房贷款利息</h2>
+<ul>
+<li>标准：首套房贷利息每月 1000 元，最长 240 个月（正文 1.2）。</li>
+<li>填报：填贷款合同编号与扣除比例。</li>
+<li>常见错误：与住房租金同时填报——正文 Q4 口径是只能选一项；婚前双方各有一套房的扣除分配，按政策口径填报并留存资料。</li>
+</ul>
+<h2 id="sec-6">六、住房租金</h2>
+<ul>
+<li>标准：按城市每月 1500 元、1100 元或 800 元三档（正文 1.2）。</li>
+<li>填报：填租赁合同信息与工作城市。</li>
+<li>常见错误：与住房贷款利息重复填报（二选一）；主要工作城市与租房城市不一致时填错档位。</li>
+</ul>
+<h2 id="sec-7">七、赡养老人</h2>
+<ul>
+<li>标准：每月 3000 元；非独生子女分摊，每人不超过 1500 元（正文 1.2）。</li>
+<li>填报：填被赡养人信息与分摊方式。</li>
+<li>常见错误：非独生子女按全额 3000 元填——分摊上限是每人 1500 元；兄弟姐妹间分摊比例没约定清楚导致年度比对异常。</li>
+</ul>
+<h2 id="sec-8">扣除方式怎么选：按月扣还是汇算扣</h2>
+<p>正文 1.2 的口径：大病医疗在年度汇算时扣除，其余项可在单位按月扣除或汇算时扣除。选择逻辑：</p>
+<ol>
+<li>单位按月扣：当月工资少扣税，现金流更好。适合信息齐全、单位财务配合的情形。</li>
+<li>汇算时扣：次年 3 月 1 日到 6 月 30 日（正文 1.3）在 App 里统一处理。适合换工作、租房合同后补、不想让单位知道扣除内容的情形。</li>
+<li>换工作了：在新单位重新填报，或选择在年度汇算时扣除（正文 Q11）。</li>
+</ol>
+<h2 id="sec-9">年度汇算与免办条件</h2>
+<ul>
+<li>时间：次年 3 月 1 日到 6 月 30 日（正文 1.3）。</li>
+<li>免办：需要补税但年收入不超过 12 万元；补税金额不超过 400 元（2024–2027 年）；预缴与应纳一致；符合退税条件但不申请（正文 Q6）。</li>
+<li>补税要在 6 月 30 日前缴纳，拖着会产生滞纳金并影响信用（正文 1.4 与避坑）。</li>
+<li>收入不超过 6 万元且已预缴的，可用简易申报退税（正文 1.4）。</li>
+</ul>
+<h2 id="sec-10">避坑清单（对应正文避坑提醒）</h2>
+<ul>
+<li>山寨个税 App：认准国家税务总局发布的「个人所得税」（正文 Q12）。</li>
+<li>「退税代办」收费服务：自己在 App 办，不交手续费。</li>
+<li>虚填扣除：资料要真实，留存 5 年。</li>
+<li>不核对收入明细：被冒用身份报税要申诉（正文 2.3）。</li>
+<li>App 账号不外借（正文避坑）。</li>
+</ul>
+<h2 id="sec-11">分摊与冲突场景详解</h2>
+<p><strong>父母与子女的赡养分摊</strong>：正文 1.2 口径为每月 3000 元，非独生子女分摊、每人不超过 1500 元。分摊方式在 App 里选「平均分摊」或「约定分摊」，书面约定留存备查。</p>
+<p><strong>子女教育与婴幼儿照护的扣除比例</strong>：父母双方可各扣一半，也可约定由一方全额扣，App 里选择并锁定，年度内比例不可随意变更。</p>
+<p><strong>房贷与房租的取舍</strong>：正文 Q4 口径是只能选一项。主要工作城市有自有住房的用房贷利息项；在主要工作城市无房租房住的用租金项。两地在不同城市的，按主要工作城市判定。</p>
+<p><strong>扣除年度的选择</strong>：换工作、孩子升学、租房合同变更，都在 App 里改「扣除年度」对应的信息；正文 Q11 的口径是换工作在新单位重新填报，或选择在年度汇算时扣除。</p>
+<h2 id="sec-12">收入明细核对与申诉详解</h2>
+<p>正文 2.3 的流程展开：在 App「收入纳税明细查询」里逐笔核对扣缴单位、收入额、已缴税额。发现不属于自己的收入记录——比如前雇主误报、身份被冒用——在 App 里对当笔记录点「申诉」，同步联系扣缴单位或税务机关处理；申诉期间该笔记录不参与汇算。正文避坑提醒的正是这件事：不核对收入明细，被冒用身份报税会很被动。</p>
+<h2 id="sec-13">年度操作时间线</h2>
+<ol>
+<li>当年：入职或换工作后及时填报、更新专项附加扣除（正文 2.2）。</li>
+<li>次年 1–2 月：核对收入纳税明细，有误申诉（正文 2.3）。</li>
+<li>次年 3 月 1 日：年度汇算开放，用预填服务核对后申报（正文 2.4）。</li>
+<li>6 月 30 日前：补税完成（正文 2.5）。</li>
+<li>汇算后：截图申报结果，扣除资料归档（正文 2.6）。</li>
+</ol>
+<h2 id="sec-14">汇算操作五步详解</h2>
+<p>正文 2.1–2.5 的五步展开：</p>
+<ol>
+<li><strong>下载注册</strong>（2.1）：应用商店认准国家税务总局发布的「个人所得税」App；注册、实名认证、绑卡；人脸识别不过的去办税厅（正文 2.1 卡住口径）。</li>
+<li><strong>填报扣除</strong>（2.2）：按项目填、选扣除年度与方式；材料不齐先补材料（2.2 口径）。</li>
+<li><strong>核对收入</strong>（2.3）：「收入纳税明细查询」逐笔核对扣缴单位、收入额、已缴税额；不是自己的收入点「申诉」（正文 Q9）。</li>
+<li><strong>年度汇算</strong>（2.4）：用申报表预填服务，核对收入、扣除、税额，看应补/应退结果。</li>
+<li><strong>退税补税</strong>（2.5）：退税绑本人银行卡；补税 6 月 30 日前缴完。</li>
+</ol>
+<h2 id="sec-15">退税失败的排查与简易申报</h2>
+<p>正文 5 与 1.4 的口径：退税失败先检查银行卡是否本人、是否一类卡、状态是否正常；补税金额有异议的先核对收入和扣除，再向税务机关申请复核。</p>
+<p>简易申报的适用（正文 1.4）：收入不超过 6 万元且已预缴税款的，可以用简易申报退税——App 里流程更短。境外所得不适用本文，需另外申报（正文 5）。</p>
+<h2 id="sec-16">资料留存的明细清单</h2>
+<p>正文 1.2 与 2.6 的口径：专项附加扣除资料留存 5 年；保存收入记录、扣除凭证、退税补税记录；每年汇算后截图保存申报结果。住房贷款利息留贷款合同，住房租金留合同，大病医疗留结算单，继续教育留证书——对应每项扣除的凭证要求在 App 填报页有说明。</p>
+<p><a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%B8%AA%E7%A8%8E%E7%94%B3%E6%8A%A5.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

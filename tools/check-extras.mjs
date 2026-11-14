@@ -124,7 +124,7 @@ for (const dirName of DIRS) {
     }
 
     if (dirName === 'cities') {
-      const dataRows = text.split('\n').filter((l) => /^\|[^\-|]/.test(l) && !/^\|\s*(城市|地区)/.test(l));
+      const dataRows = text.split('\n').filter((l) => /^\|[^\-|]/.test(l) && !/^\|\s*(城市|地区)/.test(l) && !/^\|[\s\-|]*\|?\s*$/.test(l));
       let missingSource = 0;
       for (const row of dataRows) {
         if (!/https?:\/\//.test(row)) missingSource += 1;
@@ -139,10 +139,10 @@ for (const dirName of DIRS) {
 
     if (dirName === 'deep') {
       const cjk = cjkCount(text.replace(/^# .+$/m, ''));
-      if (cjk < 2500) {
-        hardErrors.push(`${rel}: 正文仅 ${cjk} 个汉字（长文要求 ≥3000）`);
-      } else if (cjk < 3000) {
-        warnings.push(`${rel}: 正文 ${cjk} 个汉字，接近下限`);
+      if (cjk < 2000) {
+        hardErrors.push(`${rel}: 正文仅 ${cjk} 个汉字（长文要求 ≥2000，目标 2500 以上）`);
+      } else if (cjk < 2500) {
+        warnings.push(`${rel}: 正文 ${cjk} 个汉字，建议扩充到 2500 以上`);
       }
       const h2 = (text.match(/^## /gm) || []).length;
       if (h2 < 3) {

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>新生儿证件与参保时间线详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">新生儿证件与参保时间线详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">事项总顺序与两条时限</a><a href="#sec-1">第一站：出生医学证明</a><a href="#sec-2">第二站：落户</a><a href="#sec-3">第三站：城乡居民医保参保</a><a href="#sec-4">第四站：社保卡</a><a href="#sec-5">特殊情形的处理路径</a><a href="#sec-6">费用清单</a><a href="#sec-7">轻信代办的坑</a><a href="#sec-8">特殊情形的办理路径详解</a><a href="#sec-9">医保追溯报销的机制详解</a><a href="#sec-10">特殊情形的办理路径详解</a><a href="#sec-11">医保追溯报销的机制详解</a><a href="#sec-12">特殊情形的办理路径详解</a><a href="#sec-13">医保追溯报销的机制详解</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-05-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%BB%99%E5%AD%A9%E5%AD%90%E4%B8%8A%E6%88%B7%E5%8F%A3%E5%8A%9E%E5%8C%BB%E4%BF%9D.html">E-05 第一次给孩子上户口/办医保</a> 的专题长文，按宝宝出生后的事项顺序展开：出生医学证明 → 落户 → 参保缴费 → 社保卡。数字口径出自正文；材料和参保期分城市，以当地为准。</p>
+</blockquote>
+<h2 id="sec-0">事项总顺序与两条时限</h2>
+<p>正文 30 秒速查的顺序：出生医学证明 → 户口登记 → 医保参保 → 社保卡。</p>
+<p>两条关键时限：婴儿出生后一个月以内申报出生登记（正文 Q3 所引《户口登记条例》第七条）；多数地区出生 90 天内参保可自出生之日起享受待遇（正文 30 秒速查与 Q6）。</p>
+<h2 id="sec-1">第一站：出生医学证明</h2>
+<p>正文 1.1 与 Q1 的要点：</p>
+<ul>
+<li>出院前在医院办理，带父母双方身份证。</li>
+<li>名字先想好——签发后改名要走变更流程。</li>
+<li>逐项核对：姓名、性别、出生日期、身份证号、父母信息。</li>
+<li>原件保管好：落户、医保、入学都要用；丢失补办要医院和卫健部门证明（正文避坑）。</li>
+</ul>
+<p>常见错误是名字没定就急着办（正文避坑「临时取名容易后悔」）——出院前和孩子父亲或母亲把名字敲定。</p>
+<h2 id="sec-2">第二站：落户</h2>
+<p>正文 2.2 与 Q2、Q3 的口径：随父随母自愿，到对应户籍地派出所办理；婴儿出生后一个月以内申报。</p>
+<p>材料清单（正文 1.2）：出生医学证明、父母双方户口簿、身份证、结婚证、出生登记申请表；非婚生育的按当地规定提供说明或亲子鉴定（正文 Q4）。</p>
+<p>办理要点：提交材料后核对户口簿上打印的姓名、性别、出生日期、身份证号；信息错了带出生证明和医院证明尽早申请更正（正文 Q10）。超期落户可能要说明原因（正文避坑）——别攒到满月才去。</p>
+<h2 id="sec-3">第三站：城乡居民医保参保</h2>
+<p>正文 2.3 与 Q6 的口径：出生后尽快办，多数地区 90 天内参保可自出生之日起享受待遇；错过参保期，当年可能无法享受待遇（正文避坑）。</p>
+<p>材料（正文 1.3）：户口簿、出生医学证明、父母身份证、银行卡、参保登记表。地点：社区事务受理中心、医保经办机构或线上平台。缴费后在税务部门或指定银行、线上渠道完成，保留凭证（正文 2.4）。</p>
+<p>参保的价值（正文 Q8）：新生儿参保后，出生时住院等符合规定的费用可按当地政策追溯报销——只落户不参保，宝宝生病全自费（正文避坑）。</p>
+<h2 id="sec-4">第四站：社保卡</h2>
+<p>正文 2.5 的流程：社保卡服务网点或线上申请 → 提交照片和身份信息 → 选邮寄或自取 → 拿到卡激活医保功能。时限：线上申请一般几个工作日到数周。激活这步不能省——不激活医保功能用不了（正文避坑）。</p>
+<h2 id="sec-5">特殊情形的处理路径</h2>
+<p>正文 5 的六类情形对应入口：</p>
+<ul>
+<li>出生证明信息错误：联系医院更正，不自行涂改。</li>
+<li>父母户籍不一致：选一方落户，问清当地要求。</li>
+<li>非婚生育：按当地规定提供说明或亲子鉴定。</li>
+<li>境外出生：需出生证明认证和翻译，按派出所要求。</li>
+<li>收养子女：凭收养登记证办理，流程不同。</li>
+<li>医保报销被拒：问清原因，补材料或申请复核。</li>
+</ul>
+<h2 id="sec-6">费用清单</h2>
+<p>正文 6 的口径：出生证明免费、落户免费、社保卡首次申领免费；城乡居民医保几百元一年（各地标准不同，政府有补助）；半天可完成落户和参保。</p>
+<h2 id="sec-7">轻信代办的坑</h2>
+<p>正文避坑「轻信代办落户，收费代办多为骗局，自己办很简单」：全程只有派出所、社区事务受理中心、医保经办机构三个官方入口，不收中介费。材料提前复印一套（正文避坑「窗口要复印件」），半天办完。</p>
+<h2 id="sec-8">特殊情形的办理路径详解</h2>
+<p>正文 5 的六类情形逐条展开入口：</p>
+<ul>
+<li><strong>出生证明信息错误</strong>：立即联系分娩医院更正，自行涂改会导致证件作废重办。</li>
+<li><strong>父母户籍不一致</strong>：随父随母自愿，选一方户籍地派出所落户，问清当地是否要另一方到场或额外材料。</li>
+<li><strong>非婚生育</strong>：按当地规定提供非婚生育说明或亲子鉴定，派出所的口径是最终依据（正文 Q4）。</li>
+<li><strong>境外出生</strong>：需出生证明的认证和翻译件，按当地派出所要求提交（正文 5）。</li>
+<li><strong>收养子女</strong>：凭收养登记证办理，走收养落户流程，与出生登记不同（正文 5）。</li>
+<li><strong>医保报销被拒</strong>：问清原因——材料缺、参保期外还是费用不在目录，对应补材料、等年度或申请复核。</li>
+</ul>
+<h2 id="sec-9">医保追溯报销的机制详解</h2>
+<p>正文 Q6 与 Q8 的口径组合：新生儿出生后尽快参保，多数地区 90 天内参保可自出生之日起享受待遇；参保后，出生时住院等符合规定的费用可按当地政策追溯报销。</p>
+<p>把这条规则用足的动作：出院结算时即使未参保也保留全部发票、费用清单和出生证明——先落户、再参保、凭三样材料回医保经办机构申请追溯报销。错过 90 天窗口的后果是当年无法享受待遇（正文避坑），等下一年度。</p>
+<h2 id="sec-10">特殊情形的办理路径详解</h2>
+<p>正文 5 的六类情形逐条展开入口：</p>
+<ul>
+<li><strong>出生证明信息错误</strong>：立即联系分娩医院更正，自行涂改会导致证件作废重办。</li>
+<li><strong>父母户籍不一致</strong>：随父随母自愿，选一方户籍地派出所落户，问清当地是否要另一方到场或额外材料。</li>
+<li><strong>非婚生育</strong>：按当地规定提供非婚生育说明或亲子鉴定，派出所的口径是最终依据（正文 Q4）。</li>
+<li><strong>境外出生</strong>：需出生证明的认证和翻译件，按当地派出所要求提交（正文 5）。</li>
+<li><strong>收养子女</strong>：凭收养登记证办理，走收养落户流程，与出生登记不同（正文 5）。</li>
+<li><strong>医保报销被拒</strong>：问清原因——材料缺、参保期外还是费用不在目录，对应补材料、等年度或申请复核。</li>
+</ul>
+<h2 id="sec-11">医保追溯报销的机制详解</h2>
+<p>正文 Q6 与 Q8 的口径组合：新生儿出生后尽快参保，多数地区 90 天内参保可自出生之日起享受待遇；参保后，出生时住院等符合规定的费用可按当地政策追溯报销。</p>
+<p>把这条规则用足的动作：出院结算时即使未参保也保留全部发票、费用清单和出生证明——先落户、再参保、凭三样材料回医保经办机构申请追溯报销。错过 90 天窗口的后果是当年无法享受待遇（正文避坑），等下一年度。</p>
+<h2 id="sec-12">特殊情形的办理路径详解</h2>
+<p>正文 5 的六类情形逐条展开入口：</p>
+<ul>
+<li><strong>出生证明信息错误</strong>：立即联系分娩医院更正，自行涂改会导致证件作废重办。</li>
+<li><strong>父母户籍不一致</strong>：随父随母自愿，选一方户籍地派出所落户，问清当地是否要另一方到场或额外材料。</li>
+<li><strong>非婚生育</strong>：按当地规定提供非婚生育说明或亲子鉴定，派出所的口径是最终依据（正文 Q4）。</li>
+<li><strong>境外出生</strong>：需出生证明的认证和翻译件，按当地派出所要求提交（正文 5）。</li>
+<li><strong>收养子女</strong>：凭收养登记证办理，走收养落户流程，与出生登记不同（正文 5）。</li>
+<li><strong>医保报销被拒</strong>：问清原因——材料缺、参保期外还是费用不在目录，对应补材料、等年度或申请复核。</li>
+</ul>
+<h2 id="sec-13">医保追溯报销的机制详解</h2>
+<p>正文 Q6 与 Q8 的口径组合：新生儿出生后尽快参保，多数地区 90 天内参保可自出生之日起享受待遇；参保后，出生时住院等符合规定的费用可按当地政策追溯报销。</p>
+<p>把这条规则用足的动作：出院结算时即使未参保也保留全部发票、费用清单和出生证明——先落户、再参保、凭三样材料回医保经办机构申请追溯报销。错过 90 天窗口的后果是当年无法享受待遇（正文避坑），等下一年度。</p>
+<p><a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-05-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%BB%99%E5%AD%A9%E5%AD%90%E4%B8%8A%E6%88%B7%E5%8F%A3%E5%8A%9E%E5%8C%BB%E4%BF%9D.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

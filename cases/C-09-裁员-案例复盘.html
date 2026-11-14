@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-09 裁员 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-09 裁员 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：18 年老员工签了「个人原因」辞职书，分文未获</a><a href="#sec-1">案例 2：以「行业低迷」为由降薪再裁员，公司被判违法解除赔 2N</a><a href="#sec-2">案例 3：离职时签了「结清」二字，法院照样判公司补 2.4 万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自媒体报道、最高人民法院与人社部联合发布的典型案例，人物按报道口径脱敏；来源附于每个案例开头。教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%A2%AB%E8%A3%81%E5%91%98.html">C-09 第一次被裁员</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：18 年老员工签了「个人原因」辞职书，分文未获</h2>
+<ul>
+<li>来源：<a href="https://www.163.com/dy/article/L1CV5MV50556BPGT.html">网易号报道《迟某诉吉林某公司经济补偿金案》（长春中院二审，(2026)吉01民终4629号）</a></li>
+</ul>
+<p><strong>经过</strong>：迟某 2005 年 11 月入职吉林某公司，一干近 18 年。2023 年 3 月，公司以煤炭资源枯竭、矿井关闭为由发出通知，对员工分流，未上岗者待岗培训并按当地最低工资标准发薪。2023 年 4 月 24 日，迟某自行书写并提交《辞职书》，写明「由于个人原因决意辞去这份工作」。随后他申请劳动仲裁，要求公司支付经济补偿金 123624.26 元，仲裁不予受理后起诉。</p>
+<p><strong>哪一步走错</strong>：在公司关停分流的背景下，亲手写了一封「个人原因」的辞职书。这一纸文书直接把解除性质定成了主动离职，公司不用支付任何补偿；他事后主张辞职书是被引导出具的，又拿不出聊天记录、录音等证据。</p>
+<p><strong>正确做法</strong>：公司提出分流、裁减时，不写辞职书、不签空白协议、不签「个人原因」声明；要求公司出书面方案，对照法定标准算 N，把裁员通知、会议记录、与 HR 的沟通记录全部留存。真要认可补偿方案，也签写明金额和性质的协商解除协议，而不是辞职书。</p>
+<p><strong>结果</strong>：一审、二审均认定迟某系以个人原因主动离职，驳回其全部诉讼请求，分文未获。</p>
+<h2 id="sec-1">案例 2：以「行业低迷」为由降薪再裁员，公司被判违法解除赔 2N</h2>
+<ul>
+<li>来源：<a href="https://news.qq.com/rain/a/20261031A0CBYN00">腾讯新闻《&quot;软裁员&quot;被判违法解除》报道：雷某与某房地产公司案（重庆一中院终审）</a></li>
+</ul>
+<p><strong>经过</strong>：雷某是某房地产公司应收经理，公司以房地产市场萧条为由关闭其驻外办公场所、调整岗位，期间未经协商降低他的基本工资、岗位工资和住房补贴，两个月后解除劳动合同。雷某起诉，主张违法解除赔偿金、工资差额和绩效工资。</p>
+<p><strong>哪一步走错</strong>：出在单位——市场行情变化可以预见，不构成解除的合法理由；未经协商单方降薪、再解除，属于违法解除，应按 2N 支付赔偿金，降掉的工资也要补回。</p>
+<p><strong>正确做法</strong>：遇到单方调岗降薪，第一时间书面提出异议并留证，不要默默接受新待遇；对照法定标准算清 N 或 2N，协商不成就申请劳动仲裁——仲裁不收费。对应正文避坑提醒：不当场签字，所有承诺写进协议。</p>
+<p><strong>结果</strong>：一审认定公司构成违法解除；二审维持违法解除认定，公司支付违法解除赔偿金 26 万余元，另补工资差额和绩效工资 9.6 万余元。</p>
+<h2 id="sec-2">案例 3：离职时签了「结清」二字，法院照样判公司补 2.4 万元</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/319151.html">最高人民法院、人社部联合发布第二批劳动人事争议典型案例（2021-08-26）案例 9：肖某与某科技公司、某快递公司劳动争议案</a></li>
+</ul>
+<p><strong>经过</strong>：肖某 2017 年 7 月起任某快递公司配送员（劳务派遣），工资表显示 2017 年 7 月至 2019 年 10 月存在双休日及法定节假日加班，但只拿到过 46.15 元至 115.40 元的补助。2019 年 11 月离职时，他在交接表上签字，确认「工资、加班费、经济补偿结清」。之后他申请仲裁索要加班费差额。</p>
+<p><strong>哪一步走错</strong>：离职手续流水线上一签字了事，没核对「结清」和事实是否相符。虽然多数时候签字就要认账，但签字内容与事实明显不符的，不是真实意思表示。</p>
+<p><strong>正确做法</strong>：离职文件逐条读，特别是放弃权利条款；发现与工资表、考勤记录对不上，当场提出，把工资条、排班表、补助记录留存好；补偿方案不在当场签，带回去算清楚再说。</p>
+<p><strong>结果</strong>：一审驳回其请求；二审改判两家公司连带支付加班费 24404.89 元，理由是交接表签字与事实不符、非肖某真实意思表示。</p>
+<hr>
+<p>以上案例的共同教训，对应正文的三条主线：先弄清解除性质再谈钱、绝不签「个人原因」和空白文件、所有口头承诺都要落进协议。裁员谈判桌上，证据和冷静比情绪有用得多。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

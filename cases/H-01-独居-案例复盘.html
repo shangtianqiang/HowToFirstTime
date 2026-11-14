@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>H-01 独居 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">H-01 独居 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「燃气公司」敲门换软管，3 个月骗了 21 户 5.8 万元</a><a href="#sec-1">案例 2：冒充燃气检修进独居老人家，一人掩护一人行窃</a><a href="#sec-2">案例 3：电动车电池拎进出租屋充电，凌晨起火致楼上 5 人死亡</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和央视新闻；教训部分对应 <a href="../book/08-%E5%B1%85%E4%BD%8F%E4%B8%8E%E7%94%9F%E6%B4%BB/H-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%8B%AC%E5%B1%85.html">H-01 第一次独居</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「燃气公司」敲门换软管，3 个月骗了 21 户 5.8 万元</h2>
+<ul>
+<li>来源：<a href="http://energy.people.com.cn/n/2015/0103/c71661-26315086.html">人民网转京华时报《冒牌燃气工敲门骗钱获刑》（2015-01-03）</a></li>
+</ul>
+<p><strong>经过</strong>：2013 年 8 月至 11 月，蔡某等 4 名男子在丰台区等地冒充北京燃气公司工作人员行骗。按他们自己的供述，一般是团伙里年龄最小的去敲门，自称检查燃气灶和软管；「检查」后告诉住户软管老化需要更换，换软管时又说燃气灶有问题要带走维修，交点押金就能先装一个新灶用——所谓新灶全是低廉仿冒品。3 个月里他们用这套话术作案 21 起，骗得 5.8 万余元。丰台法院认定 4 人构成诈骗罪，按参与次数和金额判处有期徒刑 1 年到 1 年 9 个月不等，并各处罚金 1000 元到 2000 元；北京市二中院终审驳回上诉、维持原判。</p>
+<p><strong>哪一步走错</strong>：住户听到「燃气公司检查」就开了门，再听到「软管老化、灶要返厂」就掏了钱——每一步都在正文「给陌生人开门：冒充物业、快递的骗局」的剧本里。燃气公司的入户安检有预约和工单，不会临时上门推销换件，更不会收押金、给「替代灶」。</p>
+<p><strong>正确做法</strong>：对应正文 2.4「安全习惯」和 Q5：敲门先不开，问清是谁、办什么事，自称燃气、物业、快递的都要核实——燃气业务打燃气公司官方客服电话确认，物业人员打物业电话确认，确认前门链挂着不开门。真要检修燃气，自己约官方渠道；上门人员出示工牌可要求与公司核对。闻到燃气异味则是另一套动作：不开灯、关阀开窗、到室外打电话。</p>
+<p><strong>结果</strong>：4 人获刑 1 年至 1 年 9 个月不等并处罚金，二审维持。21 户被骗走的钱能不能追回另说，敲门那一刻的十秒钟核实，比事后诉讼便宜得多。</p>
+<h2 id="sec-1">案例 2：冒充燃气检修进独居老人家，一人掩护一人行窃</h2>
+<ul>
+<li>来源：<a href="https://www.163.com/dy/article/I4QBQJGF0552UKTJ.html">北京晚报《北京有人冒充燃气公司入户盗窃，这类人最易被盯上！》（2023-05-15，网易转载）</a></li>
+</ul>
+<p><strong>经过</strong>：柳某、操某冒充燃气公司工作人员，以「检修天然气」为借口进入石景山区居民家中，一人打掩护、一人行窃，专挑有现金消费习惯的独居老人下手。2022 年 4 月 1 日，两人在石景山某小区撬开受害老人卓某家的书桌抽屉，因老人察觉未得手；2022 年 7 月 20 日，二人再次冒充检修人员入户，窃走受害老人杜某包内现金 1 万元，还骗取「维修费」400 元，次日被民警抓获。石景山法院认定二人构成盗窃罪（入户盗窃、数额较大），柳某系累犯且盗窃老年人财物，均从重处罚，判处有期徒刑 1 年 8 个月、罚金 2 万元；操某判处有期徒刑 1 年、罚金 1 万元。</p>
+<p><strong>哪一步走错</strong>：老人给「检修人员」开了门，还让对方在自己家里自由走动——入户盗窃哪怕一分钱没偷到也构成犯罪，但对住户来说，损失已经取决于开门那一下。独居、家里放大量现金、辨别能力弱，这三个特征叠在一起，正是报道里点名的「最易被盯上」人群画像。</p>
+<p><strong>正确做法</strong>：对应正文 2.4 和 1.3：自称燃气、水电检修的，先与燃气公司或物业核实身份，全程陪着对方、不让其独自进入其他房间；家中不宜存放大量现金（法官提示同款）；小区层面，老旧小区应做好外来人员登记，「核对检修人员身份后放行」。正文 0 里「存物业、房东、开锁、燃气抢修、110、120」这一排电话，就是为这种敲门时刻准备的。</p>
+<p><strong>结果</strong>：柳某获刑 1 年 8 个月、操某获刑 1 年，各处罚金。承办法官提示：老年人应了解常见犯罪手法，需要检修时联系正规机构；子女也应多与独居长辈沟通，发现受害及时陪同报案。</p>
+<h2 id="sec-2">案例 3：电动车电池拎进出租屋充电，凌晨起火致楼上 5 人死亡</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.com.cn/china/2021-10-03/doc-iktzqtyt9543475.shtml">央视网《电动车入室充电起火致5人死亡 肇事者以涉嫌失火罪被批捕》（2021-10-03，新浪财经转载）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 9 月 20 日凌晨，北京市通州区某小区租户张某某将电动自行车电池带入室内充电，引发火灾，造成楼上 5 人死亡。10 月 3 日，北京市通州区人民检察院经依法审查，以涉嫌失火罪对张某某批准逮捕。一块电池的火，烧穿的往往不止自己那一户——楼道、外窗、飞檐都是烟气上蹿的通道，伤亡发生在楼上毫不相干的住户家里。</p>
+<p><strong>哪一步走错</strong>：把电池当成了「能拎上楼的大号充电宝」，没意识到锂电池热失控后几分钟内就会爆燃、释放有毒烟气，凌晨的出租屋根本跑不过它。这烧掉的不只是自己的房间——楼上 5 条人命让这起事故从「自己冒险」变成了刑事犯罪。</p>
+<p><strong>正确做法</strong>：对应正文 1.1 和 4 的消防条目：电动车和电池一律不进楼入户、不飞线充电，用小区集中充电设施；出租屋入住时按正文清单检查消防通道和灭火器，备灭火器或灭火毯，熟悉逃生通道；楼道不堆杂物，不堵塞逃生路线。正文 5「火灾：小火用灭火器，大火撤离，拨 119，不乘电梯」要提前在脑子里过一遍，而不是起火时现场学。</p>
+<p><strong>结果</strong>：张某某因涉嫌失火罪被批准逮捕，等待他的是刑事审判和巨额民事赔偿。同类型案件里，北京已有车主因室内充电起火致死被判处四年六个月有期徒刑——电池在门外充电桩上过夜，和在客厅里过夜，是两种完全不同的人生。</p>
+<hr>
+<p>以上案例对应正文的三条主线：陌生面孔一律核实身份再开门、独居环境里现金和钥匙都别「方便存放」、电池和明火不进楼。独居安全不是胆小，是把正文 0 那七行速查变成肌肉记忆——出事时没有第二个人替你反应。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

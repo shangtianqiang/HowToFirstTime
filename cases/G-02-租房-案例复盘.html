@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-02 租房 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-02 租房 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：退租时房东列了七八条「损坏」，法院只认可其中一笔</a><a href="#sec-1">案例 2：「高收低租、长收短付」，郑州 700 余名租客被中介卷走 2000 余万元</a><a href="#sec-2">案例 3：住在亲戚家就敢「一房六租」，一个月骗了 6 名租客 8 万余元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道、新华社调查和区政府官方普法发布；教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-02-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%A7%9F%E6%88%BF.html">G-02 第一次租房</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：退租时房东列了七八条「损坏」，法院只认可其中一笔</h2>
+<ul>
+<li>来源：<a href="https://app.xinhuanet.com/news/article.html?articleId=abfd4902-96da-4002-91be-cf9814ba6a85">新华网客户端转载央视新闻《退租后房东不退押金？物品损耗谁承担？法官详解房屋租赁》（2024-07-25）</a></li>
+</ul>
+<p><strong>经过</strong>：北京租客胡女士与房东李先生签了一年租约，押金 1.4 万元。退租时李先生以遗留置物架、垃圾未清、橱柜门不顺畅、热水器不加热、净水器不出净水、墙面纱窗暖气片破损等一大串理由拒退押金，还反诉要求胡女士赔偿修缮费 2 万元和违约金 8400 元。北京市朝阳区人民法院审理后认为，小件物品清理、简单拆卸修复属于正常使用范畴，不构成扣押金的理由；净水器滤芯未更换是房东自己的维护问题；空调移机造成的墙面破损是双方协商过的，也不赔。法院最终判李先生退还押金 1.4 万元，胡女士只为确实由她造成的墙面破损赔偿 2000 元。</p>
+<p><strong>哪一步走错</strong>：房东把「正常损耗」和「人为损坏」混在一起开账单，赌的是租客拿不出入住时的房屋状态证据；租客这边的问题则是交接时没有逐项拍照留底，让「哪里本来就有划痕」变成了口说无凭。押金条款若没写清返还时间和扣减情形，退租时全凭房东一张嘴。</p>
+<p><strong>正确做法</strong>：入住和退租都要按正文 2.4「交接」做——抄水电燃气表读数、清点家具家电列清单、拍房屋现状视频，重点拍墙面、地板、门窗、厨卫，双方签字确认。押金数额、返还时间、扣减情形必须写进合同（正文 1.4），没有约定情形房东无正当理由不得扣。协商不成，按正文 5 的路径走：12345、住建部门投诉，再调解、仲裁、诉讼，全程保留合同、转账记录和交接清单。</p>
+<p><strong>结果</strong>：朝阳法院判决房东退还 1.4 万元押金，租客仅赔偿 2000 元。同一篇报道里的海淀案也印证了边界：租客已通风、买除湿盒尽到减损义务，墙体发霉无法证明是租客造成，法院直接驳回了房东 5000 元维修费的索赔。</p>
+<h2 id="sec-1">案例 2：「高收低租、长收短付」，郑州 700 余名租客被中介卷走 2000 余万元</h2>
+<ul>
+<li>来源：<a href="https://www.news.cn/legal/20240711/d17e5f7bc3de48c28364dc98afcc6fa2/c.html">新华社《新华视点·交完房租，中介跑路》（2024-07-11）</a></li>
+</ul>
+<p><strong>经过</strong>：郑州的郑女士通过河南宏某有限公司租房，按中介要求一次性付了一年租金 21000 元，签约一周后就被房东驱赶——房东说根本没收到租金。另一名打工者薛先生因为报价明显低于市场价，付了 18000 元房租加 2000 元押金，入住不到一个月同样被赶。新华社调查揭开套路：中介以高于市场价向房东收房但只按月付两三个月房租，再以每月低 300 至 800 元的「优惠价」转租给租客，诱导租客一次付半年或一年租金，资金池堆起来后关公司跑路。郑州警方侦破多起此类案件，涉及受害者 700 余名、涉案金额 2000 余万元，还发现前公司员工另立新公司「传帮带」复刻手法。</p>
+<p><strong>哪一步走错</strong>：租客把「低于市场价」和「年付更便宜」当成了福利，没有想过这正踩在资金监管的红线上——钱一次性进了中介口袋，房东按月却拿不到钱，两边必有一边爆雷。签约前也没核实这家中介的成立时间和经营规模。</p>
+<p><strong>正确做法</strong>：对应正文 1.1 和 4 的避坑提醒——优先选已备案的经纪机构和租赁企业，看门店公示的备案证明和实名工作牌；对明显低于市场价的房源保持警惕，先看房再谈钱；租金支付周期尽量按月或按季，北京等地已要求租赁企业单次收取租金一般不超过 3 个月，别被「年付打折」说动；租金转账给合同上的出租人并备注用途，不转给个人或平台代收账户。房东一侧同理，不要把房子随意托管给来路不明的中介。</p>
+<p><strong>结果</strong>：郑州警方已抓获主要犯罪嫌疑人 11 人，其中 4 人被判刑——主犯王某杰获刑七年、罚金 3 万元，其余 7 人正走司法程序。对租客来说，判决能追回的钱有限，「钱房两空」才是这笔账的真实代价。</p>
+<h2 id="sec-2">案例 3：住在亲戚家就敢「一房六租」，一个月骗了 6 名租客 8 万余元</h2>
+<ul>
+<li>来源：<a href="https://www.shhk.gov.cn/xwzx/002008/002008040/20231016/461aad64-a7df-46ee-be8d-af9074d6bf1c.html">上海市虹口区人民政府网站《一房六「租」骗租金！租房「避坑」指南》（2023-10-16）</a></li>
+</ul>
+<p><strong>经过</strong>：张某并非户主，只是住在亲戚的一套虹口区住房里，根本无权出租。他在网站上发布租房帖，一个月内与 6 名租客分别签下一年期租约，交房日期都约定在 12 月：首位租客冉小姐付了 3.9 万元一年房租加押金，一周后又收了花先生 1.4 万余元，11 月再租给另外 4 人，各收 7000 多至 1 万多元不等。到了 12 月，张某以「正在搬家」「处理长辈后事」等借口拖延交房，最后承认房子不租了，还称大部分钱已经花光——他把骗来的租金拿去网络赌博，输光了就找下一个租客。6 名租客共被骗租金押金 8 万余元。</p>
+<p><strong>哪一步走错</strong>：6 名租客没有一个在签约前核实过出租人是不是产权人——不看不动产权证，也不问「房东本人」和房子是什么关系，看钱就交。房源来自网上个人发布、约在将来统一交房，这两个信号叠加起来正是典型的一房多租布局。</p>
+<p><strong>正确做法</strong>：对应正文 1.2「看房核验」：出租人身份证、不动产权证或其他合法出租证明必须一样样看，姓名要一致；房东本人不到场要有授权委托书，转租要有原出租人书面同意；核对合同签约人和产权人是否一致，不肯出示产权证明的直接放弃。虹口检察官另有一条与正文呼应的建议：预付租金尽量不超过半年，个人发布的房源先经正规中介或平台核验再谈签约。</p>
+<p><strong>结果</strong>：虹口区检察院以合同诈骗罪提起公诉，法院判处张某有期徒刑一年六个月，并处罚金，责令退赔诈骗钱款。对租客而言，追赔要等判决执行，不如签约前花十分钟核验证件。</p>
+<hr>
+<p>以上案例对应正文的三条主线：交接拍照留底让押金纠纷有据可依、租房不给「年付折扣」和低价引流房交学费、证件核验不过关就转身走人。押金被扣、被赶出门，先协商再走 12345、住建投诉和诉讼——不要用断缴租金或换锁硬扛。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

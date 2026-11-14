@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-06 打车 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-06 打车 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：网约车撞上护栏乘客骨折，最高法典型案例明确平台承担承运人责任</a><a href="#sec-1">案例 2：枢纽站外跟「热心人」上车，报价 30 元实付近百元，8 人被罚 2 人被刑拘</a><a href="#sec-2">案例 3：央视暗访萧山机场黑车：旅客被黄牛「层层转卖」，一两小时路倒手两三辆车</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的交通事故责任纠纷典型案例、光明网转中国新闻网报道和央视网暗访报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%93%E7%BD%91%E7%BA%A6%E8%BD%A6%E4%B8%8E%E5%87%BA%E7%A7%9F%E8%BD%A6.html">A-06 第一次打网约车/出租车</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：网约车撞上护栏乘客骨折，最高法典型案例明确平台承担承运人责任</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/480081.html">最高人民法院交通事故责任纠纷典型案例：陈某某诉某科技公司公路旅客运输合同纠纷案（2025-10-30）</a></li>
+</ul>
+<p><strong>经过</strong>：乘客陈某某通过某科技公司经营的网约车平台下单，乘坐唐某某驾驶的网约车出行。行驶途中唐某某操作不当，车辆撞向路边护栏，陈某某右手粉碎性骨折。交管部门认定唐某某操作不规范、负事故全责。陈某某起诉平台，索赔约 26 万元。最高人民法院 2025 年 10 月将其列入交通事故责任纠纷典型案例发布。</p>
+<p><strong>哪一步走错</strong>：走错的一步在司机——操作不规范，交管部门认定负全责。而乘客这边常见的一步错，是出事后只找司机个人纠缠，被「我和平台只是合作关系」的说法推来推去，忘了订单、行程和账单都在平台手里。证据留存越全，责任越好认定。</p>
+<p><strong>正确做法</strong>：对应正文第 5 节「车辆事故：先确认人身安全，拨 122 和 120，拍照留证，联系平台」。叫车只用正规平台，行程分享、订单记录、支付凭证都留在 App 内，这是事后主张赔偿的全部底牌。对责任认定有分歧，走平台申诉和保险流程，不在现场争执。</p>
+<p><strong>结果</strong>：法院认定平台通过短信接受要约、与乘客成立公路旅客运输合同关系，依据《网络预约出租汽车经营服务管理暂行办法》第十六条，判决平台公司作为承运人赔偿陈某某各项损失共计 23 万余元。最高法在典型意义中明确：平台不能以「合作关系」甩掉承运人责任。</p>
+<h2 id="sec-1">案例 2：枢纽站外跟「热心人」上车，报价 30 元实付近百元，8 人被罚 2 人被刑拘</h2>
+<ul>
+<li>来源：<a href="https://legal.gmw.cn/2026-01/13/content_38534160.htm">光明网转中国新闻网：上海警方打击「黑车」「宰客」乱象（2026-01-13）</a></li>
+</ul>
+<p><strong>经过</strong>：旅客小李从虹桥枢纽西广场出站，一名男子上前搭讪，称能快速安排车辆、免于排队，还热情帮忙搬行李，承诺「价格和网约车差不多」。上车到达后他被索要 153 元车费，远高于正常约 60 元的价格。另一名旅客王先生在火车站 B1 层被「无平台费」的诱饵引导上车，被绕路后又被加收「停车费」「夜间费」，预估 30 元的车费实付近 100 元。警方查明吴某、姜某等 8 人长期在虹桥枢纽停车库、西广场拉客宰客；另有文某、刘某假冒打车平台客服在迪士尼景区行骗，130 元的报价到店后涨到索要 538 元，实付 412 元，自 2025 年 12 月起连续作案 6 起、获利 3000 余元。</p>
+<p><strong>哪一步走错</strong>：旅客图「免排队」「免平台费」的方便，跟着陌生人上了没有平台订单的车。没有订单就没有计价规则、行程记录和投诉入口，价格全凭对方一张嘴，绕路和加价都无处申诉。车站、机场出口的「热心搭讪」，几乎都通向黑车。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「站外揽客：车站、机场出口的『包车』『拼车』多为黑车，不坐」和「私下交易：司机要求取消订单、线下付款，拒绝」。只走正规平台或出租车候客点排队上车，上车前核对车牌、车型、司机，深夜把行程分享给家人。费用有争议，先支付再在平台申诉，必要时拨 12328。</p>
+<p><strong>结果</strong>：上海警方「砺剑 2026」行动中，吴某、姜某等 8 人被闵行警方处以行政处罚，假冒平台客服宰客的文某、刘某被浦东警方依法刑事拘留。</p>
+<h2 id="sec-2">案例 3：央视暗访萧山机场黑车：旅客被黄牛「层层转卖」，一两小时路倒手两三辆车</h2>
+<ul>
+<li>来源：<a href="https://news.cctv.com/2025/03/14/ARTIXf1u5vMWTsGdwqgChXjB250314.shtml">央视网转潮新闻：萧山机场「黑车」沉渣泛起，旅客遭层层「转卖」（2025-03-14）</a></li>
+</ul>
+<p><strong>经过</strong>：2025 年 3 月，记者暗访杭州萧山机场交通中心：B2 层司机摇下车窗喊客，B3 层有人冒充网约车司机守在电梯口揽客，一名司机自称入行不到两年已加入 20 多个「黄牛群」。这里的交易模式是「卖客」——黄牛把乘客在加油站、高速出口转给黑车司机，甚至二次倒卖，每名乘客被卖 20 元到上百元，有乘客在一两个小时的路段里被倒手两三辆车。以杭州到义乌为例，正规网约车平台约 600 元，黑车拼车喊价每人 100 元。机场广播一路循环提醒：航站楼内拉客揽客均属非法营运黑车黄牛。</p>
+<p><strong>哪一步走错</strong>：深夜到港的旅客图便宜图省事，跟着电梯口的「网约车司机」走了。他们不知道自己上的是黑车、随时可能被当「货」转卖，安全、价格、行程记录一样都没有。报价看起来便宜，路上加价、绕路、拼客全凭司机心情，出了事连承运人是谁都说不清。</p>
+<p><strong>正确做法</strong>：对应正文 1.1「深夜出行：提前把车牌和预计到达时间发给家人」和避坑提醒「站外揽客」：只用来路正规的平台叫车，或在出租车候客点排队。赶不上末班公共交通，优先选择正规夜间线路或改约次日，不跟举着手机「帮叫车」的陌生人走。</p>
+<p><strong>结果</strong>：报道于 3·15 前夕刊发，机场安保称「见一次、赶一次」但无执法权，报道呼吁治理机场深夜运力缺口、整治黄牛黑车。对旅客而言，广播里那句「拉客揽客均属非法营运黑车黄牛」，就是这道题的标准答案。</p>
+<hr>
+<p>以上案例对应正文的三条主线：只走正规平台并留好行程凭证、出了事平台是承运人、站外揽客一律不坐。打车的安全边界，从上车前核对车牌那一刻就开始画。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

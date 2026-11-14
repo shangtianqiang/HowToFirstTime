@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-08 跳槽 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-08 跳槽 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：销售经理在职期间自建生意卖货给公司客户，违反竞业约定被判担责</a><a href="#sec-1">案例 2：公司索赔 710 万元违约金，法院认定竞业范围过宽予以驳回</a><a href="#sec-2">案例 3：公司拖着不开离职证明，工程师错失入职机会，判赔 1 万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例一、二来自最高人民法院 2025 年 8 月 1 日发布的劳动争议典型案例，人物按发布口径脱敏；案例三来自北京日报客户端报道。来源附于每个案例开头。教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-08-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B7%B3%E6%A7%BD.html">C-08 第一次跳槽</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：销售经理在职期间自建生意卖货给公司客户，违反竞业约定被判担责</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/472681.html">最高人民法院劳动争议典型案例（2025-08-01）：黄某与某纺织公司竞业限制纠纷案</a></li>
+</ul>
+<p><strong>经过</strong>：黄某是某纺织公司销售经理，2022 年 6 月签订《保守商业秘密及竞业限制协议》，约定在职及离职后两年内不得自营或为他人经营竞争业务。2022 年 9 月至 10 月，他多次自行联系供货商，向公司客户于某售布，获货款 12.24 万元；他还自认签约前就有类似行为，销售额 46.89 万元。2022 年 10 月黄某辞职，公司申请仲裁未获受理后起诉到法院。</p>
+<p><strong>哪一步走错</strong>：把竞业协议当成「离职后才生效」的一纸空文，在职期间就悄悄做起了和公司相同的生意，用的还是公司积累的客户信息。在职期间的竞业限制义务同样有约束力，客户名单更是公司的商业秘密。</p>
+<p><strong>正确做法</strong>：签了竞业和保密协议的人，跳槽前后都别碰协议圈定的业务：不做同客户的私单，不带客户资源走，另起炉灶也要避开竞争业务。对应正文避坑提醒——「带走资料：商业秘密侵权，可能被起诉」。</p>
+<p><strong>结果</strong>：法院认定协议系真实意思表示、不违法，黄某掌握客户信息、售布获利属自营竞争业务，违反在职竞业限制约定，判决其依法承担违约责任。</p>
+<h2 id="sec-1">案例 2：公司索赔 710 万元违约金，法院认定竞业范围过宽予以驳回</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/472681.html">最高人民法院劳动争议典型案例（2025-08-01）：某甲医药公司与郑某竞业限制纠纷案</a></li>
+</ul>
+<p><strong>经过</strong>：郑某任某医药公司生产运营部首席技术官，接触过关联公司两款药物的保密信息，2021 年 9 月离职时签订 24 个月竞业限制协议，后入职另一家生物公司任高级副总裁。原公司主张两家同属生物医药行业即构成竞争，仲裁请求违约金 710 万元、赔偿损失 100 万元、返还已付补偿 19.6 万余元并继续履约。仲裁终结审理后，公司起诉到法院。</p>
+<p><strong>哪一步走错</strong>：问题出在单位一方——把「同属一个行业」等同于「竞争关系」，把竞业限制的网撒到劳动者实际接触过的保密信息之外，索赔金额也远超其知悉范围。竞业限制本意是保护商业秘密，不是限制人才流动的工具。</p>
+<p><strong>正确做法</strong>：劳动者签竞业协议时看清范围、地域、期限和补偿标准；跳槽时对照协议逐条核对，新岗位与原保密事项是否有「较为紧密替代关系」才是关键。法院的口径是：竞业限制范围应与劳动者知悉的商业秘密相适应，不得过度限制人才流动。</p>
+<p><strong>结果</strong>：法院认为两家公司在癌症治疗产品上不具可替代性，新雇主不构成竞争单位，驳回公司全部诉讼请求，保障了高技术人才有序流动。</p>
+<h2 id="sec-2">案例 3：公司拖着不开离职证明，工程师错失入职机会，判赔 1 万元</h2>
+<ul>
+<li>来源：<a href="https://xinwen.bjd.com.cn/content/s69fbed97d5de6b42d6ff2b16.html">北京日报客户端：拒出离职证明导致劳动者错失入职机会，法院判决用人单位赔偿</a></li>
+</ul>
+<p><strong>经过</strong>：刘先生 2021 年 7 月入职白云公司任开发工程师，月工资 8200 元。2022 年 9 月，因公司长期拖欠工资，他送达被迫解除劳动关系通知书，双方劳动关系当日解除。公司以双方存在劳动争议为由拒不出具离职证明，刘先生向劳动监察部门投诉后，直到 2023 年 2 月才拿到证明，远超法定 15 日期限。期间他已通过多家公司面试并拿到正式录用通知，但新单位均要求提交离职证明才能入职，他索赔 4.05 万元。</p>
+<p><strong>哪一步走错</strong>：错在单位——离职证明是法定义务，不因「还有劳动争议」而免除；对劳动者来说，取证链也值得注意：录用通知、催要记录、监察投诉记录，一样不能少，否则损失金额很难被认定。</p>
+<p><strong>正确做法</strong>：离职当天就索要离职证明，15 日内还要盯社保和档案转移；遇到拖着不给的，先书面催告留证，再向劳动监察投诉或申请仲裁，主张因无法入职造成的工资损失。对应正文 Q3：拒不出具可向劳动监察投诉，造成损失可主张赔偿。</p>
+<p><strong>结果</strong>：北京市海淀区人民法院认定公司未及时出具离职证明违反法律强制性规定，且与刘先生丧失入职机会存在直接因果关系，判决赔偿 1 万元。宣判后双方均未上诉，判决已生效。</p>
+<hr>
+<p>以上案例的共同教训，对应正文的三条主线：竞业条款签前看清、签后守住，范围以商业秘密为界；跳槽是通知不是申请，交接和凭证都要留痕；离职证明、社保、档案三件事当天就盯，别给下家入职留隐患。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

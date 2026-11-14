@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>工资条与社保明细逐项解读 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">工资条与社保明细逐项解读</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">工资条的三段结构</a><a href="#sec-1">加班费的三档倍数</a><a href="#sec-2">五险一金：谁缴、缴到哪</a><a href="#sec-3">缴费基数：上下限怎么来的</a><a href="#sec-4">断缴的规则</a><a href="#sec-5">违规的成本与维权入口</a><a href="#sec-6">查询渠道汇总</a><a href="#sec-7">每月核对节奏</a><a href="#sec-8">试用期与第一份合同的衔接</a><a href="#sec-9">少缴漏缴的维权流程</a><a href="#sec-10">公积金的用途与提取方向</a><a href="#sec-11">个税的扣除衔接</a><a href="#sec-12">拖欠工资与留存纪律详解</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8B%BF%E5%B7%A5%E8%B5%84%E4%B8%8E%E4%BA%94%E9%99%A9%E4%B8%80%E9%87%91.html">C-04 第一次拿工资与五险一金</a> 的专题长文，把工资条和社保缴费明细上的每一项拆开讲。数字口径出自正文所引《工资支付暂行规定》《社会保险法》《住房公积金管理条例》等来源；缴费比例分省分市，以当地为准。</p>
+</blockquote>
+<h2 id="sec-0">工资条的三段结构</h2>
+<p>正文 2.2 的口径：工资条分应发、代扣、实发三段；国家层面只要求提供个人工资清单，没有统一项目格式；工资支付记录单位要保存 2 年以上。</p>
+<p>逐段核对：</p>
+<ol>
+<li><strong>应发工资</strong>：基本工资 + 绩效 + 补贴 + 奖金 + 加班费。逐项和 offer 与合同核对。</li>
+<li><strong>代扣项目</strong>：养老、医疗、失业（个人部分）、公积金（个人部分）、个税。工伤、生育个人不缴（正文 1.3）。</li>
+<li><strong>实发工资</strong>：应发减代扣。正文 Q1 的口径是每一项都要能对上。</li>
+</ol>
+<p>发现对不上的处理顺序（正文 2.1）：核对考勤、绩效、加班记录 → 找 HR 或财务 → 保留工资条和银行流水。</p>
+<h2 id="sec-1">加班费的三档倍数</h2>
+<p>正文 1.2 与 Q3 的口径：工作日延长工作时间不低于 150%；休息日安排工作又不能补休不低于 200%；法定节假日安排工作不低于 300%。</p>
+<p>对应正文避坑的两条纪律：加班要有记录（考勤、排班表、工作群通知、邮件）；公司用「调休」替代休息日加班费要符合规定，法定节假日不能只调休。</p>
+<h2 id="sec-2">五险一金：谁缴、缴到哪</h2>
+<p>正文 1.3 的口径逐项展开：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>险种</th>
+<th>单位</th>
+<th>个人</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>养老保险</td>
+<td>缴</td>
+<td>缴</td>
+<td>累计缴费年限影响养老金</td>
+</tr>
+<tr>
+<td>医疗保险</td>
+<td>缴</td>
+<td>缴</td>
+<td>门诊、住院报销和个人账户</td>
+</tr>
+<tr>
+<td>失业保险</td>
+<td>缴</td>
+<td>缴</td>
+<td>缴满 1 年、非本人意愿中断就业可申领失业金</td>
+</tr>
+<tr>
+<td>工伤保险</td>
+<td>缴</td>
+<td>不缴</td>
+<td>工伤、职业病待遇</td>
+</tr>
+<tr>
+<td>生育保险</td>
+<td>缴</td>
+<td>不缴</td>
+<td>生育医疗费用和生育津贴</td>
+</tr>
+<tr>
+<td>住房公积金</td>
+<td>缴</td>
+<td>缴</td>
+<td>归职工个人所有，买房、建房、租房可用</td>
+</tr>
+</tbody></table></div>
+<p>正文 1.3 的比例口径：公积金单位和个人比例均不低于 5%。正文 1.1 的口径：试用期工资不低于同岗位最低档工资或合同工资的 80%，且不低于当地最低工资。</p>
+<h2 id="sec-3">缴费基数：上下限怎么来的</h2>
+<p>正文 1.4 的口径：单位按职工工资总额缴，个人按本人工资缴；各省按全口径城镇单位就业人员平均工资核定个人缴费基数上下限；灵活就业人员可在 60%–300% 之间选基数。</p>
+<p>正文避坑「按最低基数缴社保可能影响待遇」的含义：基数影响养老、医保、公积金待遇——按最低基数缴，当期到手多、远期待遇少。具体比例分省分市每年调整，查当地人社局和公积金中心。</p>
+<h2 id="sec-4">断缴的规则</h2>
+<p>正文 Q7 的口径：养老保险不会清零，缴费年限累计；医保断缴 3 个月内可补缴，超过 3 个月按当地规定，等待期原则上不超过 6 个月。</p>
+<p>正文避坑的对应动作：试用期不缴社保不合法——用工 30 日内就要办社保登记；离职后断缴的，尽快以灵活就业身份续缴或在新单位续上（正文 5）。</p>
+<h2 id="sec-5">违规的成本与维权入口</h2>
+<p>正文 Q9 与 5 的口径：单位少缴、漏缴社保，向 12333、劳动保障监察部门或社保费征收机构投诉；欠缴按日加收万分之五滞纳金，逾期可处欠缴额 1–3 倍罚款；公积金少缴向公积金中心投诉，逾期可申请法院强制执行；拖欠工资向劳动保障监察部门投诉或申请劳动仲裁。</p>
+<p>留证清单（正文 2.6）：劳动合同、工资条、银行流水、考勤记录、社保和公积金缴费记录、与 HR 的沟通记录。工资条至少保存到离职后一年（正文避坑）。</p>
+<h2 id="sec-6">查询渠道汇总</h2>
+<p>正文 1.4 与 Q10 的口径：社保用国家社会保险公共服务平台、掌上 12333、电子社保卡；公积金用全国住房公积金小程序、12329 热线、当地公积金中心。核对目标（正文 2.3、2.4）：缴费记录和工资条上的代扣对得上；缴存记录连续。</p>
+<h2 id="sec-7">每月核对节奏</h2>
+<ol>
+<li>发薪日：核对到账金额与工资条（正文 2.1）。</li>
+<li>每季度：查一次社保缴费状态与公积金缴存记录。</li>
+<li>年底：确认全年缴费基数与年限连续，为次年个税汇算（G-06）做准备。</li>
+</ol>
+<h2 id="sec-8">试用期与第一份合同的衔接</h2>
+<p>正文 1.1 与 Q8 的口径：试用期工资不低于同岗位最低档工资或合同工资的 80%，且不低于当地最低工资；发薪日遇周末或节假日提前到最近的工作日支付；工资必须以法定货币支付，不能用实物代替。</p>
+<p>入职 30 日内单位就要办社保登记（正文避坑）——第一份工资到账时如果社保还没建账， immediately 问 HR 并在 30 日内跟进；正文避坑「试用期不缴社保」说的就是这个窗口期。</p>
+<h2 id="sec-9">少缴漏缴的维权流程</h2>
+<p>正文 Q9 与 5 的口径串起来：公司少缴、漏缴社保——向 12333、劳动保障监察部门或社保费征收机构投诉，欠缴按日加收万分之五滞纳金，逾期可处欠缴额 1–3 倍罚款；公积金少缴——向公积金中心投诉，逾期可申请法院强制执行；拖欠工资——向劳动保障监察部门投诉或申请劳动仲裁。</p>
+<p>留证先行（正文 2.6）：劳动合同、工资条、银行流水、考勤、社保公积金缴费记录、与 HR 的沟通记录。正文 2.5 的处理顺序：先核对（考勤、绩效、加班），再内部沟通（HR），最后外部投诉——每一步都留痕。</p>
+<h2 id="sec-10">公积金的用途与提取方向</h2>
+<p>正文 Q5 的口径：住房公积金归职工个人所有，可用于购买、建造、翻建、大修自住住房，可以提取，也可以申请公积金贷款。</p>
+<p>也就是说，公积金账户是「定向储蓄」：当期由单位和个人共同缴（正文 1.3，比例均不低于 5%），远期按住房相关用途变现。第一次拿工资要做的，是确认账户已经建立并按时缴存（正文 2.4：查账户余额、缴存基数、月缴存额，看单位和个人是否都按时缴）。</p>
+<p>单位少缴、漏缴的处理（正文 2.5 与 Q9 相关口径）：向公积金中心投诉——公积金按《住房公积金管理条例》强制缴存，逾期可申请法院强制执行。</p>
+<p>具体怎么提取和贷款，展开见 <a href="G-13-%E5%85%AC%E7%A7%AF%E9%87%91%E8%B4%B7%E6%AC%BE%E4%B8%8E%E6%8F%90%E5%8F%96%E8%AF%A6%E8%A7%A3.html">G-13 公积金专题长文</a>。</p>
+<h2 id="sec-11">个税的扣除衔接</h2>
+<p>正文 Q11 的口径：个税由单位按月预扣预缴，年度汇算多退少补；专项附加扣除在「个人所得税」App 填报。</p>
+<p>和工资条的对应关系：工资条代扣项里的「个税」就是单位按月预扣的部分；你的专项附加扣除填得越全，当月代扣越少，次年汇算的差异越小。扣除项的具体标准和填报教程，展开见 <a href="G-06-%E4%B8%93%E9%A1%B9%E9%99%84%E5%8A%A0%E6%89%A3%E9%99%A4%E4%B8%83%E9%A1%B9%E6%95%99%E7%A8%8B.html">G-06 专项附加扣除七项教程</a>。</p>
+<h2 id="sec-12">拖欠工资与留存纪律详解</h2>
+<p><strong>拖欠工资</strong>（正文 2.5 与 Q9 相关口径）：先核对考勤、绩效、加班记录，找 HR 沟通；不成的向劳动保障监察部门投诉，或申请劳动仲裁——欠薪争议的仲裁与投诉口径见 <a href="G-10-%E5%8A%B3%E5%8A%A8%E4%BB%B2%E8%A3%81%E8%AF%81%E6%8D%AE%E5%87%86%E5%A4%87%E8%AF%A6%E8%A7%A3.html">G-10 劳动仲裁长文</a>。</p>
+<p><strong>留证纪律</strong>（正文避坑）：工资条至少保存到离职后一年；工资发现金、不走银行的，留好工资条和签收记录；考勤记录、加班通知、排班表是加班费和欠薪主张的证据基础。社保欠缴按日加收万分之五滞纳金，逾期可处欠缴额 1–3 倍罚款——这条既是对单位的约束，也是你投诉时的依据引用。</p>
+<p><a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%8B%BF%E5%B7%A5%E8%B5%84%E4%B8%8E%E4%BA%94%E9%99%A9%E4%B8%80%E9%87%91.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

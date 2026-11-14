@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>劳动合同高危条款拆解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">劳动合同高危条款拆解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">条款一：「先试用，满意再签合同」</a><a href="#sec-1">条款二：「试用期六个月，工资先按八成」</a><a href="#sec-2">条款三：「自愿放弃社保，补你现金」</a><a href="#sec-3">条款四：「押金、服装费、扣押身份证」</a><a href="#sec-4">条款五：「服务期未满，赔十万培训费」</a><a href="#sec-5">条款六：「全员竞业，离职两年内不得去同行」</a><a href="#sec-6">条款七：「工资按公司规定，绩效另算」</a><a href="#sec-7">条款八：「调岗、调薪、换城市，公司说了算」</a><a href="#sec-8">条款九：「合同电子化，签个字就行」</a><a href="#sec-9">条款十：「三方协议就是劳动合同」</a><a href="#sec-10">附一：合同必备条款九要素详解</a><a href="#sec-11">附二：二倍工资与证据清单</a><a href="#sec-12">拿不准时的通用路径</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%AD%BE%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C.html">C-03 第一次签劳动合同</a> 的专题长文，把签约时最容易吃亏的条款逐条拆开：每一节按「话术 → 法律口径 → 怎么谈」展开，口径全部出自正文所引《劳动合同法》及配套规定。涉及个案判断的，以劳动监察、仲裁机构或法院认定为准。</p>
+</blockquote>
+<h2 id="sec-0">条款一：「先试用，满意再签合同」</h2>
+<p><strong>话术</strong>：试用期表现好就转正签合同，现在先干着。</p>
+<p><strong>法律口径</strong>：用工之日起 1 个月内必须签书面劳动合同；超过 1 个月不满 1 年不签，单位每月付二倍工资；满 1 年还不签，视为已订无固定期限合同（正文 30 秒速查与 Q2）。只写试用期不写合同期的，试用期不成立，按合同期算（正文 1.3）。</p>
+<p><strong>怎么谈</strong>：入职第一天就提签合同（对应正文 2.1）；公司拖着不签的，从满 1 个月那天起保留工牌、考勤、工资和工作记录，这些是主张二倍工资的证据（正文 2.6 与 5）。</p>
+<h2 id="sec-1">条款二：「试用期六个月，工资先按八成」</h2>
+<p><strong>话术</strong>：新员工都是六个月试用期，试用期工资打八折。</p>
+<p><strong>法律口径</strong>：试用期上限与合同期限绑定——合同 3 个月以上不满 1 年最多 1 个月；1 年以上不满 3 年最多 2 个月；3 年以上或无固定期限最多 6 个月；合同不满 3 个月或以完成任务为期限的，不得约定试用期；同一单位只能约定一次（正文 1.3）。试用期工资不得低于同岗位最低档工资或合同工资的 80%，且不低于当地最低工资（正文 1.3）。试用期包含在合同期限内。</p>
+<p><strong>怎么谈</strong>：合同期限先写明，再对照上限核对试用期长度；超长部分无效（正文避坑）。工资「八成」要看基数——是不低于合同工资的 80%，且不低于当地最低工资，两个条件同时满足。</p>
+<h2 id="sec-2">条款三：「自愿放弃社保，补你现金」</h2>
+<p><strong>话术</strong>：社保扣得多，签个自愿放弃声明，公司把钱直接发给你。</p>
+<p><strong>法律口径</strong>：正文 Q6 的口径是这类条款通常无效，单位仍要依法缴社保（所引《社会保险法》第五十八条）；不缴社保的约定，无论是否劳动者真实意思表示，都不能免除单位的法定缴费义务。</p>
+<p><strong>怎么谈</strong>：直接拒绝，并按正文 5 的路径处理——先提出修改；公司拒绝的，签后可向劳动监察投诉或申请仲裁。已经签了的，保留合同、工资条、社保缴费记录，作为后续主张的证据。</p>
+<h2 id="sec-3">条款四：「押金、服装费、扣押身份证」</h2>
+<p><strong>话术</strong>：工装和工牌要押金，身份证公司统一保管。</p>
+<p><strong>法律口径</strong>：单位不得扣押身份证等证件，也不得要求担保或收取财物（正文 Q7 所引《劳动合同法》第九条）。合同签订本身免费（正文 6）。</p>
+<p><strong>怎么谈</strong>：正文避坑明确「不交」；被收走的，离职时凭收据索回，拒不开具收据的当场拍照留证。入职被扣证件的，向劳动监察投诉。</p>
+<h2 id="sec-4">条款五：「服务期未满，赔十万培训费」</h2>
+<p><strong>话术</strong>：公司培养你花了大钱，服务期没满要走，按合同赔。</p>
+<p><strong>法律口径</strong>：只有单位提供专项培训费用、进行专业技术培训，才能约定服务期；违约金不得超过培训费用，也不得超过服务期尚未履行部分应分摊的培训费用（正文 1.4）。普通入职培训、上岗带教不算专项培训。</p>
+<p><strong>怎么谈</strong>：要求公司出具培训费用凭证和培训协议（对应正文 1.1「有没有服务期」）；金额对不上凭证的当场提出修改。条款违法先协商，协商不成按正文 2.5 走投诉或仲裁。</p>
+<h2 id="sec-5">条款六：「全员竞业，离职两年内不得去同行」</h2>
+<p><strong>话术</strong>：公司人人签竞业协议，这是制度。</p>
+<p><strong>法律口径</strong>：竞业限制只适用于高管、高级技术人员和其他负有保密义务的人，期限不超过 2 年（正文 1.4）；解除或终止后单位要按月给补偿，没约定补偿的，按劳动者解除前 12 个月平均工资的 30% 算，且不低于当地最低工资（正文 Q9）。</p>
+<p><strong>怎么谈</strong>：普通岗位被要求签竞业限制，先问清原因、范围和补偿（正文 1.4）；范围过宽、没有补偿的条款按正文避坑处理——看清再签，签了也要留一份。</p>
+<h2 id="sec-6">条款七：「工资按公司规定，绩效另算」</h2>
+<p><strong>话术</strong>：合同里工资写个基础数，其余看绩效。</p>
+<p><strong>法律口径</strong>：劳动合同应当具备劳动报酬条款（正文 1.2 必备条款），且岗位、地点、工资必须写清楚，不能只写「按公司规定」（正文 2.2）。</p>
+<p><strong>怎么谈</strong>：把工资构成（基本工资、绩效、补贴、奖金）和发薪日写进合同（正文 1.1）；口头承诺的年终奖、补贴，尽量落纸（正文避坑）。入职后每月对照工资条核对，记录留好。</p>
+<h2 id="sec-7">条款八：「调岗、调薪、换城市，公司说了算」</h2>
+<p><strong>话术</strong>：公司经营需要，随时可能调整你的岗位和工作地点。</p>
+<p><strong>法律口径</strong>：调岗要协商一致并书面确认；合同里写「公司可随时调岗」要警惕（正文避坑所引《劳动合同法》第三十五条）。</p>
+<p><strong>怎么谈</strong>：签之前问清单方面调岗的触发条件（正文 1.1「公司能不能单方面调岗，要看合同」）；已经写在合同里的，要求加「协商一致」的限定词。</p>
+<h2 id="sec-8">条款九：「合同电子化，签个字就行」</h2>
+<p><strong>话术</strong>：都在 App 上签，不用管别的。</p>
+<p><strong>法律口径</strong>：可靠电子签名加数据电文与书面合同同等效力，单位要免费提供至少一份纸质件（正文 2.4 所引人社部《电子劳动合同订立指引》）。</p>
+<p><strong>怎么谈</strong>：电子合同也要看清条款、不要一路点「同意」（正文 2.4）；确认平台、签署记录可下载，纸质件索要方式写清。</p>
+<h2 id="sec-9">条款十：「三方协议就是劳动合同」</h2>
+<p><strong>话术</strong>：三方签过了，不用再签劳动合同。</p>
+<p><strong>法律口径</strong>：三方协议是民事协议，报到接收后终止，单位仍要依法签劳动合同（正文 Q12）。</p>
+<p><strong>怎么谈</strong>：报到当天主动提签合同；发现没签的，按条款一的口径处理。</p>
+<h2 id="sec-10">附一：合同必备条款九要素详解</h2>
+<p>正文 1.2 列出了劳动合同应当具备的条款。逐条说清「写到什么程度才算合格」：</p>
+<ul>
+<li><strong>单位信息</strong>：名称、住所、法定代表人或主要负责人要与营业执照一致。</li>
+<li><strong>劳动者信息</strong>：姓名、住所、身份证件号码填写完整。</li>
+<li><strong>合同期限</strong>：写明类型（固定/无固定/以完成任务为期限）和起止日期。</li>
+<li><strong>工作内容与地点</strong>：岗位名称具体，地点写明城市与办公地址，不能只写「按公司安排」。</li>
+<li><strong>工时与休假</strong>：标准工时、综合工时或不定时工时三选一写明。</li>
+<li><strong>劳动报酬</strong>：基本工资、绩效、补贴、奖金的分项数额和发薪日。</li>
+<li><strong>社会保险</strong>：写明依法参加，写明起缴月份。</li>
+<li><strong>劳动保护与职业危害防护</strong>：接触特殊环境的岗位要写明防护措施。</li>
+<li><strong>其他法定事项</strong>：法律、法规规定应当纳入的其他内容。</li>
+</ul>
+<p>九要素缺任何一项，按正文 2.5 的路径处理：先提出补充，公司拒绝的向劳动监察投诉。</p>
+<h2 id="sec-11">附二：二倍工资与证据清单</h2>
+<p>正文 Q2 与 5 的口径：用工超过 1 个月不满 1 年不签书面合同，单位要每月付二倍工资；满 1 年还不签，视为已订无固定期限合同。主张二倍工资靠证据：工牌、考勤记录、工资转账记录、工作沟通的聊天记录（正文 2.6）。入职当天起就按「保存证据」清单归档，比事后补证容易得多。</p>
+<p>电子合同同样适用：正文 2.4 的口径是可靠电子签名与书面合同同等效力，单位要免费提供至少一份纸质件——下载电子合同并存档，也算「拿到原件」。</p>
+<h2 id="sec-12">拿不准时的通用路径</h2>
+<p>正文 2.5 与 5 的通用顺序：条款违法先提出修改并保留沟通记录 → 公司拒绝修改可以拒签，或签后向劳动监察投诉 → 已签但争议未决的，保留合同、工资条、考勤和社保记录申请仲裁。热线 12333，官方入口见正文延伸资源。</p>
+<p><a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%AD%BE%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

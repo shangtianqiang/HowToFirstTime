@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-13 副业 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-13 副业 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：54 人的兼职群里 53 个是骗子，点赞员五天被套走 2300 元还想再投 5500 元</a><a href="#sec-1">案例 2：销售经理微信群里替竞品药企「培训带货」，公司开除合法、一分赔偿没有</a><a href="#sec-2">案例 3：组织刷单平台「零距网商联盟」，收了 1500 名会员，被判非法经营罪</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例一、三来自中国新闻网报道（案例三原电为新华社），案例二来自封面新闻、新浪财经等媒体报道，人物按报道口径脱敏。来源附于每个案例开头。教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-13-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%81%9A%E5%89%AF%E4%B8%9A%E4%B8%8E%E6%8E%A5%E7%A7%81%E6%B4%BB.html">C-13 第一次做副业/接私活</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：54 人的兼职群里 53 个是骗子，点赞员五天被套走 2300 元还想再投 5500 元</h2>
+<ul>
+<li>来源：<a href="https://www.chinanews.com.cn/sh/2026/08-24/10683175.shtml">中国新闻网转中国之声：54人兼职群53个是骗子！警方揭秘刷单连环套骗局</a></li>
+</ul>
+<p><strong>经过</strong>：青岛陆先生在网络学习群结识网友「丽丽」，被推荐了一份公众号点赞兼职，承诺零门槛、秒结佣金。首单他收到 8 元红包，随后被引导下载专属兼职 App，拉进一个 54 人的任务群，还配了「指导老师」。群里红包发得勤快，「高等级」成员不停晒几千上万元的收益截图，甚至有人「晒反诈中心短信」到群里就发 18.88 元红包。短短几天陆先生累计投入 2300 元，第五天 App 强制要求追加至 5500 元，否则此前本金和收益无法提现，卡里的 800 元也取不出来，直到反诈民警当面制止才止损。</p>
+<p><strong>哪一步走错</strong>：把「动动手指就赚钱」的刷单当成了副业第一步。刷单本身违法，这种骗局的前几笔返利全是钓饵——警方后来披露，那个 54 人群里除他之外 53 个人全是骗子扮演的托。</p>
+<p><strong>正确做法</strong>：副业选技能型、时间型都行，唯独不碰刷单：凡是要求先转账、先充值的「兼职」一律拉黑；陌生人拉群发红包的，直接认定是诈骗群。对应正文避坑提醒——「垫资接单：要求先垫材料费、保证金的客户，先停下」。</p>
+<p><strong>结果</strong>：反诈民警及时上门制止，陆先生保住了卡里资金；办案民警提醒，垫付资金转入个人账户就是刷单诈骗的明显特征，收到反诈短信别当没看见。</p>
+<h2 id="sec-1">案例 2：销售经理微信群里替竞品药企「培训带货」，公司开除合法、一分赔偿没有</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.com.cn/jjxw/2025-05-11/doc-inewcxhn4422730.shtml">新浪财经：员工兼职竞争对手公司被开除，法院认定解除合法</a></li>
+</ul>
+<p><strong>经过</strong>：陈某 2016 年 11 月入职成都市某制药公司，担任销售经理，签有书面劳动合同。他通过微信群私自为一家与公司有竞争关系的药企开发市场、销售药品——解答业务员疑问、推送营销资料、开展业务培训，帮那款药很快打开了销售渠道。2022 年 11 月公司发现后，以其严重违反规章制度为由解除劳动合同。陈某申请仲裁，仲裁裁决公司支付违法解除赔偿金 18.6 万余元，公司不服起诉。</p>
+<p><strong>哪一步走错</strong>：副业直接选了和主业同行业的活，还给竞争对手打工，同时动用了主业积累的客户和营销资源。这踩了两条红线：公司制度明令「严禁在公司以外的单位兼职或任职」，而且对完成本职工作有利益冲突。</p>
+<p><strong>正确做法</strong>：接活前先读劳动合同、保密协议、竞业限制协议和员工手册——正文 30 秒速查第一条；选单子避开与主业同客户、同业务的单，同行业的单风险最高。公司制度明确禁止兼职的，违反可能被认定严重违纪。</p>
+<p><strong>结果</strong>：彭州市法院一审认定陈某行为严重损害公司利益、违反经民主程序制定并公示的规章制度，公司解除合同合法、无需支付赔偿金；成都市中级人民法院二审驳回上诉、维持原判。</p>
+<h2 id="sec-2">案例 3：组织刷单平台「零距网商联盟」，收了 1500 名会员，被判非法经营罪</h2>
+<ul>
+<li>来源：<a href="https://www.chinanews.com.cn/m/sh/2017/06-25/8260855.shtml">中国新闻网（新华社电）：刷单入刑第一案一审落槌</a></li>
+</ul>
+<p><strong>经过</strong>：李某 2013 年 2 月创建「零距网商联盟」网站组织刷单炒信：淘宝卖家会员缴 300 至 500 元保证金和 40 至 50 元管理维护费、体验费，刷手虚线下单、卖家发空包，虚假收货好评后刷手收 90% 任务点，平台抽成 10%，还靠出售任务点牟利。案发时平台会员已近 1500 名。2013 年 2 月至 2014 年 6 月，他收取各类费用逾 30 万元，另收保证金 50 余万元。</p>
+<p><strong>哪一步走错</strong>：不止自己做刷单「副业」，还把它做成了生意。刷单炒信虚构交易、欺骗消费者，组织者从中抽利，已经越过行政违法的边界，构成犯罪。</p>
+<p><strong>正确做法</strong>：副业的边界是真实的服务和真实的交付。帮人刷单、刷评、刷量，哪怕「只是顺手」，也是虚假交易链条上的一环；看到「招刷手日结佣金」的兼职信息，直接远离并举报。</p>
+<p><strong>结果</strong>：2017 年 6 月，杭州市余杭区法院以非法经营罪判处李某有期徒刑五年六个月、罚金 90 万元，与其此前侵犯公民个人信息罪所判刑罚并罚，决定执行有期徒刑五年九个月、罚金 92 万元。这是全国首例组织刷单炒信被追究刑事责任的案件。</p>
+<hr>
+<p>以上案例的共同教训，对应正文的三条主线：副业起步先查合同和制度，同业私单最容易踩竞业和保密红线；先转账再赚钱的兼职全是骗局；刷单不仅会被骗，组织刷单还构成犯罪。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-11 住酒店 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-11 住酒店 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：两家人在三家酒店装偷拍器材，住客发现报警后才案发</a><a href="#sec-1">案例 2：偷拍视频卖到网上获利 29 万余元，主犯被判十年</a><a href="#sec-2">案例 3：「五一」订好的房到店说没房，市场监管局介入后平台退费又赔 1109 元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的窃听窃照设备犯罪典型案例和新华社「新华视点」报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-11-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%8F%E9%85%92%E5%BA%97%E4%B8%8E%E6%B0%91%E5%AE%BF.html">A-11 第一次住酒店/民宿</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：两家人在三家酒店装偷拍器材，住客发现报警后才案发</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/449581.html">最高人民法院窃听窃照设备犯罪典型案例：颜某平、颜某建非法使用窃照专用器材案（2024-12-11）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 3 月起，颜某平、颜某建为偷拍他人隐私，从电商平台购买窃照专用器材，安装在三家酒店的多个房间内，用手机 APP 将器材与房间 WiFi 配对，可远程实时观看、回放和下载录像。发现住客发生性行为时，他们就把视频和截图下载保存到颜某建的笔记本电脑里。2021 年 10 月 7 日，住客唐某某发现了房内的器材，报警案发。湖南临武县法院审理后认定二人构成犯罪。</p>
+<p><strong>哪一步走错</strong>：对住客而言，「走错」的不是报警人唐某某，而是此前的所有住客——几个月里那么多人入住，没人进房先看一眼正对床和卫生间的可疑物件。对酒店而言，多个房间的器材长期没被发现，日常巡查形同虚设。偷拍能持续，靠的就是「没人查」。</p>
+<p><strong>正确做法</strong>：对应正文 2.5「排查针孔摄像头」：进房拉上窗帘关灯，用手机相机在房间慢慢扫一圈，看屏幕里有没有异常红点，重点查正对床和卫生间的烟雾报警器、插座孔、路由器、装饰画。真发现了，不要自行拆除，保持原状，第一时间拨 110 报警，同时通知酒店和平台——原状就是证据。</p>
+<p><strong>结果</strong>：法院认定颜某平、颜某建均构成非法使用窃照专用器材罪，颜某平因坦白、颜某建因自首且均认罪认罚，分别被判处有期徒刑一年三个月和一年。这批案例由最高人民法院于 2024 年 12 月 11 日发布。</p>
+<h2 id="sec-1">案例 2：偷拍视频卖到网上获利 29 万余元，主犯被判十年</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/449581.html">最高人民法院窃听窃照设备犯罪典型案例：石某等人制作、贩卖淫秽物品牟利案（2024-12-11）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 4 月至 2022 年 1 月，石某伙同吴某东、田某君、吴某华、罗某靖等人，在多家宾馆、酒店房间安装偷拍设备，偷拍旅客性行为制成视频，通过即时通信软件销售牟利，共非法获利 29 万余元。石某负责安装、加工和销售，其余人协助安装并提供收款账户。浙江省湖州市吴兴区法院认定五人构成制作、贩卖、传播淫秽物品牟利罪。最高法在发布该批典型案例时指出，此类犯罪已形成偷拍、制作、销售的黑灰产业链，严重侵犯公民隐私。</p>
+<p><strong>哪一步走错</strong>：住客很难想到，私密影像可能早就被装在房间里的镜头拍下、卖到了网上，而自己毫不知情。链条上每一环都「只做一小步」——有人买设备、有人装、有人卖——单独看都不起眼，合起来是一条牟利产业链。把「正规酒店应该不会吧」当成不排查的理由，是住客最常见的一步错。</p>
+<p><strong>正确做法</strong>：对应正文 2.4「进房安全自检」与 2.5：进房先反锁门、查疏散图，再花几分钟排查针孔摄像头；贵重物品和证件放保险箱，电脑朝下扣放。发现可疑设备拍照录像留证、断电，不拆除，拨 110 并通知酒店和平台。发现自己可能被偷拍的视频流出，保存证据立即报警，不自行下载传播。</p>
+<p><strong>结果</strong>：法院认定石某、吴某东属「情节特别严重」，五人分别被判处有期徒刑十年至一年六个月不等，并处罚金三十万元至一万元不等。主犯十年刑期，是这批典型案例里最重的一档。</p>
+<h2 id="sec-2">案例 3：「五一」订好的房到店说没房，市场监管局介入后平台退费又赔 1109 元</h2>
+<ul>
+<li>来源：<a href="http://www.news.cn/fortune/20250430/43d6e29bd9924d8599159e09a295ea9b/c.html">新华社「新华视点」：酒店、民宿临时毁约涨价，怎么管？（2025-04-30）</a></li>
+</ul>
+<p><strong>经过</strong>：「五一」前，网友小丁通过「去哪儿」平台预订了贵阳的酒店，到店却被告知无法入住，同款房价已涨到 500 多元一晚，约为原价的 4 倍。小丁向贵州省市场监管局反映，经介入处理，平台为小丁退费、赔偿 1109 元，并安排了 5 月 1 日至 4 日的免费大床房。同一篇报道还列举了多地案例：南京一位消费者以 264 元订房，到店被要求加价 200 元，市场监管部门责令商家整改并作出行政处罚；珠海一家酒店把 399 元订的 10 间房要求涨至均价 558 元，被立案调查。报道指出，当时社交平台上「五一」酒店毁约维权的帖子已超过 2000 篇。</p>
+<p><strong>哪一步走错</strong>：错在商家和平台，但旅客能不能拿回损失，差在自己这一步——订单截图、房型价格、取消政策和沟通记录有没有留存。很多人发现到店无房时先和前台吵，吵完什么凭证都没留下，换来的只有一句「系统问题」。毁约方赌的就是旅客嫌麻烦、不留证。</p>
+<p><strong>正确做法</strong>：对应正文 1.1「保存证据：订单截图，包含房型、价格、取消政策和订单号」和避坑提醒「到店被要求补差价」：订单价格以平台为准，对方毁约或涨价，保留订单和沟通记录，要求平台按保障政策安排同级或更好的酒店并补差价；平台处理不了的，向 12315 投诉。</p>
+<p><strong>结果</strong>：贵州该订单经市场监管局介入后全额退费，平台另赔 1109 元并安排免费住房；南京涉事商家被责令整改并受行政处罚，珠海涉事酒店被立案调查。报道发出后，多地市场监管部门发文禁止订单生效后单方面毁约或擅自提价。</p>
+<hr>
+<p>以上案例对应正文的三条主线：进房自检和摄像头排查不是多疑、发现偷拍不拆设备直接报警、订单截图和沟通记录是维权的全部底气。酒店里的每一步错，几乎都错在「嫌麻烦」。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

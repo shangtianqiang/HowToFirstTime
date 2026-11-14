@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-11 健身卡 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-11 健身卡 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：健身房合同期内停业，「赠送 10 次」也要算进退款基数</a><a href="#sec-1">案例 2：「职业闭店人」接手瑜伽店 15 天后注销公司，被判退还会员费</a><a href="#sec-2">案例 3：健身房闭馆跑路，110 名消费者投诉，集体诉讼判老板个人连带清偿</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的涉预付式消费典型案例（2025 年 3 月 14 日发布）和中国消费者报的报道，人物按发布口径脱敏；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-11-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%9E%E5%81%A5%E8%BA%AB%E5%8D%A1.html">D-11 第一次办健身卡</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：健身房合同期内停业，「赠送 10 次」也要算进退款基数</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/459331.html">最高人民法院涉预付式消费典型案例（2025-03-14）：张某诉某健身公司服务合同纠纷案</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 7 月 2 日，张某与某健身公司签订入会申请表，办理 50 次次卡（有效期一年），入会费 2000 元，备注栏写「赠送 10 次，不退不换」，当天付清全款。2023 年 8 月，健身公司在合同期内停止服务。张某已消费 12 次，起诉请求返还剩余服务费 1600 元。</p>
+<p><strong>哪一步走错</strong>：商家一边用「赠送」拉客，一边写上「不退不换」；消费者办的是一次性付清的次卡，合同期内场馆说停就停，预付款的风险全部落在自己身上。按 50 次计算退款还是按 60 次计算，直接差出一截钱。</p>
+<p><strong>正确做法</strong>：从短卡买起，频率稳定再续长卡——正文写明新手先买 1 到 3 个月；「赠送」其实是定价的一部分，退费时应当一并计入；「概不退款」条款无效，先与门店协商，不成再拨 12315 或起诉。</p>
+<p><strong>结果</strong>：法院认为经营者违约时对消费者的保护不应低于合同正常履行时的水平，认定 60 次（含赠送 10 次）服务才是 2000 元的合理对价，按 2000 元 × 48/60 计算，判决退还 1600 元。</p>
+<h2 id="sec-1">案例 2：「职业闭店人」接手瑜伽店 15 天后注销公司，被判退还会员费</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/459331.html">最高人民法院涉预付式消费典型案例（2025-03-14）：王某诉薛某清算责任纠纷案</a></li>
+</ul>
+<p><strong>经过</strong>：王某是某公司瑜伽店的充值会员，闭店时还有 8260 元未消费。薛某长期在朋友圈发布「高价收购经营不善店铺会员」「死客激活」等信息，做闭店中介生意。2023 年 9 月 13 日，原法定代表人把公司股权全部转给薛某；次日薛某变更登记为法定代表人及唯一股东；9 月 28 日即申请注销公司，注销材料声称债务已清理完毕，实际该店约 200 名会员、约 40 万元预付款未消费。薛某称已把会员转给一家美发店，王某不同意，起诉请求返还 8260 元。</p>
+<p><strong>哪一步走错</strong>：商家与「职业闭店人」用变更股东、虚假清算的方式金蝉脱壳。对消费者一侧的教训是：充值余额越滚越大，又出现频繁换老板这类关店前兆时，没有及时止损。</p>
+<p><strong>正确做法</strong>：正文避坑提醒写明，频繁换教练、低价清卡、换法定代表人都是关店前兆，出现这些迹象先暂停加购、核对余额并申请退款；闭店后把合同、付款记录、关店公告拍照保全，按最高法典型案例的口径，可以起诉原股东或「职业闭店人」。</p>
+<p><strong>结果</strong>：法院认定薛某明知有大量会员债权未清算，仍提交虚假清算报告骗取注销登记，属于未经依法清算，判决薛某退还王某 8260 元。</p>
+<h2 id="sec-2">案例 3：健身房闭馆跑路，110 名消费者投诉，集体诉讼判老板个人连带清偿</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.cn/2023-12-21/detail-imzyuiev0531531.d.html">中国消费者报报道（新浪财经转载，2023-12-21）：重庆渝北区消委会支持消费者集体诉讼案</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 6 月 29 日，梁女士与重庆「运动·π 健身俱乐部」签订协议并付 3000 元购买私教游泳课，7 月 17 日健身房突然闭馆，她只上了 2 节课，卡内剩余 2800 元。刘先生累计交费 7370 元购买 34 节私教课，剩余 3537 元。两人的钱都转进了经营者公司法定代表人吕某某的个人账户。前后共有 110 名消费者投诉，要求退还课时费合计 22.334 万元，其中 33 人申请集体诉讼，渝北区消委会支持起诉并协助收集证据。</p>
+<p><strong>哪一步走错</strong>：机构收了钱不进公司账户，由老板个人收款；消费者签的合同没盖公司公章、没有经营者签名——大额私教课把钱转给个人，出事后连「谁是被告」都要费一番周折，靠消委会从转让协议、300 多份合同和劳动仲裁记录里拼出证据链。</p>
+<p><strong>正确做法</strong>：付款走银行卡或移动支付并索要盖公章的合同和发票（正文 2.3 节），不把大额课时费转给个人；闭馆后第一步保全证据——合同、付款记录、关店公告拍照；找当地消协支持起诉或参加集体诉讼，判决后申请强制执行。</p>
+<p><strong>结果</strong>：法院查明涉事公司账户余额仅 10.43 元，吕某某私收课时费未入公司账，构成滥用法人独立地位，应承担连带责任；2023 年 12 月 12 日一审判决公司退还梁女士课时费 2600 元，吕某某承担连带清偿责任。法院和消委会还以此判例督促被告与其余 32 名准备起诉的消费者协商退款。</p>
+<hr>
+<p>以上案例对应正文的三条主线：从短卡买起、别囤大额预付；合同、发票、付款记录三样到手；出现关店前兆尽早止损，跑路后可以追到「职业闭店人」和私收款的老板本人。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

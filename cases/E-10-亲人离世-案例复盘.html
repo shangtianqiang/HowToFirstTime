@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>E-10 亲人离世 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">E-10 亲人离世 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：隐瞒岳父去世近三年，伪造照片冒领养老金 12 万余元获刑</a><a href="#sec-1">案例 2：网上搜殡葬服务撞上假「殡仪馆」，全国 128 名丧属被骗</a><a href="#sec-2">案例 3：二十年前的打印遗嘱被认定有效，房产按遗嘱执行</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的典型案例及湖北日报报道的法院判决；教训部分对应 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%9D%A2%E5%AF%B9%E4%BA%B2%E4%BA%BA%E7%A6%BB%E4%B8%96.html">E-10 第一次面对亲人离世</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：隐瞒岳父去世近三年，伪造照片冒领养老金 12 万余元获刑</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/482861.html">最高人民法院·依法惩治涉民生领域诈骗犯罪典型案例：杨某诈骗案（2025-12）</a></li>
+</ul>
+<p><strong>经过</strong>：邓某 2021 年 10 月去世后，作为女婿的杨某自 2021 年 11 月起隐瞒其死亡事实，通过伪造邓某读报照片等材料办理社保资格认证，持续冒领养老金至 2024 年 1 月，共计 12 万余元。案发后，杨某经电话通知到案并主动供述，认罪认罚并主动退缴全部违法所得。2025 年 4 月 26 日，法院认定其构成诈骗罪，数额巨大，判处有期徒刑三年，缓刑五年，并处罚金 2 万元。判决已生效。</p>
+<p><strong>哪一步走错</strong>：把「先不报、多领几个月」当成了没人知道的小事。社保经办机构每年做待遇资格认证，死亡信息在公安、民政系统里都有记录，冒领不是「多拿一份钱」，而是持续伪造材料骗取公共财物。亲人的身后事里，社保这一步办晚了，性质就从「拖办」变成了「骗领」。</p>
+<p><strong>正确做法</strong>：对应正文 2.4 的顺序：亲人去世后及时凭死亡证明到社保经办机构办理养老保险注销，同时申领丧葬补助金和抚恤金，个人账户余额可依法继承——该领的一分不少，不该领的一分不碰。正文避坑提醒「不通知社保：多领的养老金要退回」，这起案例说明退回之外还有刑责。</p>
+<p><strong>结果</strong>：杨某因诈骗罪获刑三年、缓刑五年，罚金 2 万元，违法所得全部退缴。同一批典型案例中，另有李某风通过双重户籍重复领取养老金超 110 万元，被上海法院判处有期徒刑四年、罚金 5 万元。</p>
+<h2 id="sec-1">案例 2：网上搜殡葬服务撞上假「殡仪馆」，全国 128 名丧属被骗</h2>
+<ul>
+<li>来源：<a href="https://news.hubeidaily.net/mobile/c_4412344.html">湖北日报·男子冒充殡葬工全国行骗领刑三年（2025-08）</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 10 月起，青某出资数千元在某网站 App 投放殡葬服务广告，各地群众搜索当地殡葬服务时就会弹出他的电话。他使用从网上下载的「殡葬话术」冒充殡仪馆工作人员，诱导丧属加微信、详细询问逝者信息博取信任，以「殡仪馆派车拖运遗体需收取服务费」为名收取 300 元至 400 元不等的费用，再用虚拟电话把丧属的地址和联系方式转述给当地正规殡葬单位。因正规殡葬单位出车不现场收费，丧属办完丧事结账时才发现被骗。至案发，他共骗取全国各地多人 4.4 万余元。</p>
+<p><strong>哪一步走错</strong>：悲痛之中在搜索引擎上随手拨了置顶广告里的「殡仪馆」电话，没有核对号码归属，也没有发现「出车先收费」这个破绽——正规殡仪馆由政府定价、凭死亡证明接运，费用在殡仪馆结算，不会派陌生人现场收现金。治丧期间信息差和急切心理，正是这类骗局精准瞄准的两个缺口。</p>
+<p><strong>正确做法</strong>：对应正文 2.2 和避坑提醒「找殡葬中介：价格虚高，先问殡仪馆官方收费」：凭死亡证明拨打当地殡仪馆官方电话或 12345 核实，接运、冷藏、告别厅、火化逐项问清收费项目和惠民减免；任何要求提前转账、现场收费的「殡仪馆工作人员」，一律先停一停再核一遍。</p>
+<p><strong>结果</strong>：湖北荆门掇刀区人民法院 2025 年 7 月 24 日一审以诈骗罪判处青某有期徒刑三年，并处罚金 2 万元，扣押的 4 万余元违法所得退赔被害人，没收作案手机。法院同时向殡葬行业、网络平台及管理部门发出司法建议，堵塞监管漏洞。</p>
+<h2 id="sec-2">案例 3：二十年前的打印遗嘱被认定有效，房产按遗嘱执行</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/369061.html">最高人民法院·学法典读案例答问题：打印遗嘱有效力吗？（2022-08）</a></li>
+</ul>
+<p><strong>经过</strong>：黄某明与方某贞是夫妻，育有三名子女。2003 年 8 月 26 日，两人共同订立一份打印遗嘱，由两名律师见证，遗嘱人和见证人均签名并注明时间，约定黄某明去世后由黄某杰夫妇养老送终，两位遗嘱人均去世后房产归黄某杰夫妇所有。黄某明 2003 年 9 月去世；方某贞 2016 年曾立公证遗嘱把名下份额留给黄某杰夫妇，同月又以公证声明撤销。黄某杰夫妇起诉要求确认房产中黄某明名下的 1/2 份额归其所有。深圳市罗湖区人民法院 2021 年 1 月 29 日判决：涉案房产中 1/2 产权归黄某杰夫妇所有，其他子女须配合办理过户。</p>
+<p><strong>哪一步走错</strong>：这个案例是「立对了」的样板：遗嘱形式要件一样不缺——两名以上见证人在场、遗嘱人和见证人在每一页签名、注明年月日，这正是民法典第 1136 条对打印遗嘱的全部要求。对照正文避坑提醒的「口头分遗产：容易反悔，写书面协议」，多数继承纠纷的起点不是争遗嘱内容，而是遗嘱本身因形式瑕疵作废；方某贞的撤销之所以不影响结果，也因为她用的是规范的公证形式。</p>
+<p><strong>正确做法</strong>：对应正文 2.5：立遗嘱按民法典规定的形式来——自书、代书、打印、公证各有要件，打印遗嘱务必两名以上见证人、逐页签名、注明年月日，继承人不能作见证人；处理身后事时把遗嘱原件、死亡证明等材料多备几份，继承人之间按遗嘱和法定顺序协商，协商结果落成书面。</p>
+<p><strong>结果</strong>：法院认定该打印遗嘱符合民法典规定的形式要件，黄某杰夫妇已履行遗嘱所附的赡养义务，判决房产 1/2 份额归其所有。一份形式规范的遗嘱，让两位老人的意愿在立下十八年后仍被完整执行。</p>
+<hr>
+<p>以上案例对应正文三条主线：身后事「先办手续、不占便宜」——死亡证明及时开，社保及时注销，该领的丧葬抚恤金依法申领；殡葬服务只认官方渠道和明码标价；遗产处理白纸黑字，遗嘱形式要件一页都不能省。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

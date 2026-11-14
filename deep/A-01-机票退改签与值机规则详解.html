@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>机票退改签与值机规则详解 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">机票退改签与值机规则详解</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">值机截止时间：一张表看清</a><a href="#sec-1">行李：免费额、随身额、禁限带</a><a href="#sec-2">退改签规则：为什么低价票反而「不能退」</a><a href="#sec-3">行李丢失损坏的异议时限</a><a href="#sec-4">证件与安检的细节</a><a href="#sec-5">延误与取消的食宿责任划分</a><a href="#sec-6">投诉与救济的分级入口</a><a href="#sec-7">一次完整乘机的时间线</a><a href="#sec-8">误机、延误与行李的三种应急</a><a href="#sec-9">充电宝与液体的完整规则</a><a href="#sec-10">值机与安检的现场细节详解</a><a href="#sec-11">落地与行李核对详解</a><a href="#sec-12">耳朵疼与机上饮食</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9D%90%E9%A3%9E%E6%9C%BA.html">A-01 第一次坐飞机</a> 的专题长文，把订票前后最容易出错的退改签规则、值机截止、行李细则逐项展开。数字口径全部出自正文所引民航局文件与航司运输总条件；各航司细节不同，以所乘航司官网为准。</p>
+</blockquote>
+<h2 id="sec-0">值机截止时间：一张表看清</h2>
+<p>正文 30 秒速查与 1.3 的口径：国内航班通常提前 2 小时到机场（通行建议，不是统一规定）；值机截止常见起飞前 30–45 分钟，各航司不同——以国航首都机场 T3 为例是起飞前 45 分钟，登机口起飞前 15 分钟关闭。</p>
+<p>推算你的出发时间：</p>
+<ol>
+<li>值机截止（起飞前 30–45 分钟）倒推，再留出安检排队的不确定时间。</li>
+<li>有托运行李的，网上值机后仍要去柜台或自助托运柜台（正文 Q6）。</li>
+<li>节假日和早晚高峰再多留（正文 1.4）。</li>
+</ol>
+<h2 id="sec-1">行李：免费额、随身额、禁限带</h2>
+<p><strong>免费托运行李额</strong>（正文 1.2）：全国没有统一标准，按航司运输总条件。以国航国内计重航线为例：头等舱 40 千克、公务舱 30 千克、经济舱 20 千克——买哪家看哪家的规则，别按旧攻略的 40/30/20 套（正文避坑）。</p>
+<p><strong>充电宝</strong>（正文 Q3）：只能随身不能托运；100Wh 以内、标识清楚可带；100–160Wh 要航司批准、每人限 2 块；超过 160Wh 不能带。2025 年 6 月 28 日起，境内航班还禁带无 3C 标识、标识不清、被召回批次的充电宝。</p>
+<p><strong>液体与化妆品</strong>（正文 Q4）：国内航班液态物品不能随身；自用化妆品、牙膏、剃须膏除外——化妆品每种 1 件、容器不超过 100mL，要开瓶检查；牙膏剃须膏不超过 100g 或 100mL。喷雾按液态物品规则，拿不准就托运。</p>
+<p><strong>食物</strong>（正文 Q12）：固体食物通常可以随身；液体、酱汁按液态物品规则；气味大的先问航司。</p>
+<h2 id="sec-2">退改签规则：为什么低价票反而「不能退」</h2>
+<p>正文 1.1 与避坑的口径：低价票的退改限制通常更严，付款前把规则页看完；第三方平台出票的，退改时可能多一层转接，优先航司官方渠道。</p>
+<p>误机的两种处理（正文 Q8 与 5）：承运人原因导致误机，可以免费变更或退票；非承运人原因按客票使用条件办理。航班延误或取消的食宿口径（正文 Q9）：承运人原因在始发地提供餐食和住宿；天气等非承运人原因航司协助安排、费用自理；经停地或备降不论原因都要提供。</p>
+<h2 id="sec-3">行李丢失损坏的异议时限</h2>
+<p>正文 Q10 与 5 的口径：行李丢失或损坏，先找航司行李查询柜台登记；损坏或丢失自收到行李之日起 7 日内提出异议，延误是 21 日内；赔偿限额以承运人运输总条件和民航局最新规定为准。</p>
+<p>落地后的核对动作（正文 2.6）：行李转盘编号与行李牌核对；没到或损坏当场登记——当场不登记、回家再主张，举证难度大增。</p>
+<h2 id="sec-4">证件与安检的细节</h2>
+<ul>
+<li>证件一致（正文 30 秒速查）：身份证、临时身份证、护照、军官证都可以，但要和购票证件一致；身份证丢了或过期的，用临时身份证、护照等有效证件，能不能办问机场公安或航司（正文 Q2）。</li>
+<li>禁带物品的处理（正文 2.3）：可以托运、自弃或暂存，暂存一般不超过 30 天。</li>
+<li>液态物品安检（正文 2.3）：电脑、平板、充电宝提前拿出来单独放。</li>
+</ul>
+<h2 id="sec-5">延误与取消的食宿责任划分</h2>
+<p>正文 Q9 的三段口径：承运人原因——在始发地提供餐食和住宿；天气等非承运人原因——航司协助安排，费用自理；经停地或备降——不论原因都要提供。</p>
+<p>配合这个口径的三个动作：看大屏和航司通知确认原因类别（正文 5）；承运人原因的当场提出餐食住宿要求；非承运人原因的保存改签凭证，评估是否退票改走其他交通。</p>
+<h2 id="sec-6">投诉与救济的分级入口</h2>
+<p>正文 30 秒速查与延伸资源的口径：先找航司客服或机场问询；投诉先找航司或机场，不满意再打 12326（民航服务质量监督电话）。行李异议的时限（7 日/21 日）在正文 Q10。禁限带争议的依据是民航局《民航旅客限制随身携带或托运物品目录》。</p>
+<h2 id="sec-7">一次完整乘机的时间线</h2>
+<ol>
+<li>买票：核对退改规则与发票信息（正文 1.1）。</li>
+<li>前 1 天：网上值机开放（正文 1.3），选座。</li>
+<li>出发当天：提前 2 小时到（节假日再多留）；确认航站楼。</li>
+<li>值机与托运：核对行李票编号（正文 2.2）。</li>
+<li>安检：充电宝、电脑单独放；暂存物品记好 30 天期限。</li>
+<li>登机与落地：行李转盘核对；丢失损坏当场登记，7 日/21 日内提异议。</li>
+</ol>
+<h2 id="sec-8">误机、延误与行李的三种应急</h2>
+<p><strong>误机</strong>（正文 Q8 与 5）：先去航司柜台问改签。承运人原因导致的误机可以免费变更或退票；非承运人原因按客票使用条件办理——低价票的退改限制严，这就是差距所在。</p>
+<p><strong>航班延误或取消</strong>（正文 Q9）：承运人原因，在始发地提供餐食和住宿；天气等非承运人原因，航司协助安排、费用自理；经停地或备降，不论原因都要提供。配合动作：看大屏和航司通知确认原因类别，再提出对应要求。</p>
+<p><strong>行李丢失或损坏</strong>（正文 Q10 与 5）：当场去行李查询柜台登记，留好行李票和联系方式；损坏或丢失自收到行李之日起 7 日内提出异议，延误 21 日内提出；赔偿限额以承运人运输总条件和民航局最新规定为准。</p>
+<h2 id="sec-9">充电宝与液体的完整规则</h2>
+<p>充电宝的四条边界（正文 Q3）：不能托运只能随身；100Wh 以内、标识清楚可带；100–160Wh 要航司批准、每人限 2 块；超过 160Wh 不能带。叠加 3C 规则：2025 年 6 月 28 日起，无 3C 标识、标识不清、被召回批次的充电宝境内航班禁带。</p>
+<p>液体的完整口径（正文 Q4）：国内航班液态物品不能随身；自用化妆品、牙膏、剃须膏除外，化妆品每种 1 件、容器不超过 100mL、要开瓶检查，牙膏剃须膏不超过 100g 或 100mL；其他液体放托运行李。喷雾按液态物品规则，各机场尺度有差异，拿不准就托运。</p>
+<h2 id="sec-10">值机与安检的现场细节详解</h2>
+<p>正文 2.1–2.3 的三步展开：</p>
+<p><strong>进航站楼</strong>（2.1）：出发大屏确认航班对应的航站楼和值机区；头顶指示牌看航班号、航司标志、值机区字母；把身份证递给柜台说「办值机，托运行李」。走错航站楼要重新排队，时间会很紧（正文 1.4）。</p>
+<p><strong>值机与托运</strong>（2.2）：核对屏幕上的航班号、目的地、起飞时间；行李票上的编号要看清并留存；有超重、超件、特殊物品，先问清楚再交运；自助设备打不出登机牌就去人工柜台。</p>
+<p><strong>安检</strong>（2.3）：交证件和登机牌，行李上机，人过安检门；电脑、平板、充电宝提前拿出来单独放；报警了要复检；禁带物品可以托运、自弃或暂存，暂存一般不超过 30 天（正文 Q11 相关口径在正文 2.3）。</p>
+<p>选座与特殊服务（正文 1.3）：网上值机一般在起飞前一天左右开放；需要人工核验证件、带婴儿、申请特殊服务的去人工柜台；选座可能免费也可能收费，按航司页面。</p>
+<h2 id="sec-11">落地与行李核对详解</h2>
+<p>正文 2.6 的流程展开：到达层看大屏找到航班对应的转盘；行李牌编号与转盘屏幕上的航班号核对；行李没到，去行李查询柜台登记；损坏或丢失当场登记——登记记录是后续 7 日损坏丢失异议、21 日延误异议的起点（正文 Q10）。</p>
+<p>随身物品的三处易丢点：安检框、座位口袋、机舱行李架。落地前按正文避坑「登机口会变」的反向思路——把所有随身物收回手边再起身。</p>
+<h2 id="sec-12">耳朵疼与机上饮食</h2>
+<p>正文 Q11 的口径：起飞降落耳朵疼，吞咽、咀嚼、打哈欠可能有帮助；疼得厉害或持续不缓解，落地后看医生。正文 Q12：固体食物通常可以随身；液体、酱汁按液态物品规则；气味大的食物先问航司。</p>
+<p>机上的其他小口径（正文 2.5）：大件随身行李放不下请乘务员帮忙；座位有问题找乘务员调整。</p>
+<p><a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9D%90%E9%A3%9E%E6%9C%BA.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

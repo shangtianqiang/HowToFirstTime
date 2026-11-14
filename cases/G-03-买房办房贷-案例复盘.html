@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-03 买房/办房贷 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-03 买房/办房贷 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：收条上写「订金」二字，法院判卖方如数退还 4 万元</a><a href="#sec-1">案例 2：开发商用「阴阳合同」瞒了 386 万元税款，负责人获刑三年</a><a href="#sec-2">案例 3：「零首付」「垫资买房」做成生意，主犯以非法经营罪获刑五年</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的典型案例和人民网、解放日报等媒体报道；教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%B9%B0%E6%88%BF%E5%8A%9E%E6%88%BF%E8%B4%B7.html">G-03 第一次买房/办房贷</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：收条上写「订金」二字，法院判卖方如数退还 4 万元</h2>
+<ul>
+<li>来源：<a href="http://finance.people.com.cn/n/2014/0318/c70846-24669564.html">人民网转北京晚报《买房「订金」还是「定金」？一字之差差4万元》（2014-03-18）</a></li>
+</ul>
+<p><strong>经过</strong>：王先生看中海淀区一处房产，与房主张先生就购房事宜达成初步意见后，通过银行转账支付了 4 万元。张先生出具了一张收条，明确款项性质写的是「订金」两个字。之后王先生与家人协商后改变主意决定不买，要求退还这 4 万元，张先生拒不退还，辩称虽然写成「订金」但实为「定金」，按交易惯例和口头约定这钱不该退。海淀法院审理认为，张先生主张款项实为「定金」，却没有证据证明双方有过这样的约定；双方交易未成功，这 4 万元应作为订金退还。</p>
+<p><strong>哪一步走错</strong>：卖方以为「写订金、按定金讲」两头都占，却忘了定金必须以书面约定为前提，空口的「交易惯例」在法庭上不值一分钱；对买方来说，反向的教训同样成立——如果收条写的是「定金」，他这笔钱就真要不回来了。一字之差，法律后果完全不同。</p>
+<p><strong>正确做法</strong>：对应正文 2.1 和 Q4：签认购书、打定金前，先看清写的是「定金」还是「订金」——「定金」适用定金罚则，你反悔不买通常不退，卖方反悔则双倍返还；「订金」只是预付款，不适用罚则。交任何钱都要拿到写明款项性质的书面凭证，口头承诺一律落纸。正文还提醒：定金数额不超过合同总价的 20%，超出部分不产生定金效力。</p>
+<p><strong>结果</strong>：海淀法院判卖方如数退还购房订金 4 万元。法官在判后特别提示：交付订金、押金、保证金等但未约定定金性质的，当事人主张定金权利，法院不予支持。</p>
+<h2 id="sec-1">案例 2：开发商用「阴阳合同」瞒了 386 万元税款，负责人获刑三年</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/482251.html">最高人民法院依法惩治危害税收征管犯罪典型案例（2025-11-24）：新疆百某房地产开发有限公司、毛某某逃税案</a></li>
+</ul>
+<p><strong>经过</strong>：毛某某与他人合伙挂靠公司开发「林某苑」房地产项目，2012 年至 2018 年间，把部分房款打进个人银行卡隐瞒收入，还签订与实际收款金额不一致的商品房买卖合同——也就是「阴阳合同」——不按实际收款申报纳税，对未开票的拆迁补偿房屋也不按视同销售申报，共不缴、少缴营业税、增值税、企业所得税等 386 万余元，占应纳税额的 30.49%。税务机关 2020 年 11 月责令其限期补缴后，仍未缴纳。沙湾市法院一审以逃税罪判被告单位罚金 50 万元，毛某某有期徒刑三年、罚金 5 万元；塔城地区中院二审驳回上诉、维持原判。</p>
+<p><strong>哪一步走错</strong>：开发商把「阳合同」做小、拿去应付纳税申报，「阴合同」收真实房款，以为两头瞒得住。但 2024 年「两高」司法解释已明确把签订「阴阳合同」列为逃税手段，最高法发布这批案例时专门点明：利用「阴阳合同」逃税应追究刑事责任。买房人若为省税费配合做低网签价，同样在这条火线上，而且贷款额度会按备案低价打折，房子将来转手时计税成本反而更高。</p>
+<p><strong>正确做法</strong>：对应正文 2.2「签合同与网签」：合同按真实成交价签、按真实价网签备案，面积、单价、总价三对照；正文避坑提醒里「不看合同附件」「首付打个人账户」的教训同源——凡是让你「做低一点」「钱走我私人账户」的提议，都直接拒绝。对房屋交易有疑虑，先向住建部门和税务部门问清计税口径再签字。</p>
+<p><strong>结果</strong>：单位被判罚金 50 万元，毛某某获刑三年、罚金 5 万元，二审认罪认罚请求从轻未获支持。最高法借此案明确：「阴阳合同」逃税隐蔽性强、更难查处，要依法惩治以做警示。</p>
+<h2 id="sec-2">案例 3：「零首付」「垫资买房」做成生意，主犯以非法经营罪获刑五年</h2>
+<ul>
+<li>来源：<a href="https://www.jfdaily.com/wx/detail.do?id=1058584">解放日报·上观新闻《「零首付」买房背后：垫资、伪造材料、套取经营贷的灰产生意》（2026-01-27，来源第一财经）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年至 2023 年间，某投资公司黄某某等人以「代购买房」名义向 14 人放款共 5639 万元，实际年化利率超过 36%。操作链条是：公司垫付部分房款帮购房者凑齐全款买房，再把这套房产抵押出去，协助伪造申贷材料套取银行经营贷，通过关联公司控制贷款资金回收垫资款，一路上收取垫资息费、律师见证费、助贷服务费等名目繁多的费用。2025 年 8 月法院判决生效：涉案公司被判处罚金，黄某某等 3 人以非法经营罪获刑五年并处罚金，孟某某等 2 人获刑三年，段某某等 5 人获刑二年缓刑。报道还援引了广州荔湾的先例：中介黄某 2015 年底伙同他人虚假抬高房价，「制造假首期流水和假购房首付证明」为客户办「零首付」骗取银行贷款，2016 年被以骗取贷款罪判处有期徒刑十个月、罚金 3 万元。</p>
+<p><strong>哪一步走错</strong>：购房者把「零首付」「垫资凑首付」当成了上车捷径，没意识到首付贷、经营贷资金违规流入楼市是监管明令禁止的行为——银行查明后有权提前收贷，伪造流水和首付证明更直接踩进刑事红线。中介收走的垫资息费层层加码，实际年化利率超过 36%，房子的钱一分没少，账越背越多。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「首付贷、经营贷买房：违规，银行可提前收贷」，以及 1.1「不把全部积蓄付首付、留出应急资金」：首付就是首付，来源必须是自有资金或合规渠道，任何「帮你垫、帮你包装」的服务都直接拉黑；月供控制在家庭月收入 50% 以内、留足 12 个月月供备用金（正文 0），额度不够就下调预算或缓一缓，而不是借高息垫资硬上车。深圳银保监局曾通报排查出 5180 万元涉嫌违规流入楼市的经营贷并提前收回 21 笔，这类账迟早要还。</p>
+<p><strong>结果</strong>：主犯黄某某等 3 人因非法经营罪获刑五年并处罚金，公司被处罚金；更早的广州零首付案中，中介黄某以骗取贷款罪获刑十个月、罚金 3 万元。对购房者来说，即便不起诉，被银行提前收贷、征信留污也是大概率结局。</p>
+<hr>
+<p>以上案例对应正文的三条主线：定金订金看清字再签字、合同按真实价格网签不做「阴阳」文章、首付绝不借违规的钱凑。买房是十年期的决定，正文 0 的三十秒速查——查资格、验五证、走监管账户、月供不过半——每一条背后都是别人的判决书。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

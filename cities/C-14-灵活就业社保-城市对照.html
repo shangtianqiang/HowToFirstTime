@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>灵活就业社保缴费 · 主要城市对照 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">灵活就业社保缴费 · 主要城市对照</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">城市对照表</a><a href="#sec-1">缴费渠道速记</a><a href="#sec-2">怎么用这张表</a><a href="#sec-3">表里没有的城市</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>本篇是 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-14-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%BC%B4%E7%81%B5%E6%B4%BB%E5%B0%B1%E4%B8%9A%E7%A4%BE%E4%BF%9D.html">C-14 第一次缴灵活就业社保</a> 的城市对照篇，数据摘自各市人社、医保、税务部门官方页面（见每行来源），检索日期 2026-11-14；缴费基数和档位金额每年调整，办事前点来源链接核对。</p>
+</blockquote>
+<h2 id="sec-0">城市对照表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>城市</th>
+<th>缴费基数（60%–300% 档）</th>
+<th>养老保险月缴费参考</th>
+<th>医疗保险月缴费参考</th>
+<th>来源链接</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>北京</td>
+<td>2025 年度养老基数下限 7162 元、上限 35811 元，区间内自选，费率 20%；医保为固定费额按月缴纳、不选档</td>
+<td>下限档约 1432.4 元/月，上限约 7162.2 元/月</td>
+<td>固定费额按年公布，初次参保设待遇等待期</td>
+<td><a href="https://www.beijing.gov.cn/fuwu/bmfw/bmzt/lhjyry/202507/t20250709_4145250.html">北京灵活就业社保缴费服务页</a>、<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202606/t20260615_4701113.html">北京 2026 年度申报通告</a>、<a href="https://www.beijing.gov.cn/fuwu/bmfw/bmzt/lhjyry/202507/t20250709_4145235.html">北京灵活就业医保缴费</a></td>
+</tr>
+<tr>
+<td>上海</td>
+<td>基数在上年度全口径平均工资 60%–300% 之间自选，2025 年 7 月起下限 7460 元、上限 37302 元；养老费率 20%、医保费率 10%（含生育）</td>
+<td>下限档约 1492 元/月</td>
+<td>下限档约 746 元/月</td>
+<td><a href="https://rsj.sh.gov.cn/tgsgg_17341/20250918/t0035_1435637.html">上海 2025 年度基数公告</a>、<a href="https://rsj.sh.gov.cn/tdjjf_17554/20200918/t0035_1393992.html">上海人社缴费标准问答</a></td>
+</tr>
+<tr>
+<td>广州</td>
+<td>广东 2025 年 7 月起企业职工养老基数下限 5510 元（广州档）、上限 27549 元，区间内自选，费率 20%；医保按本人申报基数（本市上上年度全口径平均工资 60%–300%）缴 8%</td>
+<td>下限档约 1102 元/月</td>
+<td>按所选基数×8%，下限档约 498.7 元/月</td>
+<td><a href="https://www.gz.gov.cn/zwfw/zxfw/sbfw/content/post_10510453.html">广东 2025 年养老基数</a>、<a href="https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_8015936.html">广州灵活就业参保简介</a>、<a href="https://www.gz.gov.cn/zwgk/gzsrmzfgbn/2023/3/content/post_10640136.html">广州医保筹资标准通知</a></td>
+</tr>
+<tr>
+<td>深圳</td>
+<td>养老基数在市公布下限至广东省全口径平均工资 300% 之间自选；非深户费率 20%、深户 21%（含地方补充养老）；医保 2026 年起基数下限 6727 元、上限 33633 元</td>
+<td>按所选基数×20%（深户另加 1%）</td>
+<td>2026 年 1 月起费率恢复为 8%，下限档约 538 元/月</td>
+<td><a href="https://www.sz.gov.cn/ztfw/shbz/wyk_183996/content/post_12956470.html">深圳灵活就业参保指南</a>、<a href="https://hsa.sz.gov.cn/szsylbzjwzgkml/szsylbzjwzgkml/qt/tzgg/content/post_12574511.html">深圳医保局温馨提示</a></td>
+</tr>
+<tr>
+<td>成都</td>
+<td>四川 2025 年度养老基数下限 4588 元、上限 22938 元，分档自选，个人参保费率统一 20%；医保统账结合基数 6117 元/月（省平 7646 元的 80%）</td>
+<td>下限档约 917.6 元/月</td>
+<td>基数 6117 元×9.5%（含大病互助）约 581 元/月，生育 0.8% 自愿另缴</td>
+<td><a href="https://sichuan.scol.com.cn/ggxw/202509/83123860.html">四川 2025 年度基数（四川在线）</a>、<a href="https://cdyb.chengdu.gov.cn/ylbzj/c129005/2025-10/10/content_cbf4333cdfd04d20b8b5e967aad78f35.shtml">成都医保 2025 年度缴费通知</a>、<a href="https://www.chengdu.gov.cn/cdsrmzf/c173847/2025-04/16/content_8376a035551644da985638be53716c19.shtml">成都职工医保缴费问答</a></td>
+</tr>
+<tr>
+<td>杭州</td>
+<td>浙江 2025 年度养老基数下限 4986 元、上限 25299 元（浙人社发〔2025〕52 号），区间内自选，费率 20%；医保基数按上年度省平工资 60% 确定</td>
+<td>下限档约 997 元/月</td>
+<td>费率 9.5%（含生育），按 4986 元试算约 474 元/月</td>
+<td><a href="https://rlsbt.zj.gov.cn/art/2025/9/18/art_1229506773_2569490.html">浙江 2025 年社保有关基数通知</a>、<a href="https://news.qq.com/rain/a/20250918A06QLF00">基数解读（含灵活就业测算）</a>、<a href="https://www.hangzhou.gov.cn/col/col1229051171/xszfwj/art/2025/art_be0c5ecb219a497491621830b71bc2c8.html">杭州市基本医疗保障办法</a></td>
+</tr>
+<tr>
+<td>武汉</td>
+<td>湖北 2025 年度第 1 档（武汉/省直）月标准 7496 元，基数下限 4498 元、上限 22488 元，60%–300% 共 9 档自选，费率 20%；医保按省确定缴费基数执行</td>
+<td>一档（60%）约 899.6 元/月</td>
+<td>基数 7496 元×4.8% 加大额医保 7 元，约 366.8 元/月</td>
+<td><a href="https://www.wuhan.gov.cn/zwgk/tzgg/202509/t20250922_2650944.shtml">武汉 2025 年度基数通知</a>、<a href="https://www.wuchang.gov.cn/sy/zc/202308/t20230824_2252712.html">武汉灵活就业医保参保指南</a>、<a href="https://rsj.ezhou.gov.cn/hdjl/12333zxhf/shbx/202602/t20260209_750286.html">湖北灵活就业养老费率答复</a></td>
+</tr>
+<tr>
+<td>重庆</td>
+<td>2025 年度养老基数下限 4404 元、上限 22017 元（社平 7339 元/月的 60%–300%），每 10% 一档自选，费率 20%；医保按年定额缴，缴费基数 61500 元/年</td>
+<td>60% 档约 880.8 元/月</td>
+<td>一档 3075 元/年（约 256 元/月）、二档 6765 元/年（约 564 元/月），另缴长护险 132 元/年</td>
+<td><a href="https://wap.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/shbz/sbzx/202509/t20250923_15034156.html">重庆灵活就业养老缴费标准</a>、<a href="https://ylbzj.cq.gov.cn/zwxx_535/bmdt/cqybdt1/202510/t20251014_15078170.html">重庆 2025 年缴费基数（市医保局）</a>、<a href="http://www.cq.xinhua.org/20241225/b37eb16dab2d44a7864ec73385336a34/c.html">重庆个人身份参保医保标准（新华网）</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="sec-1">缴费渠道速记</h2>
+<ul>
+<li>北京：京通小程序、北京市电子税务局、税务窗口（缴费周期可选按月/按季/按半年/按年）。</li>
+<li>上海：随申办「灵活就业人员社会保险费缴费」、上海市电子税务局、支付宝、办税服务厅。</li>
+<li>广州：广东省电子税务局、「粤省事」「粤税通」小程序、办税服务厅。</li>
+<li>深圳：深圳市社保局个人网上服务系统、「深圳社保」公众号、「i 深圳」App，缴费经税务部门批量扣款。</li>
+<li>成都：「成都税务」公众号、微信城市服务、支付宝市民中心（四川税务），参保登记走四川医保公共服务平台。</li>
+<li>杭州：支付宝「浙江税务社保缴费」、浙里办、电子税务局。</li>
+<li>武汉：「楚税通」App、鄂汇办 App、协作银行（邮储、农业、汉口、建设银行）网点，批扣日为每月 20 日。</li>
+<li>重庆：「重庆税务」公众号、渝快办 App。</li>
+</ul>
+<h2 id="sec-2">怎么用这张表</h2>
+<ol>
+<li>金额均为按当年度公布基数与费率的试算参考，各地基数每年调整，缴费前以当地人社、医保、税务最新通告为准（正文第 8 节）。</li>
+<li>先在人社、医保部门完成参保登记，再用表中渠道向税务申报缴费；顺序不能反（正文 2.3）。</li>
+<li>医保断缴别超 3 个月，换城市前先停旧地缴费再开新地（正文 Q8、避坑提醒）。</li>
+</ol>
+<h2 id="sec-3">表里没有的城市</h2>
+<p>其余城市的基数上下限、医保费率与固定费额，通过掌上 12333、当地人社和医保局官网或 12333/12393/12366 查询；本表按「官方口径可核实的城市」逐步扩充。</p>
+<p><a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-14-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%BC%B4%E7%81%B5%E6%B4%BB%E5%B0%B1%E4%B8%9A%E7%A4%BE%E4%BF%9D.html">← 返回正文</a></p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

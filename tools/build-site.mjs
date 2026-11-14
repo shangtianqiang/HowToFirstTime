@@ -265,6 +265,26 @@ const CSS = `
   }
   .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
 
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
   footer.site {
     background: var(--green-900);
     color: #B9CFBB;
@@ -293,7 +313,19 @@ function chip(label, value, extraClass = '') {
   return `<span class="chip ${extraClass}">${esc(label)}<b>${esc(value)}</b></span>`;
 }
 
-function buildPage(page, html, headings, title, depth) {
+// 拓展内容（cases/comparisons/cities/deep）按条目 ID 归档，供文章页挂「拓展阅读」
+const EXT_TYPES = { cases: '案例复盘', comparisons: '对比决策表', cities: '主要城市对照', deep: '专题长文' };
+const extMap = new Map();
+for (const page of pages) {
+  const m = page.relativePath.match(/^(cases|comparisons|cities|deep)\/([A-J]-\d{2})-/);
+  if (m && !page.isArticle) {
+    const id = m[2];
+    if (!extMap.has(id)) extMap.set(id, []);
+    extMap.get(id).push({ type: EXT_TYPES[m[1]], href: page.relativePath.replace(/\.md$/, '.html') });
+  }
+}
+
+function buildPage(page, html, headings, title, depth, extLinks = []) {
   const rootLink = depth === 0 ? 'index.html' : '../'.repeat(depth) + 'index.html';
   const meta = page.fm;
   const isArticle = page.isArticle;
@@ -356,6 +388,7 @@ function buildPage(page, html, headings, title, depth) {
   <main class="content">
 ${html}
   </main>
+  ${isArticle && extLinks.length ? `<div class="ext-box"><h2>本主题拓展阅读</h2>${extLinks.map((l) => `<a href="${encodeURI(l.href)}">${esc(l.type)} →</a>`).join('')}</div>` : ''}
   ${neighborHtml}
   <div class="back-row">${backLinks}</div>
 </div>
@@ -375,7 +408,7 @@ let written = 0;
 for (const page of pages) {
   const { html, headings, title } = renderMarkdown(page.text);
   const depth = page.relativePath.split('/').length - 1;
-  const out = buildPage(page, html, headings, title, depth);
+  const out = buildPage(page, html, headings, title, depth, page.isArticle ? (extMap.get(String(page.fm.id)) || []) : []);
   const outPath = page.file.replace(/\.md$/, '.html');
   await writeFile(outPath, out, 'utf8');
   written += 1;

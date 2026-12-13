@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-04 坐地铁 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-04 坐地铁 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：听到关门蜂鸣才冲下车，被屏蔽门夹伤后起诉地铁公司，法院驳回全部诉讼请求</a><a href="#sec-1">案例 2：车厢里的充电宝自燃冒烟，南京地铁 1 号线临时停车清客处置</a><a href="#sec-2">案例 3：尾随过闸不补票，推倒工作人员，寻衅滋事被行政拘留</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自上海铁路运输法院典型案例（广州市司法局网站转载）、扬子晚报报道和北京市公安局官方通报（澎湃新闻刊发）；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9D%90%E5%9C%B0%E9%93%81.html">A-04 第一次坐地铁</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：听到关门蜂鸣才冲下车，被屏蔽门夹伤后起诉地铁公司，法院驳回全部诉讼请求</h2>
+<ul>
+<li>来源：<a href="https://sfj.gz.gov.cn/ztlm/fzxc/yasf/content/post_9307328.html">广州市司法局网站转载（来源：上海铁路运输法院涉轨道交通审判典型案例）：乘客被屏蔽门夹伤索赔被驳回（2023-11-07）</a></li>
+</ul>
+<p><strong>经过</strong>：何某乘坐上海地铁 1 号线，列车行至汶水路站时才起身冲向车门，被正在关闭的屏蔽门夹伤。他起诉上海地铁第四运营有限公司，主张地铁公司为追求运营效率把下客时间设得过短，才导致他来不及下车。上海铁路运输法院审理认为：地铁公司的车门开闭操作合规，并通过黄色警示标识、门灯闪烁、蜂鸣提示、滚动 LED 屏和广播反复提醒乘客；何某作为成年人，在门灯闪烁、车门已开始关闭时强行冲出，是事故发生的根本原因，判决驳回其全部诉讼请求。</p>
+<p><strong>哪一步走错</strong>：把「车门会等我」当成默认设定。他到站时才往门口移动，门灯闪烁、蜂鸣响起之后仍然往外冲——这一步把自己从乘客变成了抢行的人。地铁开关门时间是全线路统一的运营参数，不会为某一个人的「没准备好」延长。</p>
+<p><strong>正确做法</strong>：对应正文 2.5「乘车与换乘」：提前一站往车门移动；对应 0. 30 秒速查「候车：站在黄线内，先下后上，不要挡门」和 Q10「不要硬挤、不要挡门」。门灯闪烁、蜂鸣响起就停住脚步，等下一趟——高峰期多数线路 2–5 分钟一班，抢这一下的代价可能是医疗费全部自担。</p>
+<p><strong>结果</strong>：法院驳回何某全部诉讼请求，地铁公司不担责，受伤和治疗费用由他自己承担。</p>
+<h2 id="sec-1">案例 2：车厢里的充电宝自燃冒烟，南京地铁 1 号线临时停车清客处置</h2>
+<ul>
+<li>来源：<a href="https://www.yzwb.net/news/sh/202508/t20250815_250477.html">扬子晚报紫牛新闻：一乘客的充电宝在车厢内自燃，南京地铁通报：已处理完毕（2025-08-15）</a></li>
+</ul>
+<p><strong>经过</strong>：2025 年 8 月 15 日中午，南京地铁 1 号线新街口站一列载客列车上，一名乘客随身携带的充电宝在车厢里自燃冒烟，列车临时停车。车站工作人员第一时间赶到处置，把隐患排除后列车恢复正常运营。南京地铁官方微博当日 12 时 28 分发布通报：「今日中午，1 号线新街口站一名乘客携带的充电宝在车厢中自燃冒烟。车站工作人员第一时间处置完毕，排除安全隐患，列车恢复正常运营。」事件未造成人员伤亡。</p>
+<p><strong>哪一步走错</strong>：带进车厢的那块充电宝状态不明——鼓包、老化、无 3C 标识或被挤压磕碰过的电芯，在拥挤封闭的车厢里随时可能热失控。从冒烟到全车临时停车清客，受影响的不是他一个人，是一整列车的乘客。</p>
+<p><strong>正确做法</strong>：对应正文 1.3「带什么、不带什么」与避坑提醒「带气球、充电宝超标：部分城市禁带充气气球，充电宝有容量限制，进站前查当地目录」。用有 3C 认证、外观完好、标识清楚的充电宝，不与钥匙、硬币挤在同一口袋，不在车厢里给它充电。一旦发现冒烟，按正文 2.2「安检」的思路远离并立即通知工作人员，不要自己用手去拿。</p>
+<p><strong>结果</strong>：无人员伤亡，列车恢复正常运营——代价是一整列车的临时停车和疏散处置。同一个月前后，上海、南宁、长沙等城市地铁也先后通报了乘客充电宝在车厢冒烟的事件，这块「随身电源」已经是地铁车厢里最常见的火情来源。</p>
+<h2 id="sec-2">案例 3：尾随过闸不补票，推倒工作人员，寻衅滋事被行政拘留</h2>
+<ul>
+<li>来源：<a href="https://www.thepaper.cn/newsDetail_forward_1434413">澎湃新闻（综合京华时报、北京市公安局官方微博）：北京地铁男子尾随进站推倒工作人员被行政拘留（2016-02-22）</a></li>
+</ul>
+<p><strong>经过</strong>：2016 年 2 月 21 日 13 时 45 分左右，北京地铁 13 号线龙泽站，24 岁的蒋某某尾随一名女乘客未刷卡混进闸机。站内工作人员发现后追到站台要求补票，蒋某某不仅不补，反而将工作人员推倒，致其后脑着地晕倒送医。当晚 19 时 04 分，北京地铁官方微博公布监控视频寻找该男子；2 月 22 日 11 时 55 分，北京市公安局官方微博通报：蒋某某因寻衅滋事被行政拘留。</p>
+<p><strong>哪一步走错</strong>：第一错是尾随过闸——省下的是几张地铁票的钱，丢掉的是乘车记录与信用；第二错是被工作人员叫住后动手推人，把几块钱的票务问题升级成治安案件。逃票被发现时，正确动作只有两个：补票，或者走开。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「尾随过闸：逃票会被记录，部分城市纳入信用管理。一人一票，不要跟着别人挤」；对应 2.3「买票或扫码进闸」：闸机不开去客服中心处理，不要翻越或钻闸；对应 Q2：扫码失败、手机没电，去客服中心说明进站站名，按指引补票。</p>
+<p><strong>结果</strong>：蒋某某因寻衅滋事被行政拘留，被推倒的工作人员送医治疗。为逃掉一张地铁票，换来一纸拘留决定书。</p>
+<hr>
+<p>以上案例对应正文的三条底线：下车提前一站走，蜂鸣响起就停步；充电宝认准 3C、外观完好再带进车厢；一人一票进闸，被查住就补票。地铁里每一道门——屏蔽门、闸机——都不是靠「抢一下」过得去的。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

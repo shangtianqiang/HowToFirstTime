@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>I-02 第一次账号被盗/找回 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">I-02 第一次账号被盗/找回 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：木马盗号冒充「丈夫」骗妻子，两案合计骗 16.7 万（11.2 万＋5.5 万），主犯获刑四年二个月</a><a href="#sec-1">案例 2：卖出一年半的游戏账号被「人脸识别」找回，卖家构成盗窃罪</a><a href="#sec-2">案例 3：注册机批量注册 4.9 万组游戏账号，14.5 万条个人信息沦为养号工具</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道；教训部分对应 <a href="../book/09-%E6%95%B0%E5%AD%97%E4%B8%8E%E7%BD%91%E7%BB%9C/I-02-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%B4%A6%E5%8F%B7%E8%A2%AB%E7%9B%97%E6%89%BE%E5%9B%9E.html">I-02 第一次账号被盗/找回</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：木马盗号冒充「丈夫」骗妻子，两案合计骗 16.7 万（11.2 万＋5.5 万），主犯获刑四年二个月</h2>
+<ul>
+<li>来源：<a href="https://kfzy.hncourt.gov.cn/public/detail.php?id=6303">开封市中级人民法院网（通许县法院）：盗号冒充丈夫诈骗案（2014-03-11）</a></li>
+</ul>
+<p><strong>经过</strong>：2013 年 5 月 13 日，胡某等人用木马病毒盗取了在伊拉克工作的李女士丈夫的 QQ 号，由胡某冒充丈夫与李女士聊天，谎称「兑换美元能赚钱」让她先汇款——李女士当天下午汇出 11.2 万元，当晚与真丈夫聊天后才发觉受骗并报案。2013 年 7 月 23 日，赵某盗取黑龙江王女士丈夫（同样在国外工作）的 QQ 号交给胡某，用同样手法骗取 5.5 万元。7 月 27 日两人被抓获，案发后赃款全部退还。通许县法院认定二人构成诈骗罪：胡某获刑四年二个月、罚金一万元；赵某（从犯）获刑二年、罚金五千元。</p>
+<p><strong>哪一步走错</strong>：受害者一端没有「一步走错」——盗号木马不挑密码强弱，错的是骗子。对普通人的启示在案发节奏：李女士当天下午汇款、当晚才发现，中间只隔几个小时；正文 1.1「好友收到你借钱的消息」列的迹象越早被亲友识别，止付越来得及。这案的关键细节是「丈夫在国外」——异地夫妻、独居老人是盗号诈骗的首选画像，正文分人群「通知亲友：防止骗子冒充你借钱」要提前告知家人「借钱必须电话核实」。</p>
+<p><strong>正确做法</strong>：本人账号被盗后第一时间冻结（正文 2.1）并群发提醒亲友「凡是借钱一律电话视频核实」；好友收到借钱消息的，按 Q5 执行——不转账、电话或视频核实、保留聊天记录。汇款已完成的，立即按 30 秒速查「有损失：拨 110 或 96110，申请止付」——本案赃款能全额退还，报案快是前提。</p>
+<p><strong>结果</strong>：胡某四年二个月、赵某二年，罚金合计一万五千元；16.7 万元全额退赔。一个 QQ 号的市场价是零，骗走的是两个家庭一整年的积蓄。</p>
+<h2 id="sec-1">案例 2：卖出一年半的游戏账号被「人脸识别」找回，卖家构成盗窃罪</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2024/0313/c1008-40194799.html">人民网转人民法院报：「账号找回」者竟成了盗窃犯？恶意找回已出售游戏账号构成盗窃罪（2024-03-13）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 12 月，网游玩家尹某将装备优良、已达满级的账号以 1.2 万元卖给游戏代销平台并签订账号转让合同；平台随即以 1.26 万元转卖给玩家余某。2023 年 5 月，尹某想回归游戏又不想重新练号，利用网游平台机制漏洞，以「人脸识别」、上传身份证照片等方式把已出售的账号恶意找回，还把绑定手机号换掉。余某发现账号无法登录、反馈平台无果后报警；尹某接到民警电话后主动投案。四川省彭州市人民法院认定尹某以非法占有为目的盗窃他人财物构成盗窃罪，判处有期徒刑八个月、缓刑一年，并处罚金 2000 元。</p>
+<p><strong>哪一步走错</strong>：尹某把「初始实名信息在我手里」当成「账号还是我的」——账号的产权随交易转移，找回通道是平台留给原主人的救济工具，不是卖家的后悔药。对买家一端，正文 2.4「找回后加固」的第一件事就是换绑：手机号、邮箱、二次验证全部换成自己的；本案余某正是「账号突然无法登录」才发现被找回。</p>
+<p><strong>正确做法</strong>：买家收号后立即改密码、换绑手机邮箱、开启二次验证并踢掉所有历史登录设备（正文 2.4），保留转让合同和交易记录作为权属证据；卖家一侧记住本案的定性——找回已售账号是《刑法》第二百六十四条的盗窃罪，与「只是拿回自己的东西」的直觉相反。</p>
+<p><strong>结果</strong>：尹某获刑八个月、缓刑一年、罚金 2000 元。1.2 万元卖出去的账号，用 8 个月刑期和 2000 元罚金「买了回来」。</p>
+<h2 id="sec-2">案例 3：注册机批量注册 4.9 万组游戏账号，14.5 万条个人信息沦为养号工具</h2>
+<ul>
+<li>来源：<a href="https://timeline.sohu.com/news/rzemKbaZSG">搜狐时间线转中国知识产权报：上海徐汇法院账号倒卖系列案一审判决（2026 年报道）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年起，张某组建工作室，委托方某开发「注册机」软件——可导入个人信息，通过自动切换 IP、模拟人工完成滑块验证绕过游戏风控，批量实名注册《原神》《崩坏：星穹铁道》等米哈游热门游戏账号；姚某等用自动脚本、外挂程序「养号」刷取稀有道具，沈某等通过电商店铺和自建网站出售。该团伙非法获取含姓名、身份证号的公民个人信息 14.5 万余条，批量注册账号 4.9 万余组。2025 年 11 月警方发现异常注册线索，2026 年 1 月四人陆续到案；8 月 27 日上海市徐汇区法院一审判决：以非法获取计算机信息系统数据罪、侵犯公民个人信息罪判处四人有期徒刑三年十个月至二年（部分缓刑）不等，并处罚金，同时判令永久删除非法获取的个人信息并在省级以上媒体公开赔礼道歉。</p>
+<p><strong>哪一步走错</strong>：买账号的人撑起了这条黑产链——「成品号」的低价背后是别人的身份证在实名。对普通用户的意义有两条：身份证照片、人脸信息不要交给任何「代注册」「代实名」服务（正文避坑「把验证码给别人」的扩展版）；自己的身份信息被冒用注册的，按正文 5「身份被冒用：报警，联系平台，保留证据」处理——本案判决中的「永久删除＋公开道歉」就是被冒用者可以主张的救济。</p>
+<p><strong>正确做法</strong>：账号只走官方渠道注册和找回（正文 2.2「官方申诉」）；交易账号的双方都保留书面合同与凭证；发现自己的身份信息出现在陌生账号上的，向平台举报并报警，必要时主张民事赔偿——徐汇案的刑事附带民事公益诉讼证明了这条路径。</p>
+<p><strong>结果</strong>：四人获刑三年十个月至二年不等，14.5 万条个人信息被判永久删除、公开道歉。账号黑产的每个环节——注册、养号、倒卖、找回——在刑法里都有对应罪名。</p>
+<hr>
+<p>以上案例对应正文的三条主线：被盗先冻结、亲友先通知（2.1/分人群）；找回只走官方通道、收号立即换绑加固（Q4/2.4）；身份信息不交给任何「代办」（避坑）。账号的价值再小，也够一条罪名；你的验证码和人脸，是这条链上最贵的东西。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

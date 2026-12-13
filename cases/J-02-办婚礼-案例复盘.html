@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>J-02 第一次办婚礼 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">J-02 第一次办婚礼 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：迎宾海报新娘名字全错，宁波首例违约精神损害赔偿判赔 5000 元</a><a href="#sec-1">案例 2：彩礼 106 万共同生活不到三个月，最高法典型案例判返还 80 万</a><a href="#sec-2">案例 3：35 万婚宴碰上酒店加场，三百宾客看着未完工的舞台开席，判赔 3.5 万</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和最高法发布案例；教训部分对应 <a href="../book/10-%E4%BA%BA%E7%94%9F%E8%8A%82%E7%82%B9/J-02-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%9E%E5%A9%9A%E7%A4%BC.html">J-02 第一次办婚礼</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：迎宾海报新娘名字全错，宁波首例违约精神损害赔偿判赔 5000 元</h2>
+<ul>
+<li>来源：<a href="https://news.cctv.com/2021/04/25/ARTIXDooEI7gRG2guwHSqmqr210425.shtml">央视网转法治日报：宁波新人婚礼新娘名字被写错案（2021-04-25）</a></li>
+</ul>
+<p><strong>经过</strong>：新人与宁波鄞州某文化传媒公司签订婚礼策划服务协议，场地布置费 2.6 万元、人员服务费 1 万余元。婚礼当天问题集中爆发：迎宾区所有照片海报中「新娘的名字都是错的」；现场吊顶高度过低、舞台随之降低，新郎走动时撞到吊顶的金色线帘；另有舞台背景线帘未安装、路引鲜花摆放与约定不符等问题。新人起诉请求退还场地布置费 2 万元、赔礼道歉并赔偿精神损失费 5000 元。鄞州区法院判决：婚庆公司未全面了解场地问题且擅自改变布置，违约成立——返还场地布置费 1.3 万元、赔礼道歉、赔偿精神损失费 5000 元。这是宁波首例违约精神损害赔偿案：法院认定婚礼「不可复制、不可再现」，具有唯一性、专属性和纪念性，违约同时造成精神损害，依据民法典相关规定支持违约责任与精神损害赔偿并行。</p>
+<p><strong>哪一步走错</strong>：婚庆公司一端是「口头承诺＋现场擅改」——正文 Q3「服务内容、人员、设备、日期、违约、付款节点，口头承诺写进合同」在这案的反面：效果图、布置清单、人员分工哪样没写进合同，哪样就是现场扯皮的种子。新人一端的教训是彩排（正文 2.2「提前一天到场地彩排」）走得太粗：吊顶高度、海报文字这些「一眼可见」的问题，彩排本可以当天发现并要求整改。</p>
+<p><strong>正确做法</strong>：签约时把效果图、物料清单、人名文字稿作为合同附件并约定「以书面稿为准」；彩排逐项核对——名字、照片、灯光、走位（正文 2.2 的完成标志是「流程走通」）；发现问题当场书面提出、拍照留证，为后续主张违约和精神损害（民法典第九百九十六条）留证据。</p>
+<p><strong>结果</strong>：返还 1.3 万元＋赔礼道歉＋精神抚慰金 5000 元。名字写错的那张海报无法重印婚礼，但 5000 元抚慰金确认了一件事：婚礼的损失不只是钱，法院认账。</p>
+<h2 id="sec-1">案例 2：彩礼 106 万共同生活不到三个月，最高法典型案例判返还 80 万</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/419922.html">最高人民法院：人民法院涉彩礼纠纷典型案例（2023-12-12 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：最高法发布的涉彩礼纠纷典型案例给出三种典型情形的裁判尺度：其一（案例三），刘某与朱某 2020 年 9 月登记结婚，当月转账 80 万元附言「彩礼」、26 万元附言「五金」，双方在不同省份的城市工作，婚姻存续不到三个月即协议离婚，未生育子女——法院认定两笔款项均为彩礼，双方仅有短暂同居经历、尚未形成稳定共同生活，扣除共同消费等费用后酌情返还 80 万元；其二（案例一），王某某与李某某 2020 年 9 月登记结婚、共同生活时间较短，李某某 2021 年 4 月终止妊娠后离婚，彩礼 18.8 万元数额过高，酌定返还 56400 元（约 30%）；其三（案例二），张某与赵某未办理结婚登记，但自 2019 年 2 月起以夫妻名义共同生活三年有余并育有一子，男方起诉请求返还 80% 彩礼 128000 元被驳回。这批案例发布于 2023 年 12 月 12 日（来源：人民法院报），与《最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定》确立的「共同生活时间较短且彩礼数额过高」返还规则一脉相承。</p>
+<p><strong>哪一步走错</strong>：双方家庭在谈婚论嫁时把彩礼当成诚意刻度——正文 Q7「法律禁止借婚姻索取财物，彩礼纠纷按司法解释处理」和分人群「双方家庭出资和分工提前写清」对应的正是这一环：106 万元的彩礼对一个家庭是负担，对婚姻是定时炸弹。婚没结稳，钱先对簿公堂。</p>
+<p><strong>正确做法</strong>：彩礼数额量力而行，超出家庭负担能力的高额彩礼在司法上就是「可返还」的信号；给付和收受的过程留凭证（转账附言、聊天记录）——案例三里「附言彩礼」「附言五金」的备注正是法院认定性质的证据；真到离婚或分手，按司法解释的共同生活时长、孕育情况、双方过错协商或诉讼，不走极端。</p>
+<p><strong>结果</strong>：106 万返 80 万、18.8 万返 5.64 万、共同生活三年有余的一分不返——三个数字画出同一条曲线：共同生活越久、付出越多，返还越少。彩礼的司法定价，量的是婚姻的真实存续。</p>
+<h2 id="sec-2">案例 3：35 万婚宴碰上酒店加场，三百宾客看着未完工的舞台开席，判赔 3.5 万</h2>
+<ul>
+<li>来源：<a href="https://www.sohu.com/a/1093773554_253235">搜狐：浙江新人花35万在五星级酒店办婚礼，宾客到场舞台还未完工（2026-10-28）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 11 月，浙江宁波的陆某预订某五星级酒店宴会厅办婚礼晚宴，约定 14 时至 17 时为婚庆搭建时段、17 时开启婚宴，整场婚宴保底价款超 32 万元、实付 35 万余元。临近婚期，陆某得知酒店将在晚宴前承接一场午宴，双方当面协调，酒店多次口头保证交接顺畅。婚礼当天，酒店未能按时完成午宴清场，直至 16 时才基本清场——原定多个舞台设计全部取消，新人被迫取消迎宾茶歇，彩排仅剩十余分钟，三百余名宾客到场时舞台仍未完工，婚礼仪式十分仓促。陆某诉请认定酒店消费欺诈、赔偿延误时段服务费三倍 9.3 万元，并主张 5 万元精神损害抚慰金与书面道歉。一审法院确认酒店存在明显履约过错应承担赔偿责任，但认为陆某知晓同日有午宴仍选择继续履约、不存在陷入错误认知；酒店「衔接无风险」的承诺属履约保证而非虚构事实的欺诈；婚宴核心流程正常完成，亦无恶意贬损人格的行为——结合婚礼现场情况和婚庆市场行情，酌情判令酒店赔偿经济损失 3.5 万元，驳回三倍赔偿、精神抚慰金、书面道歉等诉求。陆某上诉后，二审法院驳回上诉、维持原判，该判决为终审判决。</p>
+<p><strong>哪一步走错</strong>：新人一端接受了「当天还有午宴、衔接没问题」的口头承诺——正文 1.2「合同写清取消和改期规则」和避坑「口头承诺：不写进合同不算」在这里的教训是双向的：酒店压单追求满档是行业现实，新人要么书面锁定独家时段，要么接受风险。欺诈与违约的界限也在这案里划清：履约过错赔实际损失，虚构事实才谈三倍。</p>
+<p><strong>正确做法</strong>：订酒店时问清当日是否还有其他婚宴、清场和交场的书面时间表写进合同（正文 1.2 与 2.1）；彩排时段、搭建时段、开席时间逐项落纸；当天出问题先拍照录影留证、让婚礼继续——本案法院「酌情」的依据正是现场情况与市场行情。</p>
+<p><strong>结果</strong>：酒店赔偿 3.5 万元，二审维持。35 万的婚礼、3.5 万的赔偿——违约责任的账，法院按证据和行情算，不按愤怒算。</p>
+<hr>
+<p>以上案例对应正文的三条主线：口头承诺一律落纸（Q3/避坑）、彩礼量力且留凭证（Q7/分人群）、当天留证据别停仪式（2.3/5）。正文「当天：留一人管钱、一人管流程、一人管物品」的分工，在这三案里都该加上第四个人——那个只负责拍照留证的人。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-05 第一次公开演讲 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-05 第一次公开演讲 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「独家」「传某饮品公司裁员 20%」，近半内容虚构，媒体被判赔礼道歉赔偿损失</a><a href="#sec-1">案例 2：职业测评人没测过车就写「制动失效」，法院：专业身份要说更负责的话</a><a href="#sec-2">案例 3：景区「摇摆桥」工作人员过度摇晃致游客九级伤残，组织方担责 80% 赔近 30 万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院典型案例（企业名誉权司法保护、旅游纠纷安全保障义务），均为公开发布的裁判要旨；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-05-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%85%AC%E5%BC%80%E6%BC%94%E8%AE%B2.html">D-05 第一次公开演讲</a> 正文要点。公开演讲直接引发诉讼的判例较少，本篇只收录可核实的典型案件。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「独家」「传某饮品公司裁员 20%」，近半内容虚构，媒体被判赔礼道歉赔偿损失</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/455051.html">最高人民法院发布企业名誉权司法保护典型案例之案例二：某饮品公司与某传媒公司名誉权纠纷案（2025-02-17）</a></li>
+</ul>
+<p><strong>经过</strong>：某行业资讯类传媒公司向某饮品公司询问裁员事宜，得到「暂时没有」的明确答复后，仍在数个社交平台公众号发布标题含「独家」「传某饮品公司裁员 20%」的文章，经查近半内容属虚构的裁员及经营困境，文章被多家媒体转发，影响企业正常经营。法院认定：商业网络媒体对拟报道事件负有认真调查核实义务，为博取流量制造话题、散布不实消息，构成对企业名誉权的侵害，判决赔礼道歉并赔偿损失。</p>
+<p><strong>哪一步走错</strong>：拿到了「暂时没有」这个权威答复，却为了「独家」的流量标签选择「传」「疑似」的措辞继续发布——把没核实的话变成了公开传播的内容。演讲同理：正文 1.2 节要求主体部分「每个要点配一个例子或数据」，数据一旦站上台就是公开言论，台下的提问、事后的传播都会让它变成「被引用的话」。落差在于：日常聊天说错话没人追责，公开场合说错话就是可诉的侵权证据。</p>
+<p><strong>正确做法</strong>：正文速查里的问答铁律是「不会就说『我确认后回复』」，Q9 进一步要求诚实说「这个我没有准确数据，确认后回复」并记下联系方式。放到内容准备上：每个写进 PPT 的数字都要能说出处，找不到出处的宁可删掉——按正文 Q6 的思路，时间不够砍掉的是次要例子，而不是用没核实的数字补时长。演讲结束后有人转述你的话，也一样要为它的真实性负责。</p>
+<p><strong>结果</strong>：传媒公司被判承担侵害名誉权责任，赔礼道歉并赔偿损失；「独家」流量换来的正是判决书里「负有认真调查核实义务」的认定。</p>
+<h2 id="sec-1">案例 2：职业测评人没测过车就写「制动失效」，法院：专业身份要说更负责的话</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/455051.html">最高人民法院发布企业名誉权司法保护典型案例之案例五：某汽车制造公司与马某网络侵权责任纠纷案（2025-02-17）</a></li>
+</ul>
+<p><strong>经过</strong>：马某是汽车行业职业测评人，就职于某测评机构，在其社交平台公众号发布关于某新能源汽车企业内部管理、经营、产品设计、质量的不实信息——未经实际测评、也没有其他依据，就描述该汽车「跑偏」「制动失效」「质量堪忧」。法院认定：专业测评人负有高于普通消费者的审慎义务，测评应客观公正、有事实依据；不实测评误导消费者、破坏市场秩序，判决马某公开赔礼道歉并赔偿损失。</p>
+<p><strong>哪一步走错</strong>：借助「职业测评人」的身份把推测说成了结论。这正对应演讲场合的两种角色：一是以「行业内的人」身份上台分享的人，听众天然给你的话加权，你的审慎义务也随之升高——法院的原话「高于普通消费者」用在讲台上就是「高于普通与会者」；二是回答问答环节时，把猜测当成答案脱口而出。</p>
+<p><strong>正确做法</strong>：正文 1.1 节定内容时先回答「听众是谁、他们关心什么」，凡涉及对具体企业、具体产品的评价，按正文「观点—例子—结论」的结构讲：观点可以主观，例子必须是亲测或可查证的事实，结论只下到例子能支撑的程度。被问到超出把握的问题，回到 Q9 的标准答案：诚实承认没有数据，确认后回复——这不丢人，法院判决书都要求「有事实依据」，讲台没有更低的标准。</p>
+<p><strong>结果</strong>：马某被判决公开赔礼道歉并赔偿损失；「未经实际测评」六个字写进了最高法典型案例的标题，职业声誉与赔付一并付出。</p>
+<h2 id="sec-2">案例 3：景区「摇摆桥」工作人员过度摇晃致游客九级伤残，组织方担责 80% 赔近 30 万元</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/444371.html">最高人民法院发布旅游纠纷典型案例之案例二：朱某欣诉某旅游公司违反安全保障义务责任纠纷案（2024-09-30）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 5 月 31 日，朱某欣购买门票后参加某旅游公司组织的「摇摆桥」项目，因工作人员摇晃桥面摔落受伤，致左肱骨粉碎性骨折，评定九级伤残，住院 13 天。法院认定：该项目危险性较高，经营者负有更高的安全保障义务；公司虽设置了警示牌并采取软质橡胶等防护措施，但保障仍不充分，且工作人员存在过度摇晃桥面的情形，应承担主要责任；朱某欣作为完全民事行为能力人自身也有一定过错。一审法院判决旅游公司承担 80% 责任、赔偿经济损失 299754.34 元，二审维持原判。</p>
+<p><strong>哪一步走错</strong>：组织方以为「有警示牌、有橡胶垫」就算尽到了义务，却放任自己的工作人员做出超出项目设计强度的动作——组织者的义务不只在静态的场地设施，还包括现场人员的操作行为。对第一次组织分享会、行业沙龙的演讲者来说，这条同样适用：你借来或租来的场地、你请来的嘉宾和观众，都在你的安全保障义务范围内。</p>
+<p><strong>正确做法</strong>：正文 2.1 节要求提前 30 分钟到场「试投影、麦克风、翻页器」，再补上安全这一项：走一遍动线时看台阶、电线、座椅间距，确认紧急出口；线上演讲按 Q7 测网络之外，也要确认观众互动方式不会引发秩序问题。活动越大，越要在开场白里说明安全事项和离场路线——这不是怯场，是《民法典》第 1198 条下群众性活动组织者的法定义务。</p>
+<p><strong>结果</strong>：旅游公司按 80% 责任赔偿 299754.34 元，二审维持；判决后法院还向经营者发出司法建议，要求增配安保人员、完善风险说明与保护措施。</p>
+<hr>
+<p>三个案例分别是台上的三种责任：发布内容前核实（传媒公司案）、以专业身份发言更需审慎（测评人案）、组织活动时保障现场安全（摇摆桥案）。正文给的流程——提前到场、只讲核过的数据、不会就说「确认后回复」——既是演讲技巧，也是这几份判决书里缺席者所缺的东西。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

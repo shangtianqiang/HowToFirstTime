@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-05 试用期 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-05 试用期 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：试用期 3 个月快满又续 3 个月，期满前被辞退——延长试用期的约定无效，公司赔了两次</a><a href="#sec-1">案例 2：2 年期合同约定 6 个月试用期，干了 5 个月离职，公司为超出的 3 个月支付赔偿金</a><a href="#sec-2">案例 3：拒绝元旦出差被辞退，公司拿不出&amp;quot;不符合录用条件&amp;quot;的证据，判赔 3 万余元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自人民法院报（人民网转载）、中国青年报和法院官网发布的劳动争议案例；教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-05-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%BF%87%E8%AF%95%E7%94%A8%E6%9C%9F.html">C-05 第一次过试用期</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：试用期 3 个月快满又续 3 个月，期满前被辞退——延长试用期的约定无效，公司赔了两次</h2>
+<ul>
+<li>来源：<a href="http://m.cyol.com/gb/articles/2023-09/19/content_3nZq4xFz9P.html">中国青年报：试用期 3 个月期满后又加 3 个月，届满前却被辞退？法院判了（2023-09-19）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 4 月初，王先生入职某公司任建筑设计师，签了 3 年期劳动合同，约定试用期 3 个月——试用期工资 16800 元/月，转正后 21000 元/月，并约定转正后按转正工资标准补足试用期期间工资。2021 年 7 月，3 个月试用期即将届满，公司与王先生协商把试用期延长至 6 个月；8 月初，公司以&quot;试用期内不符合录用条件&quot;为由解除劳动关系。王先生先申请仲裁，2021 年 10 月起诉至上海市宝山区人民法院。法院认定：工作内容与岗位没有变化，延长试用期实质是二次约定试用期，违反《劳动合同法》第十九条&quot;同一用人单位与同一劳动者只能约定一次试用期&quot;，应为无效；3 个月试用期满后再以&quot;不符合录用条件&quot;解除，构成违法解除。判决公司支付违法解除赔偿金，并按约定补足试用期工资差额；公司上诉后，二审维持原判。</p>
+<p><strong>哪一步走错</strong>：公司把&quot;延长试用期&quot;当成了万能调节阀——第一次试用期考察不满意就再考察一轮，考察完了还是不满意就辞退。但法律写死了&quot;只能约定一次&quot;：延长 3 个月没超过 6 个月的法定上限没用，只要岗位没变，它就是第二次约定，自始无效；超出第一个 3 个月后，王先生在法律上已经是正式员工，再按试用期流程辞退就是违法解除。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第二行「只能约定一次：同一单位同一劳动者只能有一次试用期」和第 5 节应急路径「被要求延长试用期：延长后超过法定上限的无效，可拒绝」，对应的就是 2021 年 7 月那场&quot;协商&quot;。入职时按正文第 1.1 节确认「合同期限和试用期长度是否匹配法定上限」之后，再有人提出延长，无论说得多委婉，都要明白多出来的那段在法律上算正式期，工资按转正标准拿、解雇按正式员工的标准审。劳动者手里的抓手在正文避坑提醒里：「试用期超长：超过法定上限的条款无效，可以主张按正式期工资补差」。</p>
+<p><strong>结果</strong>：公司支付违法解除赔偿金并补足试用期与转正工资的差额，上诉后被二审驳回、维持原判——想省一个月的考察成本，赔出来的是 2N 加全部工资差。</p>
+<h2 id="sec-1">案例 2：2 年期合同约定 6 个月试用期，干了 5 个月离职，公司为超出的 3 个月支付赔偿金</h2>
+<ul>
+<li>来源：<a href="http://pjfy.pjq.gov.cn/fydt/mtjj/202404/t963404.html">江门市蓬江区人民法院：违法约定试用期，赔偿！（2024-04-15）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年 6 月，陈某与某健康管理服务公司签订劳动合同，任前台，合同工作期间 2 年，试用期约定 6 个月。入职 5 个月后陈某离职，公司却一直未支付承诺的销售提成、加班费，还扣着工作服押金。陈某申请劳动仲裁，仲裁委裁决公司支付违法约定试用期赔偿金、销售提成并退回押金；公司不服，起诉至蓬江区人民法院。法院审理认为：合同期限 2 年，对应的试用期上限是 2 个月，约定 6 个月违反《劳动合同法》第十九条；依据第八十三条，违法约定的试用期已经履行的，公司应以试用期满月工资为标准，按已履行的超出法定试用期的期间支付赔偿金。法院判决公司支付超过法定试用期 3 个月的赔偿金，以及相应销售提成、加班费，并退回工作服押金。</p>
+<p><strong>哪一步走错</strong>：公司在两处越线——把 2 年合同的试用期写到 6 个月（法定上限 2 个月），又以&quot;工作服押金&quot;的名义向劳动者收财物（《劳动合同法》第九条明令禁止要求劳动者提供担保或以其他名义收取财物）。试用期的长度不是谈出来的福利，是按合同期限算出来的法定值；押金收在手里，本身就违法。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第一行「试用期上限：合同 3 个月–1 年最多 1 个月；1–3 年最多 2 个月；3 年以上最多 6 个月」是这个案子的直接判尺，入职时按正文第 1.1 节核对「合同期限和试用期长度是否匹配法定上限」，对不上的条款无效、超出部分已履行的按第 83 条能换回赔偿金。被要求交押金、押证件的，正文避坑提醒「扣押证件」「押金、保证金：正规企业不得收取」（境外务工篇的同款规则在国内劳动法里同样成立）已经给出答案：拒绝、留证据、投诉。</p>
+<p><strong>结果</strong>：公司为超出法定上限的 3 个月按试用期满月工资标准支付赔偿金，另支付销售提成和加班费、退还工作服押金——试用期写多长不是公司说了算，多写的每一页都要按月买单。</p>
+<h2 id="sec-2">案例 3：拒绝元旦出差被辞退，公司拿不出&quot;不符合录用条件&quot;的证据，判赔 3 万余元</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2023/0509/c1008-32681659.html">人民法院报（人民网转载）：当职场&quot;后浪&quot;遭遇劳动纠纷（2023-05-09）</a></li>
+</ul>
+<p><strong>经过</strong>：26 岁的小陈毕业后入职北京某技术公司从事研发工作，约定试用期为半年。入职三个月以来公司多次安排加班；2022 年元旦期间，公司再次安排小陈到外地出差做设备调试，小陈拒绝。公司随即以&quot;试用期内不服从工作安排&quot;为由将其辞退。小陈申请仲裁要求违法解除赔偿金，仲裁裁决后公司不服，起诉至北京市西城区人民法院。法院认为：依据《劳动合同法》第三十九条，试用期解除要求&quot;劳动者在试用期间被证明不符合录用条件&quot;，用人单位要行使这个解除权，就得举证劳动者存在不符合录用条件的情形；以&quot;不服从工作安排&quot;为由辞退，明显不符合法律规定。最终判决公司支付违法解除劳动合同赔偿金 3 万余元。这批案例出自西城法院 2023 年 4 月 20 日&quot;涉新生代劳动纠纷典型案例&quot;新闻通报会。</p>
+<p><strong>哪一步走错</strong>：公司把试用期当成了&quot;随时可退的免责期&quot;——不想要了就找个工作态度的理由。但&quot;试用期不合格就能辞退&quot;的前提是：录用条件事先明确告知、有考核证据证明不符合、在试用期内作出决定。三条一条都没有，&quot;不服从工作安排&quot;这六个字在法庭上换不来合法性，只能换来 2N 赔偿。</p>
+<p><strong>正确做法</strong>：正文 Q6「公司说&#39;试用期不合格&#39;就能辞退吗？单位要证明你不符合录用条件，并说明理由，不能只凭一句&#39;不合格&#39;」和 Q9「考核标准没写怎么办？要求书面明确，没有标准却以&#39;不合格&#39;辞退，单位举证困难」是这一案的正反两面。站在劳动者角度，按正文第 1.2 节做满全程：入职时就要书面考核标准（避坑提醒「口头考核标准：最后说你不行，没依据」），保存考核表、邮件、聊天记录——被辞退那天，这些是仲裁庭上的证据；站在用人单位角度，法官在通报会里的建议同样是正文第 5 节的镜像：慎用解除权，解除前评估法律风险。</p>
+<p><strong>结果</strong>：公司被判支付违法解除劳动合同赔偿金 3 万余元——辞退通知上省略的录用条件清单，最后以赔偿金的形式补齐。</p>
+<hr>
+<p>以上案例对应正文的三条硬规则：试用期长度按合同期限法定计算、只能约定一次，写长写二次都无效且要赔；试用期不等于免责期，辞退要书面理由和&quot;不符合录用条件&quot;的实证；社保、押金、工资下限在试用期同样受法律管辖，入职第一天就按正文清单核对，而不是等转正时再算总账。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

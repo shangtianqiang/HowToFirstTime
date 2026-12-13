@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>E-03 第一次陪产 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">E-03 第一次陪产 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：签约时说好「王府井旗舰店」，临产被换到丰台某酒店——月子中心全额退款 108600 元</a><a href="#sec-1">案例 2：月嫂把装热水的矿泉水瓶放在产妇小腿边，双腿烫伤，月子中心赔偿 13.3 万余元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自北京市海淀区人民法院、重庆市渝北区人民法院审结的月子中心服务合同纠纷案，经新京报、法治日报等媒体报道；教训部分对应 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%99%AA%E4%BA%A7.html">E-03 第一次陪产</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：签约时说好「王府井旗舰店」，临产被换到丰台某酒店——月子中心全额退款 108600 元</h2>
+<ul>
+<li>来源：<a href="https://m.bjnews.com.cn/detail/1727268518168354.html">新京报报道：月子中心单方变更服务地点，海淀法院判决全额返还服务费（2024-09-25）</a></li>
+</ul>
+<p><strong>经过</strong>：赵某与某月子中心签订母婴护理服务协议，约定在「王府井旗舰店」提供服务，合同期 97 天，总价 108600 元；签约当日付定金 2000 元，后付余款 106600 元。临近生产，经办人刘某告知只能改在丰台区某酒店履行——家属临近生产、签约时又没有这个地点选项，赵某不能接受。双方随后达成书面一致：因月子中心单方变更履行地点导致合同无法履行，2022 年 12 月 16 日前无条件退还已付款。赵某 2022 年 11 月至 2023 年 1 月多次追索未果，起诉到北京市海淀区人民法院，请求退还 108600 元并要求双倍返还定金、刘某承担连带责任。判决已生效。</p>
+<p><strong>哪一步走错</strong>：一是月子中心单方把履约地点从城区门店换成郊县酒店，直接让合同目的落空；二是赵某要求双倍返还「定金」也未获全额支持——收据和转账备注写的都是「订金」，按法官提示，定金是担保概念、订金只是预付款，一字之差，双倍返还的请求被驳回。</p>
+<p><strong>正确做法</strong>：正文避坑提醒专门写了「月嫂和月子中心合同：看清服务内容、退款和更换条款」，第 1.4 节也提示「家人、月嫂、月子中心都可以，量力而行」。签约时把服务地点、房间、天数逐项写进合同，退款条款明确写「定金」二字并不超过合同总额的 20%；对方单方变更的，像赵某一样把「无条件退款」的约定落在书面上，按约定时间追索，追不回就起诉。</p>
+<p><strong>结果</strong>：海淀区人民法院判决月子中心全额返还赵某服务费 108600 元；双倍返还定金和经办人连带责任的请求被驳回。108600 元一分没少，但从 2022 年 11 月追到起诉，钱在月子中心账上多躺了一年多——这笔时间成本，签合同时就能省下来。</p>
+<h2 id="sec-1">案例 2：月嫂把装热水的矿泉水瓶放在产妇小腿边，双腿烫伤，月子中心赔偿 13.3 万余元</h2>
+<ul>
+<li>来源：<a href="https://www.shobserver.com/wx/detail.do?id=851581">上观新闻转法治日报报道：月嫂失职宝妈烫伤，法院判决月子中心全额赔偿（2025-01-26）</a></li>
+</ul>
+<p><strong>经过</strong>：重庆产妇袁某 2023 年与某月子中心签约，同年 7 月剖宫产后入住，由月子中心安排的月嫂陈某护理。月嫂将装有热水的矿泉水瓶置于袁某小腿附近，致其双腿小腿烫伤，仅治疗医疗费就花了 8 万余元。袁某起诉后，审理法院为重庆市渝北区人民法院。法院认定陈某系受月子中心安排护理袁某，相应损失应全部由月子中心承担，袁某本人对受伤并无过错。</p>
+<p><strong>哪一步走错</strong>：错在月子中心对派驻月嫂的培训和照护标准失守——产后剖宫产的产妇行动不便，把热水瓶放在其小腿旁边这种低级疏忽，直接造成双腿烫伤；事后月子中心也未能举证袁某自身有过错。</p>
+<p><strong>正确做法</strong>：正文第 1.4 节写明「月子餐和休息按家庭条件安排，家人、月嫂、月子中心都可以，量力而行」，避坑提醒里对应的是「月嫂和月子中心合同：看清服务内容、退款和更换条款」。签约前查机构和月嫂的资质、健康证和培训记录，合同里写明照护安全责任和损害赔偿条款；出了伤害先就医留证据，再凭合同和监控找机构，机构推给「个人行为」时用「陈某系受月子中心安排」这一认定逻辑主张责任。</p>
+<p><strong>结果</strong>：重庆市渝北区人民法院判决某月子中心赔偿袁某损失合计 13.3 万余元（含医疗费 8 万余元），全额赔偿。月子是花钱买照护的，不是买伤的——合同里少写的每一句安全责任，出事后都要用真金白银去法院讨。</p>
+<hr>
+<p>以上案例对应正文的两条底线：待产、陪产阶段签下的每一份母婴服务合同，服务地点、内容、退款、更换和责任条款都要落纸面，出了问题才有据可依；单方变更服务内容或照护失职造成损害的，法院普遍支持解除合同、全额退款乃至全额赔偿。陪产假天数与工资的争议案例见 <a href="E-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%BD%93%E7%88%B8%E7%88%B8-%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98.html">E-01 第一次当爸爸 · 案例复盘</a>。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

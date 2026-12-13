@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-04 第一次自学编程 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-04 第一次自学编程 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「零基础学剪辑月入过万」是话术本，「招转培」团伙骗 2000 余万，190 余人被起诉</a><a href="#sec-1">案例 2：「百分百推荐就业」引来毕业生，15800 元课程绑定无资质网贷，法院判合同无效退钱</a><a href="#sec-2">案例 3：大学生「先学后付」12 期买课，只上几节课，保理公司还在催款，法院判两份协议一起解除</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自人民日报等权威媒体对法院判决的报道；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%87%AA%E5%AD%A6%E7%BC%96%E7%A8%8B.html">D-04 第一次自学编程</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「零基础学剪辑月入过万」是话术本，「招转培」团伙骗 2000 余万，190 余人被起诉</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2025/0723/c1008-40527494.html">人民日报：想上班、先交费，假岗位、真骗钱——上海警方严厉打击&quot;招转培&quot;诈骗（2025-07-23）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 8 月，在校大学生张清（化名）在微信群里看到「图片编辑、视频剪辑兼职」广告，加了「婷婷老师」后被承诺「学技能接单赚钱、很快回本」，前提是先花 5000 元买培训课；20 岁的大学生李莉（化名）遇到同款话术——「零基础一个月接单，每单 30 到 200 元」。两人付钱进群后发现课程内容网上免费就能搜到，也根本接不到单。警方查明：某教育公司借助短视频和社交平台虚构「与京东、淘宝等平台合作提供稳定兼职」，话术本里写着「薪资一万五」「一个月保底收入 3000+」，所谓「成功案例」截图全是伪造。2023 年底至 2024 年 2 月，上海松江警方会同当地警方分批收网，抓获 225 名犯罪嫌疑人，团伙涉案金额达 2000 余万元，为首的金某等 190 余人被移送起诉。上海市松江区人民法院审理认为该团伙以非法占有为目的骗取他人财物，均已构成诈骗罪，根据各人涉案情况判处相应刑罚，部分受害人已收到法院退回的被骗款项。</p>
+<p><strong>哪一步走错</strong>：把「先交钱买课、再接单回本」当成了学技能的正常顺序。上海警方在报道里点破：一般正规工作都不会「先付费，再上班」，不论线上线下，要求先付费培训再工作「回本」的模式都有可能涉及诈骗。受害人还把伪造的聊天截图、收入截图当成了背书，恰恰忘了正文 1.1 节的原则——按目标选学习路径，不按「哪个最火」「谁承诺赚钱」选。</p>
+<p><strong>正确做法</strong>：正文给的路线是免费的：官方文档、中国大学 MOOC，边学边做项目，作品传 GitHub，用作品而不是「买课记录」证明能力。正文避坑提醒「买『包就业』课：承诺不写进合同，退款难」和分人群提示「高价『包就业』要谨慎」在这一案里是刑事预警：凡是招聘变买课、兼职变分期、承诺底薪接单的，直接按正文第 5 节「被诈骗课程」处理——保留付款记录，向平台投诉，涉嫌诈骗就报警。</p>
+<p><strong>结果</strong>：团伙 225 人落网、190 余人被以诈骗罪移送起诉并获刑，涉案 2000 余万元；上海警方同期打掉 40 余个「招转培」团伙——但被骗走的课时费只能追回一部分，个案里不少受害人因金额不大选择沉默，反而让团伙存续更久。</p>
+<h2 id="sec-1">案例 2：「百分百推荐就业」引来毕业生，15800 元课程绑定无资质网贷，法院判合同无效退钱</h2>
+<ul>
+<li>来源：<a href="https://huacheng.gz-cmc.com/pages/2025/05/29/SF1390336419e35da2ec3241eba16391.html">广州日报新花城：佛山禅城法院审结&quot;包就业&quot;培训贷纠纷案（2025-05-29）</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 6 月，应届毕业生梁某某（化姓）在招聘平台求职时被某教育咨询公司「百分百推荐就业」的宣传吸引，被引导先培训再应聘，购买 15800 元培训课程。他付不起全款，工作人员便在其微信小程序绑定的贷款平台上「协助」他现场办了分期贷款——事后查明该网贷平台根本不具备合法金融服务资质，贷款细则也从未向他详细介绍。培训结束后推荐的岗位与承诺不符，他干了 3 个月就离职；2024 年 12 月，因利息过高无力偿还，他要求解约退费遭拒，起诉到佛山市禅城区人民法院。</p>
+<p><strong>哪一步走错</strong>：把「包就业」当成了求职的捷径，在毫无支付能力的情况下被诱导背上贷款。法院认定该机构实质是让消费者负担网贷以牟利：推荐就业与 15800 元的收费不相称、与宣传差距明显，要求缺乏支付能力的求职者网贷培训、未尽贷款说明和风险提示义务，侵犯了公平交易权，有违公序良俗。</p>
+<p><strong>正确做法</strong>：正文 Q4 已写明「项目作品比证书重要」，Q5 写明「高价『包就业』要谨慎，先试学 2 周」。具体到操作：凡是「先培训后上岗」「推荐就业」的邀约，先按正文 1.1 节查招聘要求确认岗位真实存在，再问自己三个问题——承诺是否写进合同？贷款方是谁、年化利率多少？不上课贷款还要不要还？三问有一个答不上来就撤，改走自学加 GitHub 作品的正路。</p>
+<p><strong>结果</strong>：法院认定双方教育培训合同无效，考虑双方过错及梁某某已接受过一次推荐就业的实际，判令机构退还部分培训费，判决已生效；梁某某的贷款本金利息仍需与放贷方另行解决——合同无效不等于贷款自动消失，这正是「培训贷」比普通退费更麻烦的地方。</p>
+<h2 id="sec-2">案例 3：大学生「先学后付」12 期买课，只上几节课，保理公司还在催款，法院判两份协议一起解除</h2>
+<ul>
+<li>来源：<a href="http://sc.people.com.cn/BIG5/n2/2026/0315/c345167-41523956.html">人民网四川频道：四川省高级人民法院发布2025消保典型案例之案例三 王某某诉某科技公司服务合同纠纷案（2026-03-15）</a></li>
+</ul>
+<p><strong>经过</strong>：王某某是在校大学生。2024 年 6 月 29 日，他与某科技公司通过网络平台签订《教育培训服务协议》和《分期付款协议》，报名配音班课程，约定分 12 期、每期 598.37 元，学费合计 7180.44 元；签约当天，科技公司就把分期债权全部转让给某保理公司，并在其引导下让他线上确认了《债务履行协议》。他只上了少量课时、付了第一期 598.37 元，认为课程质量与宣传不符，解约无果后起诉；期间保理公司持续向他催收。法院判决解除两份协议，科技公司已提供 16 课时服务故无需退费，并在裁判说理中明确：服务合同解除后，保理公司不得再向王某某主张权利。</p>
+<p><strong>哪一步走错</strong>：把「先学后付」当成了平台给的便利，没意识到这是一条「培训合同 + 分期协议 + 债权转让给保理公司」的三层链条——法院在典型意义里写得很清楚，这种设计让涉世未深的学生在网络平台的便捷操作中难以看清内容，容易陷入错误认识；一旦想退课，课停了、分期还在自动扣，这正是「先学后付变先学后债」。对想学编程的人来说，同样的「先学后付」话术就挂在各类「零基础转行当程序员」课程的销售页上。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「不囤课」和第 5 节「被诈骗课程」给出的是同一条路径：优先用免费官方文档和中国大学 MOOC 学；确要付费，就一次付短周期、不用分期、不签任何第三方协议。已经签了分期的，像王某某一样尽早书面提出解除合同并起诉——本案确立的规则是分期协议是培训合同的组成部分，主合同解除，分期协议自然解除，未上课时对应的债权即便已转让给保理公司，消费者也无需负责。</p>
+<p><strong>结果</strong>：《教育培训服务协议》和《分期付款协议》一并解除，王某某无需再向保理公司还款；四川高院把该案列入 2025 年消费者权益保护典型案例公开发布，明确「预付式消费中尚未实际产生的债权，即便已转让给第三方，消费者也无需负责」。</p>
+<hr>
+<p>三个案例是同一条坑的三个切面：拿「高薪兼职」当买课理由（松江诈骗案）、拿「包就业」当报名理由（禅城培训贷案）、拿「先学后付」当付款便利（四川分期案）。正文反复强调的那句话在这里就是止损线：编程入门不缺免费资源，缺的是每天 1–2 小时的持续投入——付费和贷款解决的从来不是学习问题。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

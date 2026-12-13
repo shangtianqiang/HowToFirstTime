@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-14 第一次带娃坐飞机 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-14 第一次带娃坐飞机 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：带 3 个娃买 4 张票，登机口被拦下，只能补买「无成人陪伴儿童票」</a><a href="#sec-1">案例 2：儿童票 680 元、成人票 670 元，第一次买家庭机票的价格倒挂课</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自人民日报客户端报道和新华社报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-14-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%B8%A6%E5%A8%83%E5%9D%90%E9%A3%9E%E6%9C%BA.html">A-14 第一次带娃坐飞机</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：带 3 个娃买 4 张票，登机口被拦下，只能补买「无成人陪伴儿童票」</h2>
+<ul>
+<li>来源：<a href="https://www.peopleapp.com/column/30035413695-500000465853">人民日报客户端转北京日报：女子带3娃买4张票登机被拒，一名成人可带几名儿童登机？（2023-08-18）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 8 月（报道刊发于 8 月 18 日），一位旅客带 3 个孩子乘四川航空航班出行，通过第三方代理人买了 1 张成人票加 3 张儿童票，共 4 张。到机场办乘机手续时被告知不能按现票出行——川航规定一位成人最多携带 2 名未满 12 周岁儿童，第 3 名儿童须按「无成人陪伴儿童」标准购票。最终补购 1 张无成人陪伴儿童票，一家人才顺利登机。川航回应：旅客通过第三方代理购票，代理人未按规定出票；同篇报道梳理了各家航司的差异——国航 1 名成人最多带 3 名 5 岁以下儿童（不含婴儿），南航最多带 3 名未满 5 岁儿童或不超过 8 名未满 12 周岁儿童，厦航、川航均为 2 名。</p>
+<p><strong>哪一步走错</strong>：以为「几个孩子买几张票」就是全部规则。一位成人能带几个孩子，是各航司按安全条件自定的承运限制，超出数量必须走无成人陪伴儿童流程；而第三方平台出票时通常不做这类校验——票出了，人到机场才发现走不了。这一课的全部成本，都堆在登机口那一刻才付。</p>
+<p><strong>正确做法</strong>：正文 1.1「订票前」写明「一名成人带两名婴儿：一名可购婴儿票，另一名须购儿童票占座」，30 秒速查分人群部分同样要求按人头核对票型；儿童数量的航司限制属于同类问题，订票前逐条问清。避坑提醒「第三方平台直接下单漏买儿童票：婴儿/儿童票常需航司渠道补购，到了机场才发现没票。出票后打航司客服核对人头」就是这单的注脚——出票后给航司客服打一个电话，把每个大人、每个孩子、每种票型念一遍核对。</p>
+<p><strong>结果</strong>：原本 4 张票变成 5 张票出行，多花一张无成人陪伴儿童票的钱；川航表示操作符合其乘机规定，争议焦点落在第三方代理未按规定出票。</p>
+<h2 id="sec-1">案例 2：儿童票 680 元、成人票 670 元，第一次买家庭机票的价格倒挂课</h2>
+<ul>
+<li>来源：<a href="http://www.news.cn/fortune/20250919/56ddaff2356f47cba811e8a1fdd6cc44/c.html">新华社「新华视点」：部分航班儿童票贵过成人票，儿童票优惠去哪儿了？（2025-09-19）</a></li>
+</ul>
+<p><strong>经过</strong>：2025 年国庆长假临近时，广州市民陈先生在第三方平台预订广州飞杭州的航班，发现同一航班成人票 670 元、儿童票 680 元，儿童票反而贵 10 元，他发问「儿童票不是应该更优惠吗，怎么比成人票还贵」。新华社记者随机查询发现这不是个例：成都飞北京某航班成人票 990 元、儿童票 1000 元；广州飞北京某航班，第三方平台成人票 1200 元、儿童票 1350 元，差价 150 元，而同一航班航司官网成人、儿童票价均为 1200 元——1350 元对 1200 元，儿童票反高出 150 元。原因在于儿童票须按成人全价票的 50% 计费，而成人折扣票经常低于五折；黑猫投诉平台上大量投诉指向第三方平台儿童票价格过高且退票受限。</p>
+<p><strong>哪一步走错</strong>：默认「儿童票一定便宜」，下单时按惯性勾选儿童票、不做比价。2004 年以来的定价规则是儿童票按同一航班成人全价的 50% 计算，全价打折时倒挂就出现——大人能买特价，孩子不能，不比价就固定多付几十到几百元。</p>
+<p><strong>正确做法</strong>：正文 Q3「儿童票比成人特价票贵怎么办？答：确实可能出现……多数航司允许儿童按成人促销价购票（占座、有行李额），购票时两种价格都问一下」；30 秒速查也写明「带儿童（2–12 周岁）买半价票，也可问能否按成人促销价购票」。再叠加正文 1.1 的提醒「婴儿票、儿童票多数航司不能在第三方平台直接下单，先在航司 App/官网买成人票，再电话或柜台加购儿童票」——本案里官网与平台同一航班儿童票相差 150 元，下单前去航司官网比一遍价格不亏。</p>
+<p><strong>结果</strong>：个案乘客每张儿童票多付 10–150 元不等；报道刊发后，民航局回应将会同国家发改委研究，鼓励航司在规定优惠基础上给予儿童、婴儿更多购票优惠，并加强机票价格监管。</p>
+<hr>
+<p>以上案例对应正文的同一句话：带娃订票没有「当然」，年龄线、票型、带娃数量、价格规则都要按所乘航司逐条核对——正文 30 秒速查的第一条和最后一条（年龄线、分人群）就是为此准备的。订完票打一次航司客服核对人头，五分钟的电话省掉登机口的五小时僵局。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

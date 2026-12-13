@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-14 第一次做牙齿矫正 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-14 第一次做牙齿矫正 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「从业 20 多年」的陈医生执业才一年半，隐形正畸 2.65 万被判退一赔三</a><a href="#sec-1">案例 2：正畸 1.6 万复诊时人去楼空，900 多名患者卷进口腔诊所「接力跑路」</a><a href="#sec-2">案例 3：种牙不适用「消法」，正畸可以——同一个口腔科，两种法律待遇</a><a href="#sec-3">结果：种植牙不适用消法、以变美为目的的正畸可以——同一栋楼里的两个科室，走的是两条法律通道。维权第一步不是开价，而是先想清楚自己的主张站在哪条通道上。</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和新华社调查；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-14-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%81%9A%E7%89%99%E9%BD%BF%E7%9F%AB%E6%AD%A3.html">F-14 第一次做牙齿矫正</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「从业 20 多年」的陈医生执业才一年半，隐形正畸 2.65 万被判退一赔三</h2>
+<ul>
+<li>来源：<a href="https://xinwen.bjd.com.cn/content/s6927d0dde4b02424b0c39213.html">北京日报：法院认定部分患者也属于消费者，这些医疗纠纷可以&quot;退一赔三&quot;（2025-11-27）</a></li>
+</ul>
+<p><strong>经过</strong>：小赵因牙不齐，到一家营利性口腔医院正畸，前后花 26500 元找「陈医生」做隐形正畸。就诊期间，医院灯箱上「正畸主任」陈医生的广告格外醒目，宣称其「曾就职于某知名口腔医院」「从业 20 多年」。正畸后小赵出现咬合不适、开口关节痛、颞下颌关节紊乱等问题，前往三甲口腔医院就诊后，甚至被建议考虑修复治疗或重新正畸。此时小赵才发现，医院宣传的执业经历是虚构的，与医疗广告审查证明的内容也不符。经市场监管部门核实，为小赵提供服务的陈医生取得医师执业资格才短短一年半，并非从业 20 多年，更没在大型公立三甲口腔医院工作过，只是曾在相关医院进修——市场监管部门认定医院构成虚假宣传并处以罚款。法院审理认为，小赵接受医疗服务是为了追求美而非治疗疾病、具有消费者特征，口腔医院是营利性医疗机构、具有经营者特征，最终认定医院存在欺诈：退还医疗费 26500 元并赔偿三倍损失 79500 元。</p>
+<p><strong>哪一步走错</strong>：把灯箱广告上的资历当成事实——正文 2.1「挑医生挑资质：正畸是长周期治疗，医生资质和病例经验比机构装修重要」和 1.2「问：主诊医生的正畸培训和病例量」写明的核验动作，在「签名售课式广告」面前一文不值。执业年限在卫健委官网可查，问一句就能戳穿的资历，成了 79500 元赔偿金的起因。</p>
+<p><strong>正确做法</strong>：初诊时按正文 1.2 的清单逐项问，医生的执业信息上卫健委官网核验；广告里「知名医院」「20 年经验」的字样要求出示可查证的依据；正畸中出现咬合不适、关节疼痛超出预期的，先到公立三甲口腔正畸科复评（正文避坑「矫正期蛀牙和牙龈炎反而高发」提示的复诊纪律同理）；确认虚假宣传的，先向市场监管投诉再诉讼——本案的罚款决定书就是法庭上的关键证据。</p>
+<p><strong>结果</strong>：退还 26500 元＋三倍赔偿 79500 元。广告上的「20 多年」缩水成「1 年半」，赔偿按三倍算——医生的资历不是营销文案，是可查证的执业记录。</p>
+<h2 id="sec-1">案例 2：正畸 1.6 万复诊时人去楼空，900 多名患者卷进口腔诊所「接力跑路」</h2>
+<ul>
+<li>来源：<a href="http://www.news.cn/legal/20250725/e641b4579f3b406e91c34c2c00985677/c.html">新华网转法治日报：满口牙齿拔完，口腔诊所却&quot;跑路&quot;了（2025-07-25）</a></li>
+</ul>
+<p><strong>经过</strong>：法治日报 2025 年 7 月的调查揭示口腔机构「跑路」乱象：北京昌平天通苑某诊所招牌被拆、突然关门失联，一对老夫妻在这里花 7 万多元种牙，牙没看好店就没了；知情人士称该店前身也是一家「跑路」的口腔诊所，现在的老板接手时承诺免费接手「老患者」，结果治到一半开始收费，开了半年多也跑了。深圳南山的美×口腔关门后，来自广东的刘先生说，他 5 月 4 日做了种植牙取模、预约 6 月 5 日戴牙，到店那天只剩紧锁的大门，还有 3 颗种植牙的二期手术没做——据公开报道，与他一样等着后续治疗的有 900 多名患者。患者郝女士花 1.6 万元做正畸，5 月复诊时诊所还都是排队的人，6 月初再去已人去楼空；此前一次就诊听说诊所「停水了」，后来才明白是拖欠物业费。转诊同样受阻：广州穗×口腔 2025 年 5 月停诊后，患者先被转到好××口腔医院，不到一个月又被转往中×联合口腔医院；有患者称交了正畸费用后还要再缴 8000 元才能继续，也有患者被要求签「牙体种植由原诊所负责」的免责协议，否则不给后续治疗。据记者不完全统计，患者群里自费转诊额外支付的费用总额已近 60 万元。不少患者的病历资料还随诊所「跑路」一同消失，维权时因核心证据缺失举步维艰。专家建议借鉴教培、健身行业的强制性资金存管机制，加强营利性口腔诊所退出监管。</p>
+<p><strong>哪一步走错</strong>：把「预付全款」当成省事——正文 2.2「确认费用构成，按约定缴费」和分人群「工作日请假难的提前算好每 4–8 周复诊的时间账」都隐含着同一个前提：1.5–3 年的治疗周期里，机构和你都要一直在。预付款直接进入诊所账户（报道点名的风险），跑路时你的余额就是他的现金流。</p>
+<p><strong>正确做法</strong>：长周期正畸按正文 2.2 逐阶段缴费、不一次性付全款；初诊时问清「中途换医生怎么办」（正文 1.2 的原话）并写进合同；每次复诊保留病历和缴费凭证（报道里「病历随诊所消失」是维权证据缺失的根源）；发现诊所拖欠房租物业、医生频繁离职等征兆的，尽早主张退费并保留书面证据。</p>
+<p><strong>结果</strong>：900 多名患者面对关门和转诊账单，自费转诊近 60 万元。正畸是三五年的长跑——把它当成一笔预付卡来管理，是对自己牙齿的基本尊重。</p>
+<h2 id="sec-2">案例 3：种牙不适用「消法」，正畸可以——同一个口腔科，两种法律待遇</h2>
+<ul>
+<li>来源：<a href="https://xinwen.bjd.com.cn/content/s6927d0dde4b02424b0c39213.html">北京日报：法院认定部分患者也属于消费者，这些医疗纠纷可以“退一赔三”（2025-11-27）</a></li>
+</ul>
+<p><strong>经过</strong>：同属牙科的种植牙和牙齿矫正，在司法上待遇不同。北京多起案件中，患者种植牙后出现问题起诉牙科诊所，法院都没有认定种植牙属于消费行为——多个判决指出「患者购买种植牙治疗服务是为了恢复器质性功能，不属于《消费者权益保护法》规定的消费者」，甚至有与本文 F-04 案例二同源的表述：「患者上牙仅剩5颗，严重影响牙齿功能，就医是以治疗为目的，不宜直接适用《消费者权益保护法》」。而北京三中院民一庭庭长陈晓东给出的适用标准是三个条件同时满足：营利性机构、全自费及市场定价、自愿订立服务合同——牙齿矫正若出于「变美」目的在营利性机构自费进行，就落在消费这一侧（见本文案例一小赵获退一赔三）。文章同时提醒：法院会避免「一刀切」式定责，区分医疗欺诈与一般医疗违约，对没有事实依据的过度索赔不予支持。</p>
+<p><strong>哪一步走错</strong>：患者最常见的认知错位是把所有牙科项目都想当然套用同一个维权预期：要么以为「矫正失败必能退一赔三」，要么以为「口腔科一律不适用消法」。真实规则是按「目的＋机构性质＋付费方式」逐案判断——这正对应正文 1.2「问：主诊医生的正畸培训和病例量」背后的另一个问题：先弄清你买的是「治疗」还是「消费型服务」，维权预期完全不同。</p>
+<p><strong>正确做法</strong>：就诊前保存好医疗机构宣传内容与发布时间、沟通记录、病历、收费单据（正文 2.2「确认费用构成，按约定缴费」的凭证要长期保留）；宣传里「保证无风险」「效果绝对可靠」一类的绝对化用语不要轻信；主张欺诈要有虚假宣传的事实依据，主张违约则落在合同约定条款上——按正文 5 的顺序先协商、再投诉、后诉讼，索赔预期与案由匹配。</p>
+<h2 id="sec-3"><strong>结果</strong>：种植牙不适用消法、以变美为目的的正畸可以——同一栋楼里的两个科室，走的是两条法律通道。维权第一步不是开价，而是先想清楚自己的主张站在哪条通道上。</h2>
+<p>以上案例对应正文的三条主线：医生资历官网核验（1.2/案例一）、长周期治疗分阶段缴费留凭证（2.2/案例二）、分清「治疗」还是「消费」再定维权预期（Q3/案例三）。正文 30 秒速查的「矫完还得长期戴保持器」提醒我们：矫正的终点不在拆牙套那天——选对机构、管好合同，才能让这 1.5–3 年真正走完。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

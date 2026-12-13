@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>J-07 第一次立遗嘱/意定监护 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">J-07 第一次立遗嘱/意定监护 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：两名律师见证的打印遗嘱有效，房产一半判给履约的侄辈</a><a href="#sec-1">案例 2：见证人没看打印过程、只在末页签名，50% 房产按法定继承重新分</a><a href="#sec-2">案例 3：独居老人公证意定监护，失能后由侄子依法接管照料和财产</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布案例和法院判决报道；教训部分对应 <a href="../book/10-%E4%BA%BA%E7%94%9F%E8%8A%82%E7%82%B9/J-07-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%AB%8B%E9%81%97%E5%98%B1%E6%84%8F%E5%AE%9A%E7%9B%91%E6%8A%A4.html">J-07 第一次立遗嘱/意定监护</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：两名律师见证的打印遗嘱有效，房产一半判给履约的侄辈</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/369061.html">最高人民法院&quot;学法典读案例答问题&quot;：黄某杰等与黄某智等继承纠纷案（2021 年案例）</a></li>
+</ul>
+<p><strong>经过</strong>：2003 年 8 月 26 日，黄某明与方某贞夫妻共同订立遗嘱，约定房产在其二人去世后归黄某杰夫妇所有。这份遗嘱是打印件——在两位律师见证下作出，遗嘱人和见证人均在遗嘱上签名、确认时间；黄某杰夫妇此后履行了遗嘱所附的赡养义务，方某贞后来以公证声明方式撤回了自己的遗嘱。黄某明去世后引发继承纠纷。深圳市罗湖区人民法院认定：该遗嘱符合民法典第一千一百三十六条规定的打印遗嘱形式要件，内容是对个人合法财产的处分，方某贞的撤回不影响黄某明遗嘱的效力；2021 年 1 月 29 日判决涉案房产中 1/2 产权归黄某杰夫妇所有，其他继承人须配合办理产权变更登记。</p>
+<p><strong>哪一步走错</strong>：这案是「做对一切」的正样本：见证人是无利害关系的律师（正文 2.2「继承人、受遗赠人不能当见证人」）、遗嘱人和见证人签名并注明时间（正文 2.3）、附了赡养义务且义务被履行（内容明确可执行）。其他继承人的异议全部落在形式要件这面墙上。</p>
+<p><strong>正确做法</strong>：按正文 1.3 的表格选形式、按 2.2/2.3 落实要件：打印遗嘱两名以上无利害关系见证人在场全程见证、每一页签名、注明年月日；遗嘱内容写清财产范围和附加义务（正文 2.1「语言明确，不产生歧义」）；原件按正文 2.4 保管并告知存放位置。</p>
+<p><strong>结果</strong>：房产 1/2 产权判归黄某杰夫妇并强制配合过户。一份形式合格、内容清晰的遗嘱，让 2003 年的心愿在 2021 年被执行到位。</p>
+<h2 id="sec-1">案例 2：见证人没看打印过程、只在末页签名，50% 房产按法定继承重新分</h2>
+<ul>
+<li>来源：<a href="https://www.xhby.net/content/s65e9aed6e4b09dde337fa2a4.html">交汇点新闻转江苏高院：2023年度家事纠纷典型案例之八（2024-03-07）</a></li>
+</ul>
+<p><strong>经过</strong>：刘某（男）生前与赵某（女）育有刘小某等五个子女，2014 年二人获得一套拆迁安置房，2021 年 8 月刘某去世。刘小某因继承问题诉至法院，要求继承拆迁安置房 50% 的份额，并提交了一份刘某与赵某于 2020 年 1 月所立的打印遗嘱，约定拆迁安置房中属于刘某的 50% 份额由其继承。遗嘱的形式却经不起检验：刘某、赵某及两位见证人王某、黄某只在遗嘱最后一页签名捺印，年、月、日打印在文末，第一页无签名亦未注明年、月、日；两位见证人在诉讼中表示未全程见证打印遗嘱的形成过程。江苏省徐州市泉山区人民法院认定该遗嘱不符合民法典第一千一百三十六条的形式要件，无效——拆迁安置房中属于刘某的 50% 份额按法定继承处理。江苏高院将此案列入 2023 年度家事纠纷典型案例，标题就叫「打印遗嘱需谨慎 形式失范有风险」。</p>
+<p><strong>哪一步走错</strong>：三个环节同时失守：见证人只到场没「全程见证」（正文 2.2「见证人全程在场」）；签名只在末页（正文 2.3「打印遗嘱每页签名」）；没注明年月日（避坑「遗嘱没写日期：效力争议」）。三处缺陷叠加，遗嘱直接归零——立遗嘱人的真实意愿再明确，也救不回形式上的洞。</p>
+<p><strong>正确做法</strong>：把正文 1.3 表格里的形式要求当硬约束执行：见证人从遗嘱起草、打印、宣读到签名全程在场（可录像留证）；遗嘱人和见证人在每一页签名并逐页注明日期；核实见证人无利害关系（继承人、受遗赠人及其近亲属都不行）。写完再请专业人士对照民法典第一千一百三十六条过一遍。</p>
+<p><strong>结果</strong>：拆迁安置房中属于刘某的 50% 份额按法定继承处理。刘小某想要的「父亲的房子」，输在遗嘱第一页没有签名、没有日期上。</p>
+<h2 id="sec-2">案例 3：独居老人公证意定监护，失能后由侄子依法接管照料和财产</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/451591.html">最高人民法院老年人权益保护典型案例：卢某申请指定监护人案（2024-12-31 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：杨某无子女，配偶去世后由配偶之侄卢某照料。两人在杨某神志清醒时经公证签订意定监护协议，约定「杨某在丧失民事行为能力时由卢某担任其监护人，管理杨某财产，安排其养老、就医等事宜」。后来杨某突发重病出现意识障碍，被诊断为肾衰竭、心衰，经鉴定为无民事行为能力人，居委会确认其生活无法自理并同意由卢某监护。卢某申请认定杨某为无民事行为能力人并指定自己为监护人，法院审查后认定：公证的监护协议系真实意思表示、合法有效，结合居委会意见，指定卢某为杨某的监护人。最高法在典型意义中指出：意定监护让老年人在有完全行为能力时预先确定监护人，实践中许多老人不了解该制度，导致需要时陷入监护困境。</p>
+<p><strong>哪一步走错</strong>：这一案没有「走错」的人——它的反面是无数没做意定监护的家庭：失能之后，子女之间、亲属之间为「谁来管」争执，财产的管理人悬空。正文避坑「不做意定监护：失能后无人有权代理」描述的困境，正是杨某的邻居们可能面对的。</p>
+<p><strong>正确做法</strong>：按正文 2.5 的三步执行：书面指定信任的人（写明姓名）、写清权限范围（财产管理、养老就医安排逐项列出）、办公证增强证明力；失能发生后由监护人持协议向法院申请认定与指定（正文 5「意定监护争议：向法院申请指定监护」），居委会的意见和鉴定结论是配套证据。</p>
+<p><strong>结果</strong>：法院指定卢某为监护人，杨某的养老、就医、财产管理全部按其清醒时的意愿落位。「趁清醒做决定」六个字，是意定监护全部制度价值的浓缩。</p>
+<hr>
+<p>以上案例对应正文的三条主线：遗嘱形式要件是硬约束（2.2/2.3/避坑）、见证人要全程在场且无利害关系（Q5）、意定监护书面加公证（2.5/Q8）。三案拼起来是一句话：这份文件决定你失能和离世后的一切安排，值得按法律条文一字一句地办。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

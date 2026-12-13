@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-08 第一次买商业保险 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-08 第一次买商业保险 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：没被问「肿瘤家族史」就不用主动说，法院判保险公司赔 50 万</a><a href="#sec-1">案例 2：没告知「焦虑状态」被判「无主观故意」，保险公司解约无效赔 7 万余元</a><a href="#sec-2">案例 3：存款窗口办出终身寿险，老人两年交了 3 万多，家属发现后全额退保</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-08-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%B9%B0%E5%95%86%E4%B8%9A%E4%BF%9D%E9%99%A9.html">F-08 第一次买商业保险</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：没被问「肿瘤家族史」就不用主动说，法院判保险公司赔 50 万</h2>
+<ul>
+<li>来源：<a href="https://www.21jingji.com/article/20260316/herald/05feae5fa28a819c374e17d2e3b88cb4.html">21世纪经济报道：未告知肿瘤家族史遭拒赔，法院判赔50万（2026-03-16）</a></li>
+</ul>
+<p><strong>经过</strong>：90 后的黄女士投保三年后确诊肺腺癌，保险公司以她投保时未告知「肿瘤家族史」（其母亲和外婆曾患癌症）构成隐瞒为由拒赔。法院判决：保险公司须赔付 50 万元、退还保费 6454 元，后续保费豁免。理由有二：保单询问的是「有没有遗传性疾病」，而非「有没有肿瘤家族史」，两者不是一回事；黄女士已向销售人员说明过实情，销售未追问——责任不在投保人。报道引述的法官提醒是：近七成人身险纠纷卡在「如实告知」上，投保原则是「问什么答什么」，对未询问的事项无需主动说明，保险公司也不应利用模糊条款设陷阱。</p>
+<p><strong>哪一步走错</strong>：保险公司一端想用「健康告知」的模糊问法扩大免责范围；投保人一端的正确动作本案都做了——正文 2.2「逐条阅读，问到的如实答」的本义是「询问-告知」主义：问什么答什么，答的每一句都是真的。黄女士向销售口头说明家族史这一步，在法庭上成了她的关键证据。</p>
+<p><strong>正确做法</strong>：投保时按正文 2.2 逐条如实回答健康告知（问到的病情、体检异常都要答，对应分人群「有病历、体检异常的逐条如实健康告知」）；口头向销售说明的重要情况，要求写入投保记录或自己留聊天、录音证据；被拒赔的按正文 Q9：看拒赔理由、申诉、拨 12378 或起诉——本案证明，「没问就不构成隐瞒」是可执行的抗辩。</p>
+<p><strong>结果</strong>：赔 50 万元、退保费、豁免后续保费。「如实告知」的对立面不是「全盘托出」，是「不撒谎、不隐瞒被问到的事」——这条边界，法院用 50 万元标了出来。</p>
+<h2 id="sec-1">案例 2：没告知「焦虑状态」被判「无主观故意」，保险公司解约无效赔 7 万余元</h2>
+<ul>
+<li>来源：<a href="https://www.hshfy.sh.cn/shfy/web/xxnr.jsp?pa=aaWQ9MjAyNjM0MzMmeGg9MSZsbWRtPWxtNTE5z">上海市高级人民法院网：未告知&quot;焦虑状态&quot;罹患肺癌被拒赔 法院：投保人不存在主观故意或重大过失（2022-03-09）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 6 月，方某在线上投保医疗险，健康告知第 4 项问「目前或过往患有下列疾病或症状：……癫病、精神疾病、肺结核……」，她选了「否」；同年 10 月确诊肺部恶性肿瘤申请理赔，保险公司以她投保前曾到精神卫生中心就诊、被诊断为「焦虑状态」却未告知为由，解除合同并拒赔。方某起诉请求确认解约无效。上海虹口法院审理认为：如实告知义务采「询问-告知」主义，范围仅限保险人具体、明确的询问且属投保人明知的事实；方某不存在主观故意或重大过失，判决保险公司赔付保险金 7 万余元。</p>
+<p><strong>哪一步走错</strong>：保险公司把「焦虑状态」往「精神疾病」这一笼统选项里装——法院不认。投保人一端的教训藏在「线上投保」四个字里：正文 2.2「不确定的，查病历或问客服，不留空白」——线上投保的自助勾选里，「曾经就诊过精神科」这类自己都拿不准要不要报的项，正确动作是查病历、问客服，而不是凭感觉勾「否」。</p>
+<p><strong>正确做法</strong>：健康告知问到精神疾病、结节、囊肿等模糊条目时，翻出自己的就诊记录逐条对照（正文 1.3「体检报告、病历（如问及）」）；智能核保不过的试人工核保（正文 2.2）；理赔被拒的，先调取投保时的健康告知和病历对照，判断「未告知事项」是否属于保险人具体询问的范围——本案的裁判逻辑就落在这个焦点上。</p>
+<p><strong>结果</strong>：解约无效、赔付 7 万余元。「焦虑状态」算不算「精神疾病」的医学与法律之争，法院的答案是不能倒推投保人说谎。</p>
+<h2 id="sec-2">案例 3：存款窗口办出终身寿险，老人两年交了 3 万多，家属发现后全额退保</h2>
+<ul>
+<li>来源：<a href="http://www.financeun.com/newsDetail/63246.shtml">中金在线财经转载：邮储银行&quot;存单变保单&quot;行为为何屡禁不止？（2026-02-24）</a></li>
+</ul>
+<p><strong>经过</strong>：湖北天门一名老人到邮储银行办理存款时被工作人员误导——「利息比定期高、五年期满可随时取钱」——把 1 万元「定期存款」转成了中邮人寿终身寿险保单，两年累计缴费 3 万余元。老人未看到完整合同、无人提示产品真实性质就签了字；保单上还填了「个人年收入 8 万、家庭年收入 10 万」，与其无固定收入的实际不符，签名字迹也与本人有明显差异。家属核查时才发现真相，在强烈要求下，涉事网点为老人办理全额退保并将保费转回定期存款。21 世纪经济报道同日的梳理显示，「存款变保险」话术高度雷同、老人是主要受害群体。</p>
+<p><strong>哪一步走错</strong>：销售一端的话术 («随时取钱») 直接违反正文避坑「把保险当理财」和「被『返还型』吸引：保费高，保障低」对应的监管红线；投保人一端（及其家人）的防线是正文 2.4「收到保单后核对信息，15 天内不满意可全额退保」——这份保单被发现了，靠的不是犹豫期，是家属两年后的核查。</p>
+<p><strong>正确做法</strong>：办存款时听到「利息更高、随时可取」的推荐，先问清「这是存款还是保险」（正文 2.1「对比保障责任、保额、保费、免责」）；拿到单据当场看清产品名称——「人寿保险」四个字出现就是保单不是存单；给长辈的钱存银行，事后核一下账户流水；确被误导的，按正文 5「销售误导：保留聊天、录音，向监管投诉」走 12378，犹豫期内退保全额、超期则主张销售误导全额退费（本案是靠投诉维权成功的样本）。</p>
+<p><strong>结果</strong>：全额退保、保费转回存款。「利息比定期高」的代价差点是两年 3 万多元和一份终身寿险——买保险和存钱是两件事，合同封面上写得清清楚楚。</p>
+<hr>
+<p>以上案例对应正文的三条主线：健康告知问什么答什么、拿不准先查病历（2.2）、口头承诺不算数、产品性质当场认清（避坑/案例三）、被拒赔先对照条款再投诉起诉（Q9/案例一、二）。正文 30 秒速查的「犹豫期 15 天」是所有补救动作里成本最低的一个——保单到手当天就核对，别让它过期。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

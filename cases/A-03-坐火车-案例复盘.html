@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-03 坐火车 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-03 坐火车 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：躲进卫生间抽烟，列车时速从 243 公里降到 105 公里，行政拘留 5 日</a><a href="#sec-1">案例 2：行李箱夹层里的一把刀，人在北京站被拘留 5 日</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自铁路警方通报（人民铁道供稿，环球网刊发）和央视网法治新闻报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9D%90%E7%81%AB%E8%BD%A6.html">A-03 第一次坐火车</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：躲进卫生间抽烟，列车时速从 243 公里降到 105 公里，行政拘留 5 日</h2>
+<ul>
+<li>来源：<a href="https://hqtime.huanqiu.com/article/4K79BLZ4kH6">环球网（中国铁路《人民铁道》报供稿）：铁路警方通报动车组吸烟案例（2024-11-04）</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 10 月 2 日 12 时 20 分，D1724 次列车运行至毕节至宜宾西区间，旅客黄某某躲进 1 号车厢卫生间吸烟，触发烟雾报警装置，列车自动降速，时速从 243 公里降到 105 公里，降速运行 3 分钟才恢复。铁路警方认定其行为构成扰乱公共交通工具上的秩序，乐山车站派出所依据《治安管理处罚法》第二十三条第一款第（三）项对其处以行政拘留 5 日。同一份通报里还有两单：10 月 3 日 D1702 次张某某在卫生间吸烟被当场发现，未影响行车，罚款 500 元；10 月 10 日 G2278 次朱某在 6、7 号车厢连接处吸烟，同样罚款 500 元——三张罚单说明，卫生间和车厢连接处都不算「安全区」。</p>
+<p><strong>哪一步走错</strong>：把卫生间和车厢连接处当成了可以抽烟的角落。动车组的烟雾传感器灵敏到点一支烟都会报警，报警即自动降速，一车人的时间为他的一支烟买单。他可能以为「抽一口就掐」查不到，实际上从触发报警到锁定座位，乘警几分钟就能找上门。</p>
+<p><strong>正确做法</strong>：对应正文 Q9「动车组全列禁烟，包括电子烟。其他列车只有在非禁烟区域才能抽。违反规定会被罚款」。烟瘾再大也撑到站：列车停站时下车到站台指定区域抽，上车前掐灭；电子烟同样算烟。长途车坐不住，按正文 2.5「途中」的思路按站停时间下车活动，别在车厢里动歪脑筋。</p>
+<p><strong>结果</strong>：黄某某被行政拘留 5 日，列车降速 3 分钟，全车旅客跟着晚点。张某某、朱某各被罚款 500 元——同一批通报里，最低代价也是五百块。</p>
+<h2 id="sec-1">案例 2：行李箱夹层里的一把刀，人在北京站被拘留 5 日</h2>
+<ul>
+<li>来源：<a href="https://news.cctv.com/2023/01/17/ARTI8K5WWLzF8UVL88RJwsVT230117.shtml">央视网：北京站一男子携带管制刀具进站被行政拘留（2023-01-17）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 1 月 15 日 13 时许，旅客刘某在北京站进站安检时被拦下，安检员从其随身行李箱中查获一把刀具：刀柄长 20 厘米、刀刃长 27 厘米、全长 47 厘米，刀柄装有指虎、尾部带尖刺，刀尖角度约 45 度，经鉴定属公安部《管制刀具认定标准》中的管制刀具。刘某解释，这把刀是亲属此前放进行李箱夹层的，他自己并不知情。警方没有采信「不知情」，仍对其处以行政拘留 5 日，刀具依法收缴。</p>
+<p><strong>哪一步走错</strong>：出门前没有把行李箱翻一遍。箱子是谁的不重要——进站那一刻，行李里有什么，责任就在携带人身上。他可能的实情是「旧箱子，夹层没动过」，但安检机只认图像，民警只认鉴定结果，夹层里的东西不会因为「我以为里面没东西」就消失。</p>
+<p><strong>正确做法</strong>：对应正文 2.2「安检与候车」：包里有什么提前拿出来，看安检提示和禁限带告示；对照正文 30 秒速查「禁带」与 Q10：白酒 24%–70% 累计不超过 3000mL、打火机不超过 2 个、充电宝单块不超过 100Wh，管制刀具更是零容忍。出发前把行李箱每个夹层、每个暗袋过一遍，亲属或朋友临时塞进来的物品一律清出来。</p>
+<p><strong>结果</strong>：行政拘留 5 日，刀具收缴，这趟车自然是赶不上了——箱子不查清楚，进去的是行李，耽误的是人。</p>
+<hr>
+<p>以上案例对应正文的两条硬规矩：火车上任何角落都不许抽烟，动车组连电子烟都算；进站前把自己行李的每个夹层查干净，禁限带目录以正文 Q10 列的数为底线。行李是你的名字，出了事没有「不知情」三个字。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

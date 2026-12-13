@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-10 第一次用 AI 工具办事 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-10 第一次用 AI 工具办事 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：AI 换脸拼进淫秽视频传进两千多人的群组，民事公益诉讼赔 6 万、刑事获刑七年三个月</a><a href="#sec-1">案例 2：AI 改写热点新闻批量发布，全网传播 258 条，全国首例 AI 造谣案刑事立案</a><a href="#sec-2">案例 3：配音师的声音被 AI 化后出售，法院首次判「声音权益及于 AI 声音」，赔 25 万</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和警方通报；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%94%A8AI%E5%B7%A5%E5%85%B7%E5%8A%9E%E4%BA%8B.html">D-10 第一次用 AI 工具办事</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：AI 换脸拼进淫秽视频传进两千多人的群组，民事公益诉讼赔 6 万、刑事获刑七年三个月</h2>
+<ul>
+<li>来源：<a href="https://m.gmw.cn/2023-08/23/content_1303491269.htm">光明网转杭州检察：滥用&quot;AI换脸&quot;！这起公益诉讼案宣判（2023-08-23）</a>；刑事判决部分另见 <a href="https://m.gmw.cn/2024-03/24/content_1303694276.htm">光明网：因&quot;AI换脸&quot;技术被判！案件大量细节曝光（2024-03-24）</a></li>
+</ul>
+<p><strong>经过</strong>：虞某 2020 年前后通过网络自学掌握「AI 换脸」软件；2021 年起为牟利，未经被编辑人同意，把从互联网收集的他人人脸信息与淫秽视频中的人脸替换合成，生成虚假换脸视频，在人数超过 2000 人的社交群组传播，还出售换脸软件、提供素材教程和「私人定制」换脸服务。2023 年 8 月 4 日，杭州互联网法院一审判决这起全国首例 AI 换脸侵犯公民个人信息民事公益诉讼案：虞某立即停止侵权、删除群组中留存的全部涉案个人信息、在《法治日报》公开赔礼道歉并支付损害赔偿款 6 万元（用于个人信息保护公益）。另据光明网 2024 年 3 月的后续报道，2023 年 11 月，杭州市萧山区人民法院判决被告人虞某犯制作、传播淫秽物品牟利罪，判处有期徒刑七年三个月，并处罚金 6 万元。</p>
+<p><strong>哪一步走错</strong>：把「换脸软件人人都有」当成「换了也不犯法」——正文 1.3 安全边界的第一条是「不上传身份证、护照、银行卡照片」，反向的教训同样成立：别人的脸也不是素材库。深度合成技术的每一个合法用途（特效、创作）都建立在「被编辑人同意」之上，正文 30 秒速查「AI 生成内容要标识」的底线之下还有一条更硬的：不拿真人的脸和声音牟利。</p>
+<p><strong>正确做法</strong>：用 AI 做图、做视频按正文 1.1「优先选有隐私政策、能删除记录的正规产品」，素材用自己拥有权利的内容；涉及真人肖像的合成，先取得书面同意（对应 I-06 的肖像权口径）；看到「定制换脸」广告的，那是产业链的广告位——远离并举报。</p>
+<p><strong>结果</strong>：民事公益诉讼赔 6 万元＋刑事获刑七年三个月。「技术中立」挡不住「用途违法」——同一个人脸信息，在法律眼里重过一切工具。</p>
+<h2 id="sec-1">案例 2：AI 改写热点新闻批量发布，全网传播 258 条，全国首例 AI 造谣案刑事立案</h2>
+<ul>
+<li>来源：<a href="https://www.sznews.com/news/content/mb/2023-05/29/content_30246176.htm">深圳新闻网转央视财经：火车撞上工人，9人死亡？又是用&quot;它&quot;造谣！（2023-05-29）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 4 月 25 日起，多个网络账号发布《今晨，甘肃一火车撞上修路工人，致9人死亡》的「新闻」，还衍生出涉及平凉、庆阳、陇南、酒泉等地的不同版本，全网累计传播 258 条、浏览 1.5 万余次。平凉警方核查确认纯属虚假，溯源发现始发账号来自深圳某自媒体公司；经营者洪某弟交代：为赚流量收益，他搜索近年社会热点，用 AI 软件修改时间、地点后批量发布。2023 年 5 月 6 日，平凉警方对洪某弟依法采取刑事强制措施——民警指出其行为触犯《刑法》第二百九十三条第一款第（四）项，涉嫌寻衅滋事罪。这是全国侦破的首例利用 AI 技术炮制虚假信息的案件。</p>
+<p><strong>哪一步走错</strong>：把 AI 当成「批量生产流量的印钞机」，忘了它生产的是「内容」——正文 1.1 的提问模板和核验纪律（30 秒速查「数字、政策、法条、文献，一律回官方来源核对」）管的是你自己信不信；一旦把没核验的内容发出去给公众，责任就按传播后果计算。AI 降低的是写作成本，不降低造谣的法律成本。</p>
+<p><strong>正确做法</strong>：用 AI 写任何对外发布的内容，按正文 2 的流程走完「生成→核验→标注」三步：涉及突发事件、伤亡数字的，回官方通报核对（对应 I-09 的红线「不编造突发事件」）；拿不准真实性的宁可不发；看到高度模板化、多地「变体」的「新闻」，用官方渠道交叉核实再转发。</p>
+<p><strong>结果</strong>：洪某弟被采取刑事强制措施，全国首例 AI 造谣案立案。AI 一分钟生成 258 条「新闻」，法律一分钟就能把它定性成犯罪。</p>
+<h2 id="sec-2">案例 3：配音师的声音被 AI 化后出售，法院首次判「声音权益及于 AI 声音」，赔 25 万</h2>
+<ul>
+<li>来源：<a href="https://legal.gmw.cn/2024-04/25/content_37285312.htm">光明网：全国首例&quot;AI声音侵权案&quot;宣判 配音师声音被AI化出售获赔25万元（2024-04-25）</a></li>
+</ul>
+<p><strong>经过</strong>：配音师殷某发现含自己声音的作品在多个 App 流传，溯源发现是某智能科技公司平台的文本转语音产品——链条是：殷某受某文化传媒公司委托录制录音制品→公司把音频提供给某软件公司 AI 化处理→生成文本转语音产品在云服务平台出售→被智能科技公司调取使用。北京互联网法院近日一审开庭宣判这起全国首例 AI 生成声音人格权侵权案：声音具有人身专属性，「对录音制品的授权不等于对声音 AI 化的授权」；AI 声音与殷某的音色、语调、发音风格高度一致、具有可识别性，声音权益及于 AI 声音。判决文化传媒公司与软件公司构成侵权，赔礼道歉并连带赔偿 25 万元，部分被告上诉。</p>
+<p><strong>哪一步走错</strong>：文化传媒公司把「买了录音版权」扩大解释成「可以 AI 化她的声音」——正文 1.3 安全边界里「不上传公司合同、客户名单」之外，职场人最容易踩的是另一条反向边界：把自己录的音频、拍的素材授权出去时，许可范围要写死（对应 I-05 的「签书面许可合同，写清范围、期限、地域、费用」）。版权与人格权是两把锁，打开一把不等于打开另一把。</p>
+<p><strong>正确做法</strong>：用 AI 生成自己声音、肖像的衍生内容，先确认训练素材的授权链条；把自己的声音、肖像授权给第三方的，合同里明确「是否可用于 AI 化处理」（本案判决的核心规则）；接到「声音克隆」「数字人分身」服务的，先看对方能不能出示原始授权。</p>
+<p><strong>结果</strong>：赔礼道歉＋连带赔偿 25 万元。25 万买来的判例规则只有一句话：授权合同里没写的，法院默认为「没授权」。</p>
+<hr>
+<p>以上案例对应正文的三条主线：AI 内容对外发布前要核验和标注（30 秒速查「核验」/案例二）、别人的脸和声音不是素材库（案例一、三）、授权范围逐字写清（案例三/1.3）。正文把 AI 定位成「助手不当权威」——三个案例证明，助手犯错，坐上被告席的是握着鼠标的人。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

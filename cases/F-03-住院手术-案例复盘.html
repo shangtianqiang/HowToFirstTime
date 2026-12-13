@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-03 第一次住院手术 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-03 第一次住院手术 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：医院用未备案的限制类技术 ECMO 抢救，术后并发症处理不当，承担 60% 责任赔 87 万余元</a><a href="#sec-1">案例 2：美容医院只备案了一二级项目却做四级手术，隐瞒资质构成欺诈，退一赔三赔 15 万元</a><a href="#sec-2">案例 3：截肢术后两次坚持出院、去世前未做尸检，家属索赔 26 万余元被全部驳回</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自高级人民法院发布的医疗损害责任纠纷典型案例；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%8F%E9%99%A2%E6%89%8B%E6%9C%AF.html">F-03 第一次住院手术</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：医院用未备案的限制类技术 ECMO 抢救，术后并发症处理不当，承担 60% 责任赔 87 万余元</h2>
+<ul>
+<li>来源：<a href="https://www.gz.chinanews.com.cn/qkjw/2025-12-05/doc-ihexqkcc0463785.shtml">贵州省高级人民法院：医疗损害责任纠纷典型案例之曹某诉某医院案（2025-12-05，中新网贵州报道）</a></li>
+</ul>
+<p><strong>经过</strong>：王某因风湿性心脏病、慢性心力衰竭入院，接受二尖瓣、三尖瓣机械瓣膜置换术等手术。术后出现严重并发症，医院在 ECMO（体外膜肺氧合）已被列为限制类医疗技术、且未完成备案的情况下擅自使用 ECMO 辅助治疗，后因病情变化撤除 ECMO，王某死亡。丈夫曹某起诉索赔 133 万余元。司法鉴定认定医院存在手术方式选择不当、并发症认识不足、术后监护不到位、ECMO 撤机评估不足等过错，与死亡后果有因果关系，建议过错参与度约 50%。法院认定未经备案开展限制类技术属违规、加重了医疗风险，判决医院承担 60% 责任，赔偿曹某 87 万余元。</p>
+<p><strong>哪一步走错</strong>：医院把「技术能救命」当成「技术可以用」——限制类医疗技术必须备案后才能开展，未备案使用本身就构成过错，直接把责任比例从鉴定的 50% 抬到了 60%。对患者一侧，难点在于术后并发症到底是「正常风险」还是「过错」，离开鉴定意见几乎说不清。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「不办医保登记、不看费用清单」都管不到这一层，管到的是签字环节——正文 0 秒速查「签字：手术同意书、麻醉同意书，问清风险、替代方案、费用」。手术前把「用什么技术、这技术是不是常规开展、术后并发症怎么处理、出问题找谁」问清楚并留在病历里，事后才有可能按正文 5 节「医疗纠纷：封存病历，保留证据，走调解或法律途径」维权。</p>
+<p><strong>结果</strong>：医院承担 60% 责任、赔偿 87 万余元；一个心脏手术后的患者，最终死于一项连备案都没做完的「救命技术」。</p>
+<h2 id="sec-1">案例 2：美容医院只备案了一二级项目却做四级手术，隐瞒资质构成欺诈，退一赔三赔 15 万元</h2>
+<ul>
+<li>来源：<a href="https://www.allbrightlaw.com/CN/10531/cb84a1154ae2ca0e.aspx">广东省高级人民法院：涉医疗美容纠纷民事典型案例之周某诉某医院、某公司医疗服务合同纠纷案（2025-04-07，锦天城律所转载）</a></li>
+</ul>
+<p><strong>经过</strong>：周某在一家医美机构接受腹壁成形术及腰腹吸脂手术。该医院仅备案一、二级美容外科项目，而腹壁成形术属四级项目（最高难度级别），属于越级开展手术；机构还隐瞒了自己不具备该手术资质的事实。广东高院发布的典型案例明确：医院属经营者、周某属消费者，按《消费者权益保护法》认定构成欺诈，支持按服务价款三倍赔偿，判令赔偿 15 万元。</p>
+<p><strong>哪一步走错</strong>：消费者只看了机构装修和话术，没核对「这家机构能不能做这个手术」。医美手术按难度分一到四级，诊所和门诊部各有执业登记的级别上限，越级手术在广东高院眼里就是欺诈，不是「效果不满意」的医疗争议。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「轻信『专家飞刀』：核实资质和收费，走正规流程」在这里同样适用——核实的对象包括机构执业许可证上的诊疗科目级别和主诊医师资质。正文 1.1 节入院材料里「既往病历、检查报告」的逻辑前移到术前：查卫健委官网的机构执业信息，问清手术级别、备案和替代方案，再签同意书；发现越级手术，按消费欺诈主张三倍赔偿。</p>
+<p><strong>结果</strong>：机构被判三倍赔偿 15 万元；同样的手术在合规机构做，这本是一次普通的择期手术，而不是一场要靠判决书才能讨回公道的消费欺诈。</p>
+<h2 id="sec-2">案例 3：截肢术后两次坚持出院、去世前未做尸检，家属索赔 26 万余元被全部驳回</h2>
+<ul>
+<li>来源：<a href="https://www.gz.chinanews.com.cn/qkjw/2025-12-05/doc-ihexqkcc0463785.shtml">贵州省高级人民法院：医疗损害责任纠纷典型案例之任某等诉某甲医院、某乙医院案（2025-12-05，中新网贵州报道）</a></li>
+</ul>
+<p><strong>经过</strong>：75 岁的马某因腰腿痛先在甲医院住院，后转乙医院，因左下肢疼痛加重、足背皮肤破溃坏死，医院告知病情、家属同意后，在全麻下行左下肢截肢术。术后出现多种并发症，家属在被告知病情危重及出院风险的情况下，仍两次坚持出院；第二次出院次日，马某在家中去世。家属未做尸检即火化，之后起诉两家医院索赔 26 万余元。因未尸检导致无法司法鉴定，法院认定患方未能证明医院存在过错、承担举证不能的后果，驳回全部诉讼请求。</p>
+<p><strong>哪一步走错</strong>：两步。第一，在医生明确告知「病情危重、出院有风险」后仍签字坚持出院——签字放弃监护条件的同时也放弃了最完整的诊疗记录；第二，患者在出院后死亡、死因不明，尸检是确定死因的唯一手段，家属在纠纷未明时就把遗体火化，等于亲手销毁了本案最关键的证据。</p>
+<p><strong>正确做法</strong>：正文 0 秒速查「出院：结算、出院小结、诊断证明、病历复印」之外，必须补上一条：患者出院后死亡的、或对死因有异议的，不要急于火化。正文 5 节「医疗纠纷：封存病历，保留证据」写的就是这个原则——证据先于情绪。死者近亲属可按《医疗纠纷预防和处理条例》申请尸检（一般应在死后 48 小时内，有冷冻条件可延至 7 日）；拿不准是否要走法律途径的，先封存病历、咨询鉴定机构，再做最后决定。</p>
+<p><strong>结果</strong>：索赔 26 万余元全部被驳回；医院有没有过错，已经永远无法证明了——不是判决还了医院清白，而是家属的两次「坚持出院」和一次仓促火化，把答案一起火化了。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

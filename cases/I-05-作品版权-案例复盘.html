@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>I-05 第一次发布作品与版权 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">I-05 第一次发布作品与版权 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：AI 生成的图片被去水印转载，法院首次认定 AI 图片可构成作品、赔 500 元</a><a href="#sec-1">案例 2：字库嵌入游戏客户端，最高法终审：字库按软件保护，判赔 200 万</a><a href="#sec-2">案例 3：382 幅截图「十分钟品味一部好电影」，全国首例图解电影案终审赔 3 万</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和法院官方发布案例；教训部分对应 <a href="../book/09-%E6%95%B0%E5%AD%97%E4%B8%8E%E7%BD%91%E7%BB%9C/I-05-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8F%91%E5%B8%83%E4%BD%9C%E5%93%81%E4%B8%8E%E7%89%88%E6%9D%83.html">I-05 第一次发布作品与版权</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：AI 生成的图片被去水印转载，法院首次认定 AI 图片可构成作品、赔 500 元</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2024/0205/c1008-40173424.html">人民网：破冰：首例人工智能文生图案生效（2024-02-05）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 2 月 24 日，李某使用开源软件 Stable Diffusion 生成图片——在正向与反向提示词中分别输入数十个提示词，设置迭代步数、图片高度、提示词引导系数以及随机种子生成第一张图片，之后又在参数不变的情况下修改模型权重、更改随机种子，多轮调整后选定最终图片，发布在小红书平台。其后，刘某在百家号一篇文章的配图中未经许可使用了这张图片，并截去了署名水印。2023 年末，北京互联网法院一审判决：涉案图片体现原告的独创性智力投入，构成作品、相关著作权归属于原告李某；刘某侵害署名权和信息网络传播权，判赔礼道歉并赔偿 500 元。双方均未上诉，判决已生效——这是全国首例 AI 文生图著作权案，法院同时强调：AI 生成内容是否构成作品需个案判断，不能一概而论。</p>
+<p><strong>哪一步走错</strong>：刘某的错误是「随手拿图＋去水印」的双重叠加：正文避坑「去掉别人水印：侵犯署名权」和「随手用网图：侵权索赔」各占一半。对 AI 创作者一端，本案给出两个动作清单：生成过程保留提示词和参数记录（法院正是据此认定智力投入）；发布时按判决强调的口径显著标注所用 AI 技术——正文 30 秒速查「AI 内容：按规定添加标识」。</p>
+<p><strong>正确做法</strong>：AI 创作按正文 Q9 执行——人类创造性投入决定版权归属，所以提示词、参数、修改过程都要留档（正文 1.3 的创作过程稿）；发布时加 AI 标识和水印；发现被搬运，按正文 2.4「截图、取证、通知平台删除、起诉」。使用他人 AI 图片的，先把「可能有版权」当默认假设。</p>
+<p><strong>结果</strong>：赔礼道歉＋赔偿 500 元。500 元不多，但这是首例 AI 文生图著作权案确立的规则——「AI 生成的图没有版权」从此不是免责理由。</p>
+<h2 id="sec-1">案例 2：字库嵌入游戏客户端，最高法终审：字库按软件保护，判赔 200 万</h2>
+<ul>
+<li>来源：<a href="https://www.shzcfy.gov.cn/detail.jhtml?id=349509">上海知识产权法院网站发布：北大方正与暴雪娱乐等侵害著作权纠纷案案情摘要</a></li>
+</ul>
+<p><strong>经过</strong>：北大方正电子有限公司（简称北大方正公司）是方正兰亭字库 V5.0 版中方正北魏楷体 GBK 等 5 款方正字体的权利人。暴雪公司授权第九城市公司对《魔兽世界》进行汉化并由其在大陆运营，游戏客户端中未经许可复制、安装了这 5 款字体，游戏运行时界面中文文字也使用了它们；北大方正公司诉至北京市高级人民法院，请求判令停止侵权、赔礼道歉并赔偿经济损失 4.08 亿元。一审法院认为字库中每款字体的字型属美术作品，判决暴雪公司等立即停止侵权并赔偿经济损失 140 万元及诉讼合理支出 5 万元；北大方正、暴雪、第九城市均不服，上诉至最高人民法院。最高人民法院终审认定：诉争字库属于《计算机软件保护条例》规定的计算机程序，而非美术作品；暴雪公司侵犯了字库计算机软件的复制权、发行权与信息网络传播权，但游戏运行中使用单个汉字的行为不侵犯美术作品著作权——二审判决暴雪公司等停止侵权并赔偿北大方正公司经济损失 200 万元及诉讼合理支出 5 万元。</p>
+<p><strong>哪一步走错</strong>：把「网上能下载到的字体」当成「可以随便用的素材」——正文 Q8「商用字体要授权，否则可能被索赔」在《魔兽世界》这种体量的产品上得到验证：连一款全球游戏都要为 5 款字体付出 200 万。正文分人群对设计、自媒体人群的提示「商用字体未授权可能被索赔」不是吓唬，是判例。</p>
+<p><strong>正确做法</strong>：商用前查字体授权（正文 1.2「字体：商用字体授权」）——免费商用的字体清单要核对授权条款，Windows 自带字体不等于可嵌入产品；收到字体公司律师函的，按正文 5「被索赔：核实对方权利，保留授权证据，协商或应诉」处理，确认侵权就下架替换并谈授权价。</p>
+<p><strong>结果</strong>：停止侵权＋赔偿 200 万元及合理支出 5 万元。4.08 亿的索赔和 200 万的判赔之间，是字库法律属性的技术判断；对普通创作者，结论反而简单：字体要授权，商用尤其如此。</p>
+<h2 id="sec-2">案例 3：382 幅截图「十分钟品味一部好电影」，全国首例图解电影案终审赔 3 万</h2>
+<ul>
+<li>来源：<a href="https://www.ipeconomy.cn/dongtai/1105.html">经济网：全国首例&quot;图解电影&quot;案终审宣判，优酷胜诉获赔3万元（2020-07-07）</a></li>
+</ul>
+<p><strong>经过</strong>：蜀黍科技公司运营的「图解电影」App 和网站以「十分钟品味一部好电影」为宣传，提供剧集连续图集——其中《三生三世十里桃花 01》图集共 382 张截图，全部截取自剧集第一集，基本涵盖主要画面和全部情节。优酷公司起诉其侵犯信息网络传播权。2019 年 8 月 6 日北京互联网法院一审判赔经济损失 3 万元；蜀黍科技上诉后，北京知识产权法院二审驳回上诉、维持原判。法院认定：图片集使用了剧集具有独创性的表达并基本反映全部内容，构成在线提供作品的行为；公众可借图集快捷获知关键画面和主要情节，已影响作品的正常使用，不构成合理使用。</p>
+<p><strong>哪一步走错</strong>：「只是截图不算搬运」的判断错了——正文 Q3「转载要授权吗？要。注明出处不等于获得授权，合理使用有严格条件」在本案被具体化：382 幅画面凑在一起就是「提供作品」，截图和录像在法律评价上没有本质区别。正文避坑「不看平台协议」之外，这一案补的是另一条：二创的边界由「使用量＋替代效果」决定，不由形式决定。</p>
+<p><strong>正确做法</strong>：影视二创按正文 1.2 的引用口径执行：注明出处、控制比例、服务评论目的——影评里引用几幅画面配自己的观点是合理使用的典型场景，把整集画面串成「图解」就不是了；商用发布前逐项过正文 2.1 的检查清单（素材授权、肖像权、平台协议）。</p>
+<p><strong>结果</strong>：终审判赔 3 万元。382 张截图换来 3 万元账单和一条司法边界：「图解」不是躲开著作权的侧门。</p>
+<hr>
+<p>以上案例对应正文的三条主线：素材先授权再发布（1.2 的字体与图片）、发布留痕（1.3 的过程稿与时间证据——AI 案的胜负手）、引用有边界（Q3 的合理使用条件）。三案的被告都不是「恶意盗版」的典型，都是「我以为没关系」——版权风险的天线，要从「发布」那一刻就竖起来。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

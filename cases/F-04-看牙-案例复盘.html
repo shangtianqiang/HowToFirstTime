@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-04 第一次看牙 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-04 第一次看牙 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「三证全无」的镇上牙科诊所，被罚两次仍开张五年，老板构成非法行医罪</a><a href="#sec-1">案例 2：约定进口种植体实际用了别的品牌，法院认定违约而非欺诈，判退还 2.2 万元</a><a href="#sec-2">案例 3：视频号宣传「上午种牙，最快下午吃肉」，未经审查发布医疗广告被罚，北京全年查处医疗广告违法案件 137 件</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决、央媒报道和市场监管部门典型案例通报；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%9C%8B%E7%89%99.html">F-04 第一次看牙</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「三证全无」的镇上牙科诊所，被罚两次仍开张五年，老板构成非法行医罪</h2>
+<ul>
+<li>来源：<a href="https://hn.rednet.cn/content/2022/07/15/11527408.html">红网（湖南）：牙科诊所&quot;三证&quot;全无，这名&quot;假医生&quot;被判刑！（2022-07-15）</a></li>
+</ul>
+<p><strong>经过</strong>：2016 年至 2021 年 6 月，李某成在湖南宁乡市老粮仓镇老粮社区开设&quot;李记牙科&quot;诊所从事牙科诊疗——医师资格证书、医师执业证书、医疗机构执业许可证&quot;三证&quot;全无。宁乡市卫生行政部门曾于 2017 年 10 月、2019 年 11 月两次对其非法行医行为行政处罚，他照开不误。2021 年 6 月宁乡市卫生健康局再次发现后移送公安，10 月公安机关搜查诊所并扣押非法行医工具。宁乡市人民法院认定其被行政处罚两次后再次非法行医、构成非法行医罪，判处有期徒刑六个月、缓刑一年，并处罚金 5000 元，李某成主动退缴违法所得 2 万元。</p>
+<p><strong>哪一步走错</strong>：镇上诊所便宜方便、街坊都去，患者没核实过任何一张证。而对李某成来说，「被罚过两次再来一次」正是刑法第 336 条非法行医罪「情节严重」的入罪情形——罚款处理不了的问题，最后用刑事判决处理了。</p>
+<p><strong>正确做法</strong>：正文 0 秒速查第一条「机构：看医疗机构执业许可证，器械是否一次性或规范消毒」就是为这类诊所写的；正文 1.1 节要求看清器械是否独立包装拆封——&quot;三证全无&quot;的诊所连这两条都过不了。低价不是目录价，正文 6 节费用预算给了洗牙 100–400 元、拔牙 100–1000 元的通行区间，远低于市场价的报价先警惕。</p>
+<p><strong>结果</strong>：李某成获刑六个月缓刑一年、罚金 5000 元、退缴违法所得 2 万元；镇上街坊这些年种进牙里的钱和风险，连张发票都追不回。</p>
+<h2 id="sec-1">案例 2：约定进口种植体实际用了别的品牌，法院认定违约而非欺诈，判退还 2.2 万元</h2>
+<ul>
+<li>来源：<a href="https://news.cnr.cn/kuaixun/20250715/t20250715_527263890.shtml">央广网：种植牙&quot;货不对板&quot;，北京二中院二审改判医院退还2.2万元（2025-07-15）</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年，邓某因上牙仅剩 5 颗、缺损严重，到某口腔医院治疗。医院为其制定治疗方案，双方约定治疗费用 4 万元，邓某全额支付；收费票据载明治疗所需材料、数量和金额，包括进口骨膜、骨粉、钛架、国产牙冠等，《口腔种植病历首页》记载其所用骨膜与票据类型相同，邓某签字确认。邓某接受部分治疗后，认为医院未按承诺使用瑞士进口骨膜、存在欺诈，提交了与医院工作人员的录音（录音中医护认可曾承诺使用瑞士进口骨膜材料），起诉请求返还治疗费 4 万元并三倍赔偿 12 万元。北京市第二中级人民法院二审认为：患者邓某选择种植牙是以治疗为目的，其上牙仅剩 5 颗、严重影响牙齿功能，种植牙治疗不属于生活消费范畴，不宜适用《消费者权益保护法》的「退一赔三」；但根据录音，医院认可曾承诺使用瑞士进口骨膜，在合同履行中存在违约行为，邓某要求退还医疗费有法律依据——考虑邓某后续还需治疗、骨膜骨粉已实际使用植入、相关材料无政府指导价等因素，酌情确定口腔医院退还治疗费 2.2 万元。</p>
+<p><strong>哪一步走错</strong>：两边各有一处：医院按约定收了钱，却把「用了什么牌子、按什么计费」含糊过去，等患者发现了再拿记录补救；患者一侧则是相信口头承诺——骨膜确曾承诺但没写进合同，维权时只能争到「违约退款」，够不上「欺诈三倍赔偿」。这一案与 F-14 案例一正好一对：以美为目的的正畸被认定属消费、可退一赔三；以治病为目的的种植牙不属消费，只按违约处理。</p>
+<p><strong>正确做法</strong>：正文 2.2 节「确认方案与费用」写得明确：问清治疗步骤、次数、每次费用，问清哪些医保报销哪些自费，对比材料价格——这些要落在书面方案里，种植体品牌、产地、牙冠材质逐项写明。正文 1.1 节「不轻信『免费检查、低价种植』广告」同理，正文 6 节标明种植牙几千到上万元一颗且多为自费，「一口价全包」的低价引流（避坑提醒第一条）到店后往往在材料上找补。</p>
+<p><strong>结果</strong>：邓某拿回 2.2 万元，三倍赔偿的请求没被支持——承诺过的材料没写进合同，四个字差出了三倍赔偿的门槛。</p>
+<h2 id="sec-2">案例 3：视频号宣传「上午种牙，最快下午吃肉」，未经审查发布医疗广告被罚，北京全年查处医疗广告违法案件 137 件</h2>
+<ul>
+<li>来源：<a href="https://www.chinanews.com.cn/sh/2024/11-04/10313139.shtml">中国新闻网：北京市市场监管局公布2起医疗领域广告典型案例（2024-11-04）</a></li>
+</ul>
+<p><strong>经过</strong>：北京中诺第二口腔医院有限公司在其自有微信视频号未经审查发布医疗广告，内容包括&quot;上午种牙，最快下午吃肉！价格表公开&quot;、宣称&quot;1 元钱做种植牙检查&quot;、对全口/半口缺牙人群宣称有 3–10 万元补贴，且 2024 年内已多次未经审查发布医疗广告。2024 年 6 月 18 日，北京市海淀区市场监管局对其罚款 7342.88 元。2024 年 11 月 4 日，北京市市场监管局将此案列入医疗领域广告典型案例通报——当年北京累计查处医疗领域广告违法案件 137 件，罚没款 58.92 万元。按《广告法》，医疗广告不得含有表示功效、安全性的断言或保证，不得说明治愈率或有效率，不得利用患者形象作证明。</p>
+<p><strong>哪一步走错</strong>：机构把「效果保证＋价格钩子＋补贴话术」打包成短视频引流；患者侧的风险是按广告把「种牙」当成一件上午做完下午吃饭的快消服务，跳过了正文强调的先检查、再定方案环节。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「低价引流：到店加价，先问清总费用」对应&quot;1 元钱检查&quot;&quot;3–10 万补贴&quot;这类话术——补贴不是国家政策，是广告钩子；正文 2.1 节「挂号与检查：拍片、探诊，再定治疗方案和费用」和「先检查再治疗」是唯一稳妥的顺序。看到&quot;上午种牙下午吃肉&quot;式的效果承诺，直接按正文 5 节向卫健或市场监管部门投诉。</p>
+<p><strong>结果</strong>：机构被罚款 7342.88 元并被市监局通报曝光，同年度多次违法记录在案；137 件、58.92 万元两个数字说明这不是一家机构的偶然——口腔医疗广告是执法重点区域，广告里的承诺一句都别当真。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

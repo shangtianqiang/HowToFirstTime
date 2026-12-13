@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-11 第一次打成人疫苗 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-11 第一次打成人疫苗 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：接种员用生理盐水冒充 HPV 疫苗，160 余人被「接种」，获刑七年</a><a href="#sec-1">案例 2：「代约九价」的朋友圈广告，50 名朋友的钱进了骗子账户</a><a href="#sec-2">案例 3：未冷链的「保健品」箱子装着 7497 万元疫苗，主犯数罪并罚获刑十九年</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-11-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%93%E6%88%90%E4%BA%BA%E7%96%AB%E8%8B%97.html">F-11 第一次打成人疫苗</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：接种员用生理盐水冒充 HPV 疫苗，160 余人被「接种」，获刑七年</h2>
+<ul>
+<li>来源：<a href="https://m.055110.com/xs/1/22627.html">人民法院案例库参考案例转载：潘某销售假药案——（2022）苏0211刑初90号</a></li>
+</ul>
+<p><strong>经过</strong>：潘某原是江苏省宜兴市某预防保健所的疫苗接种员，主要负责儿童疫苗接种登记和注射。2019 年初起，她明知自己不能为他人预约，仍谎称可为他人接种四价、九价 HPV 疫苗，利用收集来的 HPV 疫苗包装盒、注射器、注射针头、注射用生理盐水，在预防保健所的接种室内用生理盐水冒充疫苗为他人「接种」，按四价 2456 元、九价 3956 元至 4410 元不等收费。2020 年 6 月被单位发现后辞职；此后至 2021 年 4 月，她因怕事情败露虽未继续收费，仍在家中、任职校医的小学等地继续用生理盐水冒充疫苗「接种」。她先后向 160 余名受害人收取「疫苗接种费」共计 648680.88 元，另向 9 人收取 31184.88 元但尚未接种。2022 年 10 月 24 日，江苏省无锡市滨湖区人民法院作出（2022）苏0211刑初90号判决：潘某犯销售假药罪，判处有期徒刑七年、罚金 136 万元，扣押的包装盒、注射器、针头等作案工具没收。法院认定：生理盐水不属药品，冒充疫苗属药品管理法上「以非药品冒充药品」的假药；其行为同时符合诈骗罪构成，但诈骗罪不能全面评价对被害人健康权益的损害，故以销售假罪定罪并认定为「情节特别严重」；潘某主动投案、如实供述，系自首，依法减轻处罚。宣判后无上诉抗诉，判决已生效。</p>
+<p><strong>哪一步走错</strong>：受害者一端把「熟人接种员」当成了可信渠道——正文 0.30 秒速查「去哪打：社区卫生服务中心、乡镇卫生院的预防接种门诊」和 1.2「查当地疾控公众号、政务 App 预约」写的正是唯一安全路径：正规门诊的每一支疫苗都可扫码追溯、有电子接种记录。潘某的「接种」没有登记、没有疫苗码、没有留观——三样都缺，就是红灯。</p>
+<p><strong>正确做法</strong>：预约只走官方渠道（疾控公众号、政务 App、门诊电话）；接种时核对疫苗的名称、厂家、批号并确认电子接种记录同步（正文 2.2 的知情同意书和登记环节）；打完按规范留观 30 分钟——这一步同时是「这支疫苗是真的」的最后一次确认机会。发现被骗的，立即报警并查自己的接种记录是否真实存在。</p>
+<p><strong>结果</strong>：七年有期徒刑、罚金 136 万元；160 余人的「接种」里没有一支真疫苗。省下的预约等待时间，换来的是免疫空白和一份刑事判决。</p>
+<h2 id="sec-1">案例 2：「代约九价」的朋友圈广告，50 名朋友的钱进了骗子账户</h2>
+<ul>
+<li>来源：<a href="https://www.gszfw.gov.cn/Wap/Show/361460">甘肃政法网：九价疫苗&quot;代约&quot;？天水麦积区法院提醒：当心被骗&quot;苗&quot;&quot;钱&quot;两空（2023-09-06）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年 2 月，李某某借孙某某的微信在朋友圈发布「可代他人预约天水市宫颈癌四价和九价疫苗」的广告，谎称在医院有「特殊人际关系」。被害人王某联系后先给自己代约，又帮身边 50 名朋友一起下单，累计转账 161685 元；李某某还以同样手段骗取庞某某 5520 元、王某甲 5130 元、王某乙 15735 元，合计 188070 元——二人并无任何特殊途径，钱款均被挥霍。天水市麦积区法院判决：李某某犯诈骗罪，判处有期徒刑三年五个月、罚金 1 万元；孙某某犯诈骗罪，判处有期徒刑二年二个月、罚金 8000 元，并责令退赔被害人损失。</p>
+<p><strong>哪一步走错</strong>：正文 1.1「查政策和价格」之后本该有的警惕被「朋友圈熟人」消解了——分人群里「男性可接种进口四价、九价……以门诊公示为准」的同一逻辑适用于所有人：疫苗预约只有官方渠道一个入口，任何「特殊关系」「内部名额」都是诈骗话术。王某帮朋友代约的初衷没有错，错在转账给了个人账户。</p>
+<p><strong>正确做法</strong>：预约疫苗只通过当地疾控公众号、政务 App 或门诊电话（正文 0.30 秒速查「怎么约」），不向任何个人账户转账「预约费」；帮朋友代约的，也只用官方代约渠道——钱一旦进了个人微信，法院能做的只剩判决退赔。</p>
+<p><strong>结果</strong>：李某某三年五个月、孙某某二年二个月，退赔令生效。188070 元和 50 份信任，换来两份刑事判决书。</p>
+<h2 id="sec-2">案例 3：未冷链的「保健品」箱子装着 7497 万元疫苗，主犯数罪并罚获刑十九年</h2>
+<ul>
+<li>来源：<a href="https://news.iqilu.com/shandong/yuanchuang/2017/0124/3359458.shtml">齐鲁网：山东非法经营疫苗案宣判 庞红卫孙琪分别获刑19年和6年（2017-01-24）</a></li>
+</ul>
+<p><strong>经过</strong>：庞红卫曾因非法经营疫苗被以非法经营罪判处有期徒刑三年、缓刑五年；之后她在未取得药品经营许可证等资质、不具备经营条件的情况下再次非法经营药品。2013 年 6 月至 2015 年 4 月，她先后在山东省聊城市、济南市天桥区等地雇佣人员、租赁仓库，从国内多地购进冻干人用狂犬病疫苗、b 型流感嗜血杆菌结合疫苗、乙型脑炎减毒活疫苗、口服轮状病毒活疫苗及乙型肝炎人免疫球蛋白等多种药品，存放在不符合冷藏要求的仓库内销售，并以「保健品」等名义通过不符合冷藏要求的运输方式发送，销售金额合计 74970966 元。2014 年 9 月至 2015 年 4 月，其女王孙琪明知母亲非法经营仍参与记账、收发药品、办理银行转账，参与销售金额合计 42666272 元。2017 年 1 月 24 日，济南市中级人民法院对此案开庭宣判：庞红卫犯非法经营罪判处有期徒刑十五年、并处没收个人全部财产，与前罪并罚决定执行有期徒刑十九年、没收个人全部财产；孙琪犯非法经营罪判处有期徒刑六年，并处没收个人财产 7432859.4 元；扣押在案的疫苗等药品依法没收。</p>
+<p><strong>哪一步走错</strong>：这条链条的下游是「拿货便宜」的接种点和中介——正文 1.2「同一种疫苗不同厂家的价格不同，以门诊当日公示为准」的反面教材：远低于公示价的疫苗来源必有蹊跷；正文 Q8 类比到体检也一样，疫苗的「便宜」可能是冷链断裂后的失效甚至变质，打进去的不只是无效，可能是风险。</p>
+<p><strong>正确做法</strong>：只在正规接种门诊打疫苗（正文 0.30 秒速查「去哪打」），因为正规渠道的每一支疫苗都在全程冷链和追溯系统里；接种前可要求看疫苗的扫码追溯信息；看到明显低于市场价的「疫苗团购」「代购港苗」，按 I-01 的三不一多处理——便宜本身就是要核验的第一个异常。</p>
+<p><strong>结果</strong>：庞红卫执行十九年、孙琪六年，7497 万余元的非法疫苗链条被连根拔起。冷链每断一环，法律的代价就重一分——这正是「去哪打」三个字值得写进速查表的原因。</p>
+<hr>
+<p>以上案例对应正文的三条主线：预约只走官方渠道（0.30 秒速查「怎么约」）、接种必留痕可追溯（2.1/2.2）、明显低于公示价的来源一律不碰（1.2）。正文要求的「留观 30 分钟」在三个案例之外另有一层含义：它也是你和正规流程之间最后一次互相确认的机会。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

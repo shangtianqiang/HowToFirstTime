@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>J-06 第一次退休 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">J-06 第一次退休 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：51 岁改年龄、虚构特殊工种提前退休，领了 9 年共 27 万，获刑三年</a><a href="#sec-1">案例 2：跨省任教 18 年，辞职而非调动，18 年工龄不算视同缴费年限</a><a href="#sec-2">案例 3：人事处处长用原厂印章伪造 108 人档案，数罪并罚获刑十一年五个月</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自人社部门通报和行政复议决定书；教训部分对应 <a href="../book/10-%E4%BA%BA%E7%94%9F%E8%8A%82%E7%82%B9/J-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%80%80%E4%BC%91.html">J-06 第一次退休</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：51 岁改年龄、虚构特殊工种提前退休，领了 9 年共 27 万，获刑三年</h2>
+<ul>
+<li>来源：<a href="http://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/gzdt/content/post_3048420.html">江门市人力资源和社会保障局：社保欺诈骗保警示案例（2024-03-08）</a></li>
+</ul>
+<p><strong>经过</strong>：2010 年，51 岁的杨某为提前办理退休，通过陈某（已逝）虚构某市某公司特殊工种身份、更改年龄，在当地社保经办部门办理退休，2010 年 5 月至 2019 年 3 月共领取养老保险待遇 27 万余元。2019 年 11 月杨某经公安机关通知到案，归案后如实供述，案发后及时退还骗领的养老保险待遇。法院认定其以非法占有为目的、通过更改年龄和虚构特殊工种骗取养老保险待遇，构成诈骗罪，判处有期徒刑三年、罚金 1.5 万元，违法所得追缴返还社保基金专户。同一通报里还有更重的参照：2010 年起，吴某先后为刘某、陈某及自己伪造「锻工」「电焊」等工种的工资表和审批表办理特殊工种提前退休，三人分别骗取 10 万余元、9 万元、5.5 万元——吴某获刑四年六个月、罚金 5000 元，刘某获刑三年二个月、罚金 3000 元，陈某获刑一年六个月缓刑三年；另外，黎某使用伪造的 1983–1992 年特殊工种工作经历材料办理提前退休，骗取 5.8 万元，2021 年 12 月因诈骗罪获刑一年十一个月、罚金二万元。</p>
+<p><strong>哪一步走错</strong>：把「特殊工种提前退休」当成可以花钱买到的通道——正文避坑「轻信『代办退休』：收费高，材料造假」说的就是这个链条：中介收好处费，买主拿假档案，审核一过每月都有养老金进账，查出来全部清零。正文 1.1「是否有特殊工种、病退、弹性提前退休」的自查，查的是真实履历，不是「能不能办成」。</p>
+<p><strong>正确做法</strong>：特殊工种提前退休按正文 1.2/2.1 走官方流程：以人事档案的真实记录为准（招工表、工种登记、工资表），缺材料的到原单位、档案馆补开证明（正文 5「档案缺失」）；拿不准自己符不符合条件的，拨 12333 问政策，而不是问中介。已经办了假退休的，主动退缴和自首是本案杨某获刑三年的原因——对照吴某的四年半，法律给回头路，但价格不菲。</p>
+<p><strong>结果</strong>：杨某三年、吴某四年六个月、黎某一年十一个月，骗领的养老金全部追回社保基金专户。提前退休「省」下的几年工作，最后按诈骗罪计价。</p>
+<h2 id="sec-1">案例 2：跨省任教 18 年，辞职而非调动，18 年工龄不算视同缴费年限</h2>
+<ul>
+<li>来源：<a href="https://rsj.gz.gov.cn/ywzt/ztbd/xzfyjdswsgk/content/post_7016396.html">广州市人力资源和社会保障局：行政复议决定书 穗人社复案字〔2020〕第170号（2021-01 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：王某 1989 年至 2007 年在河南、山东的公办学校任教，2007 年入户广州；档案显示其 2007 年是「辞职离开」原单位。2020 年 6 月他向广州社保部门申请视同缴费年限审核，社保中心认定其原工作年限不能视同缴费年限；王某不服申请行政复议，主张按《社会保险法》第十九条及国办发〔2009〕66 号等文件，连续工龄应跨省累计视同。复议机关维持原决定，理由是：按广东省现行规定，「跨地区变换工作单位的职工，须按规定经组织、劳动、人事部门批准办理了调动手续」，其前后工作年限才可连续计算并视同缴费——王某没有证据证明当年经过批准办理了调动手续，故不符合认定条件。</p>
+<p><strong>哪一步走错</strong>：不是王某「做错了事」，而是 2007 年那次辞职埋下了 2020 年的这颗雷——正文 Q4「认定视同缴费年限、特殊工种、参加工作时间，档案缺失会影响养老金」和 1.3「有断缴、视同缴费问题，提前补材料」提醒的动作是提前 3 个月做，本案当事人是退休前才发现连续工龄被切断了。调动与辞职的一字之差，写在 2007 年的档案里，决定了 2020 年的养老金。</p>
+<p><strong>正确做法</strong>：正文 1.3「提前 3 个月到社保经办机构查询缴费记录、确认档案存放地和内容」——有跨省、跨单位工作史的，重点核对档案里的「辞职/调动」记载和两地社保衔接政策；发现工龄认定争议的救济路径按复议决定书披露的程序走：经办机构审核→行政复议→行政诉讼，逐级留时间窗。</p>
+<p><strong>结果</strong>：复议维持原认定，18 年教龄未计入视同缴费年限。档案里的每一个字都会在退休那天重新生效——提前查档不是形式，是养老金的计算公式。</p>
+<h2 id="sec-2">案例 3：人事处处长用原厂印章伪造 108 人档案，数罪并罚获刑十一年五个月</h2>
+<ul>
+<li>来源：<a href="https://www.by.gov.cn/gzjg/qrlzyhshbzj/tzgg/content/post_10122851.html">广州市白云区人力资源和社会保障局转载：公开十起社会保险欺诈骗保典型案例之陈某案（2025-02 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：陈某原是广东某厂人事处处长，厂破产后被返聘，继续管理人事、社保、办理离退休和档案业务。从 2009 年开始，他利用职务便利，用原厂印章和纸张伪造、更换退休证明材料，为刘某等 108 名员工虚构特殊工种、延长特殊工种年限，从中非法收取好处费，最终使 106 名员工骗取养老保险基金。2021 年 11 月 3 日，惠州市惠城区人民法院以诈骗罪判处其有期徒刑十二年、罚金 16 万元，以非国家工作人员受贿罪判处有期徒刑九个月、罚金 10 万元，数罪并罚决定执行有期徒刑十一年五个月、罚金 26 万元。同批案例里，深圳温某组织 354 人挂靠参保骗领失业待遇 118.56 万元获刑四年；曾某发朋友圈当「中介」、收定金后代买社保再停保骗领失业金，获刑六个月。</p>
+<p><strong>哪一步走错</strong>：106 名「买退休」的员工与造假者互为因果——每一份「办好啦」的假档案背后，都有一个愿意花钱走捷径的申请人。正文 30 秒速查「认证：每年做养老金领取资格认证」之外，这一案提示的是入职链路的反向核查：正经退休需要档案、缴费记录、工种证明层层对得上，任何「一条龙全包」的代办都在赌整条链没人查。</p>
+<p><strong>正确做法</strong>：退休办理全程按正文 2.1–2.3 的官方流程走，材料清单（正文 1.2）逐项备齐；有人声称「认识社保局的人、包过特殊工种」的，按正文避坑「轻信代办退休」拒绝并留存证据；发现身边有人用假档案办了退休的，可向 12333 或人社部门举报——通报显示这类案件的案发多来自专项核查与举报。</p>
+<p><strong>结果</strong>：陈某获刑十一年五个月、罚金 26 万元；106 名员工的提前退休待遇被追缴，「花钱买的退休」一岁一岁还回去。中介链条的每一环——造档案的、收好处的、买待遇的——都被钉进了判决书。</p>
+<hr>
+<p>以上案例对应正文的三条主线：档案提前查（1.3 的三个月准备期）、材料必须真实（避坑「代办退休」）、认证年年做（30 秒速查）。退休是权益兑现的时刻——兑现的前提，是此前几十年每一次记录都经得起核对。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

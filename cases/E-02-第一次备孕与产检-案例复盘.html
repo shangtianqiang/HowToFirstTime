@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>E-02 第一次备孕与产检 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">E-02 第一次备孕与产检 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：药店老板娘无资质做了 22 年终止妊娠手术，一次感染要了人命，获刑 11 年</a><a href="#sec-1">案例 2：「健康咨询公司」安排未成年女孩连日打促排卵针取卵，做代孕生意，老板获刑 2 年、罚金 50 万</a><a href="#sec-2">案例 3：离职员工伪造代孕协议和体检报告，两年骗了两位「求子」妈妈 40 多万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的非法行医类犯罪典型案例和媒体报道的法院判决；教训部分对应 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-02-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%A4%87%E5%AD%95%E4%B8%8E%E4%BA%A7%E6%A3%80.html">E-02 第一次备孕与产检</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：药店老板娘无资质做了 22 年终止妊娠手术，一次感染要了人命，获刑 11 年</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/421692.html">最高人民法院发布非法行医类犯罪典型案例：宋某兰非法进行节育手术案（2023-12-27）</a></li>
+</ul>
+<p><strong>经过</strong>：宋某兰，女，1968 年出生，在四川省乐至县经营一家药店，未取得医生执业资格。1997 年至 2019 年间，她在药店内先后为 10 人进行终止妊娠手术或摘取宫内节育器。2019 年 2 月 12 日、3 月 21 日，她两次为被害人熊某君进行终止妊娠手术；3 月 23 日熊某君死亡，死因符合脓毒败血症。法院以非法进行节育手术罪判处宋某兰有期徒刑十一年，并处罚金人民币一万元。</p>
+<p><strong>哪一步走错</strong>：熊某君把终止妊娠这种有创医疗操作交给了一个卖药的、没有任何执业资格的人，做了两次；这家「药店手术室」连基本的无菌条件都没有，术后感染酿成脓毒败血症。而正文写得很清楚：怀孕相关的任何操作都去正规医院，危险信号（出血、剧烈腹痛、严重呕吐）立即就医——去错了地方，连「立即就医」的机会都晚了。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第一条就是「孕前检查：计划怀孕前 3–6 个月做，社区可申请免费孕前优生检查」，意外怀孕需要终止妊娠的，去有资质的医院妇产科，费用和安全都有保障；产检按医生安排走 NT、唐筛、大排畸这些正规节点。判断对方有没有资质，看《医疗机构执业许可证》和医生的执业证书，挂在家里墙上的一张「祖传」招牌不算。</p>
+<p><strong>结果</strong>：宋某兰获刑 11 年；熊某君 3 月 21 日做完第二次手术，3 月 23 日死亡——从躺上药店的手术台到失去生命只有两天。这类「便宜、方便、熟人介绍」的无证操作，赌上的是命。</p>
+<h2 id="sec-1">案例 2：「健康咨询公司」安排未成年女孩连日打促排卵针取卵，做代孕生意，老板获刑 2 年、罚金 50 万</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/421692.html">最高人民法院发布非法行医类犯罪典型案例：吴某荣非法行医案（2023-12-27）</a></li>
+</ul>
+<p><strong>经过</strong>：吴某荣，女，1988 年出生，中专文化，在广东省广州市一家未经工商登记、也非医疗机构的健康咨询有限公司工作，长期从事非法取卵、买卖卵子、「代孕」等违法业务。她安排未核实年龄身份的未成年被害人「连续多日施打促排卵针」并进行取卵手术，支付报酬 1.7 万元；被害人因重度卵巢过度刺激综合征就医，损伤程度属轻伤二级。法院以非法行医罪判处吴某荣有期徒刑二年，并处罚金人民币五十万元。</p>
+<p><strong>哪一步走错</strong>：把「代孕」「卖卵」当成一条来钱的路，或者当成求子无门的「最后手段」。促排卵、取卵是正经医疗行为，需要严格的适应症评估和监护；黑中介不打这些招呼，连未成年人都照取不误——卵巢过度刺激综合征重度发作就是下场。同时，商业代孕在我国明令禁止，找代孕中介本身就是往违法的交易里送钱。</p>
+<p><strong>正确做法</strong>：正文避坑提醒写明「轻信『包生男孩』：违法且不靠谱」，代孕与卖卵属于同一类违法交易。备孕走正文主线：孕前 3–6 个月夫妻同查、社区免费孕前优生检查、确认怀孕后尽早建档；确实多年不孕需要辅助生殖的，去有资质的正规医院生殖医学科，国家批准开展人类辅助生殖技术的机构名单在卫健委官网可查。</p>
+<p><strong>结果</strong>：吴某荣获刑 2 年、罚金 50 万元；未成年女孩留下轻伤二级的身体代价，1.7 万元「报酬」买不回来。求子心切的家庭在这条灰色链路上，既可能被追究法律责任，也可能像本案被害人一样先伤了身体。</p>
+<h2 id="sec-2">案例 3：离职员工伪造代孕协议和体检报告，两年骗了两位「求子」妈妈 40 多万元</h2>
+<ul>
+<li>来源：<a href="https://news.sina.cn/gn/2016-06-10/detail-ifxszfak3518772.d.html">中国青年报报道：上海一代孕公司离职员工伪造代孕协议诈骗四十多万，获刑三年半（2016-06-10）</a></li>
+</ul>
+<p><strong>经过</strong>：杨颖（化名）2008 年底进入上海一家主营投资咨询、代孕服务等业务的「诚丰公司」，负责代孕妈妈的日常生活和客户联系，因业务需要掌握了两名客户的个人信息；2011 年 7 月，她因与公司法定代表人有矛盾辞职，随后把诈骗之手伸向这两位「金主」。张女士 2010 年与诚丰公司签订代孕委托书、2011 年 5 月已支付公司方 9 万余元完成取卵；同年 10 月，已辞职的杨颖电话约她签代孕协议，以中介费、移植费等名义骗取 4 万余元，一个月后又谎称胚胎已植入并受孕成功，再以检查费、代孕妈妈补偿金等名义骗取 17 万余元——为博取信任，她伪造了《代孕协议书》、体检报告、志愿者个人基本信息表。陈女士 2011 年 6 月与公司签订代孕协议，2012 年 1 月接到杨颖电话称「胎儿质量不好不能要了」，此前已支付植入费、中介费等 20 多万元；杨颖随后又称还有一个胚胎存活并与之快递签订协议，再谎称代孕妈妈怀孕成功、要求每月付费，2013 年又称意外胎死腹中。陈女士赶到所谓待产医院，医院称根本没有这样的孕妇——两年间她已支付约 25 万元。上海市杨浦区人民法院认定杨颖冒用公司名义签订合同、骗取财物后逃匿，数额巨大，构成合同诈骗罪，判处有期徒刑三年六个月、罚金一万元，责令退赔全部违法所得。</p>
+<p><strong>哪一步走错</strong>：两位求子妈妈病急乱投医，把几十万元交给了「熟人介绍的代孕公司」，全程没有核实自己签的协议、看到的体检报告出自谁手——连对方是否还是那家公司的员工都没确认。代孕协议在我国本就无效，钱交出去没有任何合法保障，骗子看中的正是这份「不敢声张」。</p>
+<p><strong>正确做法</strong>：正文反复强调走正规路径：备孕检查去社区和妇幼保健院，产检按医院安排，遇到问题先问医生。凡是声称「包成功」「包生男孩」「海外代孕绿色通道」的中介，先问一句资质凭证——医疗机构执业许可证、辅助生殖技术批准证书，拿不出来就转身走人。签约前把公司主体核实清楚（工商登记、办公地址、经办人在职证明），大额付款走对公账户并留凭证。</p>
+<p><strong>结果</strong>：杨颖获刑 3 年 6 个月、罚金 1 万元，违法所得责令退赔；两位妈妈合共 40 多万元和两三年的等待，换来的只是一纸刑事判决书上的「被害人」三个字。代孕合同无效，这笔钱能不能全追回来，全看骗子还剩多少可执行财产。</p>
+<hr>
+<p>以上案例对应正文的两条底线：备孕和孕期的每一步医疗操作——查体、建档、保胎、终止妊娠——只交给有资质的医院和医生，社区免费的孕前优生检查就够起步；「包生男孩」「代孕包成功」这类承诺既违法又必然伴随骗局，绕开它们就是绕开了本案里 11 年刑期、50 万罚金和 40 多万损失背后的全部陷阱。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

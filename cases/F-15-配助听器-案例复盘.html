@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-15 第一次配助听器 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-15 第一次配助听器 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：医院里被「医生」推荐，58600 元买了一对网上卖 22000 元的助听器</a><a href="#sec-1">案例 2：白大褂进医院设点、谎称「丹麦进口」，新华社揭助听器乱象</a><a href="#sec-2">案例 3：黄牛改报告教「装聋」，30 多人办出假残疾证冒领补贴近 70 万，主犯获刑十一年半</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道、新华社调查和央视报道；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-15-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%85%8D%E5%8A%A9%E5%90%AC%E5%99%A8.html">F-15 第一次配助听器</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：医院里被「医生」推荐，58600 元买了一对网上卖 22000 元的助听器</h2>
+<ul>
+<li>来源：<a href="https://mdaily.hangzhou.com.cn/mrsb/2026/04/11/article_detail_3_20260411A123.html">每日商报转人民法治网：助听器高价卖给八旬老人，法院认定价格欺诈（2026-04-11）</a></li>
+</ul>
+<p><strong>经过</strong>：88 岁的王大爷因听力问题到某公立医院检查，在「医生」推荐下花 58600 元购买了一对助听器。家人事后发现：这对助听器网购价仅 22000 元，实际卖方是一家科技公司而非医院。家人起诉要求退货退款并三倍赔偿。法院认定：科技公司销售人员隐瞒了助听器的市场公允价格信息，利用在医疗场所销售获得的信任优势，以及老人信息获取和判断能力较弱的情形，以明显高价达成交易，侵害了公平交易权和知情权，构成「经营者隐瞒真实情况，诱使消费者作出错误意思表示」的欺诈——判决科技公司退还全部货款并支付三倍赔偿，王大爷退还助听器；医院因证据不足以证明提供了场所便利，不构成共同侵权，法院同时建议医疗机构建立更严格的院内商业活动管理制度。</p>
+<p><strong>哪一步走错</strong>：把「医院里的白大褂」当成机构背书——正文 1.3「两条渠道：医院耳鼻喉科（先排除疾病）→助听器专业验配中心（选配调试）」里，两步是分开的：医院只出听力报告，选配在验配中心；任何在诊区里推销机器的「白大褂」，先问一句「您是哪个公司的」。正文 1.3「同一品牌多店比价：机器同价，调试服务和保修年限可谈」的对价信息，王大爷一家事后才知道。</p>
+<p><strong>正确做法</strong>：先在医院完成纯音测听拿报告（正文 2.1），拿着报告离开诊区，到有资质验配师和售后网点的验配中心选配（正文 1.3 的第二步）；同一型号先查公开渠道价、多店比价再谈调试和保修；给长辈陪同选购的，把「什么场合听不清」清单带上的同时，也把比价的功课做上——正文分人群的第一条说的就是陪同。</p>
+<p><strong>结果</strong>：退还全款＋三倍赔偿。58600 元与 22000 元之间的差价，卖的是「医院的信任」——法院的判决把这份信任还给了制度，而不是推销员。</p>
+<h2 id="sec-1">案例 2：白大褂进医院设点、谎称「丹麦进口」，新华社揭助听器乱象</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2022/0317/c1008-32377671.html">人民网转新华社：助听器市场乱象调查：谁家回扣多就卖谁家的（2022-03-17）</a></li>
+</ul>
+<p><strong>经过</strong>：新华社 2022 年的调查揭示助听器市场三重乱象。其一，虚假宣传：电商平台销量靠前的多款「助听器」宣称「AI 智能降噪」「12 通道数字芯片降噪」等黑科技，专家指出「一些所谓黑科技助听器，本质就是个喇叭，只能线性放大声音」。其二，价格虚高与身份造假：青岛某商贸公司销售人员身穿白大褂在一家大型医院设立销售点，谎称产品为「丹麦进口」且功能先进，高价销售国产助听器；宁波鄞州区市监局也检查出助听器价格虚高问题。其三，验配缺位：多家网店宣称「无需验配、即买即戴」，但记者在国家药监局官网查到该产品注册证的「适用范围」明确写着「经验配，供气导性听力损失患者补偿听力用」。天津市第一中心医院耳鼻喉科主任提醒：未经专业验配不仅无法实现助听效果，还可能因设备把「噪声放大」，对使用者残余听力造成不可逆损伤甚至致聋。</p>
+<p><strong>哪一步走错</strong>：把「即买即戴」当成省事——正文 0.30 秒速查第一条「先测听再选配：直接买机器戴可能不合适甚至加重问题」就是这整篇调查的结论。助听器是二类医疗器械：注册证上写着「经验配」的产品，跳过验配直接戴，轻则听不清，重则把残余听力放大到不可逆损伤——白大褂和「丹麦进口」的招牌，都不能替代一张听力图。</p>
+<p><strong>正确做法</strong>：按正文 1.1 先排查耵聍堵塞、中耳炎等可逆原因，再到医院耳鼻喉科拿听力报告（正文 2.1「耳镜检查、纯音测听、言语测听」）；选验配中心时查产品注册证和「经验配」要求（药监局官网可查，正文 2.2「问什么：保修几年、免费调试次数、电池或充电方案、退换规则」）；网购页面上写「无需验配」的，直接排除。</p>
+<p><strong>结果</strong>：调查推动社会关注验配缺位问题；2500 万中老年听力障碍人口的「刚需」市场，仍在等更严的监管——个体能做的，是攥住那张听力图。</p>
+<h2 id="sec-2">案例 3：黄牛改报告教「装聋」，30 多人办出假残疾证冒领补贴近 70 万，主犯获刑十一年半</h2>
+<ul>
+<li>来源：<a href="https://c.m.163.com/news/a/LB85B6UU0556PMHT.html">网易转央视《法治在线》：黄牛批量代办假残疾证案（2026-08 报道，2026-04 判决）</a></li>
+</ul>
+<p><strong>经过</strong>：案件线索源于上海市残联工作人员在复核残疾人证申请鉴定材料时的发现——宝山区听力残疾人数量增长异常，多名申请人的听力检测报告数据雷同， 曲线值几乎一模一样，只是名字换了。警方随即锁定了专门「包办」残疾人证的「黄牛」张某和段某。在上海，申领残疾人证分两步：先向社区事务受理中心提交三甲医院的就诊记录、检查报告等材料，审核通过后再到残联指定医疗机构做残疾评定——两人就是在这两个环节「动了手脚」：初审环节，拿一份真实听力检测报告，由修图人把姓名、身份证号改成申请人的，把检测报告移花接木成申请人的就医材料骗过审核；评定环节，向申请人传授作弊手段——医生说听到声音就举手，「黄牛」教的是「等耳机声音响到耳朵实在受不了，再举手」，伪造测评结果。此外还衍生出「证件挂靠」服务，把骗领的残疾人证挂靠到用工企业、持证者无需真实上班即可获得福利，代办费水涨船高到每人 5 万元。经查，两人通过伪造病史病历、检测作弊等手段，先后为 30 多名非残疾人员违规办理残疾人证，骗取国家补贴近 70 万元。2026 年 4 月，法院以诈骗罪判处张某有期徒刑十一年六个月、罚金 20 万元，段某有期徒刑八年六个月、罚金 9 万元；涉案虚假骗领的残疾人证已被注销，骗领补贴追缴工作进行中，评残定点医疗机构已加装人脸识别设备防止冒名顶替。</p>
+<p><strong>哪一步走错</strong>：申请人一端把「补贴」当成可以钻空子的福利——正文 0.30 秒速查「补贴记得查：听力残疾评定→办证→向县级残联申请」的三步流程，每一步都建立在真实测听结果之上；装聋作弊通过的那张听力图，同时也是诈骗罪的证据。对真正需要补贴的听障人士，这条案子的教训反过来读：补贴只认残联的评定流程，任何「交钱代办残疾证」的中介都在教你犯罪。</p>
+<p><strong>正确做法</strong>：听力残疾评定按正文 0.30 秒速查的路径走：医院出具真实听力报告→指定机构评定→户籍地县级残联办证→申请辅具适配补贴；不找任何代办中介，评残环节如实配合（本案后评残机构已加装人脸识别）；发现代办假证线索的向公安或残联举报——真补贴的资金池，正在被假证的每一份伪造报告稀释。</p>
+<p><strong>结果</strong>：张某获刑十一年六个月、段某八年六个月，罚金合计 29 万元；30 多本假证注销。补贴是给真听障者的桥——本案证明，桥上多一个假行人，全体行人的信任都要重修。</p>
+<hr>
+<p>以上案例对应正文的三条主线：先测听再选配、医院和验配中心两步分开走（1.3/案例一、二）、补贴只走残联评定流程（0.30 秒速查/案例三）。正文分人群「给父母选的」那几条——耳背式、充电款、场合清单——都是选配环节的事；这页三个案例说的是选配之前和之外的事：白大褂不等于医生，便宜和代办都不是捷径。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>J-03 第一次独自过年/离家 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">J-03 第一次独自过年/离家 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：离职文件写「加班费结清」，快递员照样拿回 24404.89 元</a><a href="#sec-1">案例 2：租客自装热水器中毒身亡，家属索赔 60 万全部被驳回</a><a href="#sec-2">案例 3：组织刷单一年赚佣金 13 万、个人只拿 2000 元，照样获刑</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布案例和法院判决报道；教训部分对应 <a href="../book/10-%E4%BA%BA%E7%94%9F%E8%8A%82%E7%82%B9/J-03-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%8B%AC%E8%87%AA%E8%BF%87%E5%B9%B4%E7%A6%BB%E5%AE%B6.html">J-03 第一次独自过年/离家</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：离职文件写「加班费结清」，快递员照样拿回 24404.89 元</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/319151.html">最高人民法院：劳动人事争议典型案例（第二批）之肖某快递员案（2021-08-26 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：肖某 2017 年经劳务派遣至某快递公司做配送员——春节等节假日正是快递高峰。他提交的加盖用人单位公章的工资表显示存在双休日及法定节假日加班，但只拿到 46.15 元至 115.40 元不等的「补助」。2019 年 11 月离职时，交接表「员工确认」栏写明「工资、加班费、经济补偿结清」；肖某称签字非真实意思、是被迫签署，起诉请求两公司支付加班费 82261 元。一审驳回其诉讼请求；二审改判：交接表中离职原因与「确认结清」内容相互矛盾，两公司又无法提供已足额支付加班费的证据，「结清」不能认定为真实意思表示——判某科技公司与某快递公司连带支付加班费 24404.89 元。</p>
+<p><strong>哪一步走错</strong>：公司一端把「补助」当成加班费、把「离职签字」当成免责符；对春节留守加班的劳动者，正文 Q5「法定节假日加班应支付不低于 300% 工资，休息日加班可安排补休或 200%」是法定标准——按 300% 算，几天的春节班次就不是几十元的「补助」能打发的。签字那一步别怕：正文 Q5 的口径加上本案的裁判规则说明，「被迫签的结清确认」在证据面前站不住。</p>
+<p><strong>正确做法</strong>：春节加班前确认排班性质（法定节假日还是休息日），保留排班表、打卡记录、工资条（正文 G-10 的证据逻辑）；被要求签「加班费已结清」等文件的，先逐字看清、拿不准就写明保留意见；离职后主张加班费的，加班事实的举证责任在用人单位一方（同批案例的裁判要点）。</p>
+<p><strong>结果</strong>：二审连带支付 24404.89 元。春节留在岗位上的人，多拿的不是人情，是《劳动法》第四十四条写明的三倍工资。</p>
+<h2 id="sec-1">案例 2：租客自装热水器中毒身亡，家属索赔 60 万全部被驳回</h2>
+<ul>
+<li>来源：<a href="https://glxffy.gxcourt.gov.cn/article/detail/2024/08/id/8077284.shtml">广西法院网转南宁江南区法院：农某家属诉葛某案评析（2024-08）</a></li>
+</ul>
+<p><strong>经过</strong>：2015 年起，农某及家人租住葛某自建房一楼，月租 700 元、无书面合同；热水器由承租人自行装在卫生间内，未告知房东。2022 年，农某在卫生间内因一氧化碳中毒身亡，家属起诉房东索赔 606398 元。南宁江南区法院驳回全部诉讼请求：热水器机身明确标注「严禁安装在浴室及空气不流通的地方」，卫生间外已预留安装位置，租客违规安装应自担风险；房东无过错，死亡属意外事件。判决生效。对照看同类的另案结论：热水器由出租方提供、装在不通风位置的，法院多判房东承担主要或部分责任——区别就在设备是谁装的、隐患是谁埋的。</p>
+<p><strong>哪一步走错</strong>：正文避坑「忽视取暖安全：电暖器、燃气热水器一氧化碳风险」在这案里有了具体形态——把烟道式热水器装进密闭卫生间。独自在外过节的人冬季洗澡洗得多、门窗关得紧，正是一氧化碳事故的高发场景；正文 1.1「检查门锁、燃气、暖气」的第一晚检查，查的就是这个。</p>
+<p><strong>正确做法</strong>：入住当天按正文 1.1 检查燃气热水器的安装位置和排烟管道，烟道式热水器装在浴室里的，第一时间要求房东整改或更换（正文 5「燃气泄漏：关阀、开窗、室外打电话」是应急，前提是平时识别隐患）；自己加装电暖器、热水器的，先查说明书禁止条款——「自担风险」不是一句口号，是判决书里的驳回理由。</p>
+<p><strong>结果</strong>：60.6 万元索赔全部驳回，双方未上诉。同一类悲剧，设备来源不同、责任完全不同：房东装的，房东担责；自己装的，自己担责。</p>
+<h2 id="sec-2">案例 3：组织刷单一年赚佣金 13 万、个人只拿 2000 元，照样获刑</h2>
+<ul>
+<li>来源：<a href="https://ycsfy.hncourt.gov.cn/public/detail.php?id=3251">永城法院：男子组织网络&quot;刷单&quot;被判刑（2024-12-20）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年 10 月至 2023 年 10 月，黄某某承接淘宝、拼多多部分网店的刷单需求，通过微信把任务转给杨某某（另案处理），由杨某某组织「刷手」虚假购物、虚假评价，之后收取店主返还的本金和佣金。黄某某伙同他人共获得佣金 13 万余元，个人获利仅 2000 余元，案发后退缴至公安机关。永城法院以虚假广告罪判处有期徒刑八个月、缓刑一年，并处罚金 2000 元；因坦白、认罪认罚、退缴违法所得、初犯宣告缓刑。判决已生效。</p>
+<p><strong>哪一步走错</strong>：把「春节找点兼职」的需求接到了刷单这根线上——正文避坑「轻信『春节兼职』：刷单诈骗」说的是被骗的一端，这案展示的是另一端：哪怕你是「组织者」不是受害者，刷单产业链上的每个环节都够一条罪名。正文 Q9「遇到诈骗怎么办」管受害者；对想找兼职的人，正文分人群的加班费路径（300% 工资）才是合法的春节收入。</p>
+<p><strong>正确做法</strong>：找春节兼职认准正规渠道：企业直招、正规人力资源机构、社区组织的节日临时岗位（正文 1.3 社交安排里可顺带打听）；「刷单」「点赞返佣」「打字员」字样的兼职一律拉黑——招募者要的可能不是你的劳动，是你的垫付资金（I-01 的刷单返利套路拆解）。</p>
+<p><strong>结果</strong>：黄某某获刑八个月、缓刑一年、罚金 2000 元，2000 元「利润」全部退缴。个人只拿了 2000 元也要坐上被告席——春节想多赚一点，路只有写进《劳动法》的那一条。</p>
+<hr>
+<p>以上案例对应正文的三条主线：留守加班记住 300% 并留证据（Q5）、取暖安全先查热水器安装位置（避坑/1.1）、兼职只走正规渠道（避坑「春节兼职」）。独自过年的底线三件套——报平安、查燃气、不接陌生兼职——正文 30 秒速查已经排好了。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

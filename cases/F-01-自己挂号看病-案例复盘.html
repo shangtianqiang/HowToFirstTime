@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-01 第一次自己挂号看病 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-01 第一次自己挂号看病 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：脚本 3 秒抢光专家号加价倒卖，两人因非法获取计算机信息系统数据罪获刑</a><a href="#sec-1">案例 2：医托在肿瘤医院门口扮演&amp;quot;病友&amp;quot;，50 余名患者被骗 52 万余元，主犯获刑十年六个月</a><a href="#sec-2">案例 3：花 500 元找黄牛&amp;quot;代挂号&amp;quot;，法院认定违背公序良俗、驳回黄牛全部诉请</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院典型案例、检察机关通报和权威媒体报道；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%87%AA%E5%B7%B1%E6%8C%82%E5%8F%B7%E7%9C%8B%E7%97%85.html">F-01 第一次自己挂号看病</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：脚本 3 秒抢光专家号加价倒卖，两人因非法获取计算机信息系统数据罪获刑</h2>
+<ul>
+<li>来源：<a href="https://m.dzplus.dzng.com/share/general/0/NEWS3824792TGKZORPYPBXEA">大众报业·大众新闻：专家号&quot;秒空&quot;却总有患者退号？两人批量抢号牟利17万元获刑（2026-11-17）</a></li>
+</ul>
+<p><strong>经过</strong>：上海某三甲医院每天给每位医生放 25 个专家号，号源经常&quot;秒空&quot;，又频繁出现退号。2025 年 1 月至 2026 年 3 月，17 个虚拟账号累计预约该院专家号超 3000 次，实际就诊仅 950 多次。2026 年 3 月 27 日医院报案，警方当日立案。查实：曾做医疗健康管理工作的&quot;线下黄牛&quot;郑某某，伙同前同事李某某，由李某某开发名为&quot;帅帅&quot;的自动抢号脚本，用物联网卡虚拟手机号冒用他人账号注册、绕过实名认证，配合抓包软件、接码平台监测号源批量抢号；抢到后截图预约页面，以每个 248 元至 898 元卖给就诊人、200 元卖给同行，两人合计非法获利 17 万余元（郑 15.5 万余元、李 1.5 万余元）。2026 年 9 月 4 日闵行区检察院提起公诉，法院判决郑某某有期徒刑四年、李某某有期徒刑一年，均并处罚金。</p>
+<p><strong>哪一步走错</strong>：以为&quot;抢号软件&quot;只是技术工具，倒卖号源只是&quot;信息差生意&quot;。但挂号平台实行实名制，冒用他人身份批量注册、爬取平台数据，直接触犯非法获取计算机信息系统数据罪；抢走的每一个号，都是正文说的&quot;号满了&quot;时普通患者排不到的号源。</p>
+<p><strong>正确做法</strong>：这是正文避坑提醒「轻信&quot;专家号&quot;黄牛：正规渠道挂号，别买号」的刑事版本。挂号走医院公众号、App、自助机、人工窗口——正文第 1.1 节列明的这些渠道全部免费；二级以上医院必须保留现场号源和人工窗口，号满了按正文 2.1 节问现场号或加号，而不是花几百元买黄牛的号。</p>
+<p><strong>结果</strong>：郑某某获刑四年、李某某获刑一年并处罚金，17 万余元违法所得依法处理；本可免费挂的号，他们用四年自由做了对价。</p>
+<h2 id="sec-1">案例 2：医托在肿瘤医院门口扮演&quot;病友&quot;，50 余名患者被骗 52 万余元，主犯获刑十年六个月</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/482861.html">最高人民法院：依法惩治涉民生领域诈骗犯罪典型案例之胡某等诈骗案（2025-12-01）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年至 2023 年，胡某在北京经营&quot;善某&quot;诊所、&quot;强某堂&quot;诊所，伙同胡某平、胡某坤、曹某娇，雇用郭某良、汤某秀等人在中国医学科学院肿瘤医院院内及周边当&quot;医托&quot;——谎称自己身患癌症、经该诊所治疗好转，把从外地赴京求医的重症患者引到诊所。胡某等人再假冒医生或医生助理，通过微信以&quot;复诊&quot;&quot;跟踪治疗&quot;名义，诱骗患者购买昂贵但无效的抗癌中药，共骗取 50 余名被害人医药费 52 万余元。2024 年 12 月 25 日，北京市朝阳区人民法院以诈骗罪判处六名被告人有期徒刑十年六个月至一年不等，胡某因有同类诈骗前科被从重，判决已生效。</p>
+<p><strong>哪一步走错</strong>：患者在最脆弱的时刻相信了&quot;病友&quot;的现身说法——同是癌症患者、吃了这个药好了。这正是医托的话术核心：不是推销员，是&quot;过来人&quot;。人满为患的大医院门口主动搭讪、推荐&quot;更便宜更有效&quot;诊所的，几乎都是医托。</p>
+<p><strong>正确做法</strong>：正文 1.3 节选科明确：不确定挂哪个科就问导诊台，医院内的分诊指引才是官方指引；正文避坑提醒「轻信&quot;专家号&quot;黄牛」同样覆盖院外搭讪者——凡是把你从正规医院往某家诊所、某个&quot;专家&quot;那里引的，一律不听。看病只认挂号系统里的科室和医生，不认&quot;偶遇&quot;的热心人。</p>
+<p><strong>结果</strong>：六人全部以诈骗罪获刑，最高十年六个月；52 万余元&quot;药费&quot;对应的，是 50 多个本已重病的家庭。</p>
+<h2 id="sec-2">案例 3：花 500 元找黄牛&quot;代挂号&quot;，法院认定违背公序良俗、驳回黄牛全部诉请</h2>
+<ul>
+<li>来源：<a href="https://feng.ifeng.com/c/8y0B2MIQ59J">凤凰网资讯·江苏南通崇川法院：患者家属花500元找黄牛代挂专家号，黄牛起诉索要报酬被驳回（2026-11-12）</a></li>
+</ul>
+<p><strong>经过</strong>：患者何某的家属通过二手平台找到黄牛陈某，花 500 元购买&quot;代挂上海某医院专家号&quot;服务，陈某承诺&quot;保障顺利就诊&quot;。就诊当天陈某虽陪同前往，但何某全程自己排队、挂号、缴费，靠自行加号完成看诊。家属以&quot;未收到货&quot;为由申请退款，平台认定陈某属&quot;出售禁限售商品&quot;、支持退款；陈某不服，起诉患者家属索要 500 元报酬。崇川法院查明无证据证明陈某提前完成预约或提供实质代办服务，认定&quot;代办挂号服务&quot;并非合法合规的陪诊服务，该交易严重违背公序良俗，依《民法典》属无效民事法律行为，判决驳回陈某全部诉讼请求。</p>
+<p><strong>哪一步走错</strong>：把&quot;找黄牛挂号&quot;当成一个正常的网购交易——买不到就退货。但法院明确了：黄牛代挂号不是合法服务，合同自始无效，钱款纠纷不受保护；患者这边买号同样违反正文实名挂号的要求（非急诊须本人有效身份证件实名挂号）。</p>
+<p><strong>正确做法</strong>：挂号渠道正文第 1.1 节写得很全：医院公众号或 App、电话、自助机、人工窗口；专家号挂不上，先问现场号和加号，或按 30 秒速查里的思路先挂同科室其他医生。需要人帮忙陪诊的，找正文认可的正规陪诊、就医引导服务，而不是二手平台上的&quot;代挂号&quot;。</p>
+<p><strong>结果</strong>：黄牛 500 元分文未得还被法院定性为违背公序良俗；患者一家也差点白花钱——这场交易里没有任何赢家，只有本可以免费挂上的号。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

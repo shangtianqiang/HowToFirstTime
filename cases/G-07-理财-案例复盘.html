@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-07 第一次理财 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-07 第一次理财 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：170 万买了理财经理的「飞单」，亏 166 万，银行和员工怎么分责</a><a href="#sec-1">案例 2：承诺保本付息、高额回报的「团贷网」，实控人获刑 20 年，未偿还金额 348.2 亿</a><a href="#sec-2">案例 3：稳健型客户被推荐高风险基金亏 57 万，法院判银行全额赔偿</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和官方发布案例；教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-07-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%90%86%E8%B4%A2.html">G-07 第一次理财</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：170 万买了理财经理的「飞单」，亏 166 万，银行和员工怎么分责</h2>
+<ul>
+<li>来源：<a href="https://www.shobserver.cn/wx/detail.do?id=1151196">上观新闻（综合央视财经、南方都市报）：170万买理财产品，亏超166万！法院一审判银行赔10%，二审改判银行免责（2026-07-27）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年，在天津银行上海闸北支行委托理财长达十余年的老客户吴某，在理财经理叶某的推荐下，购买了 170 万元的「飞单」产品——海银财富发行的非银行理财产品，并非银行自营或代销的产品。海银财富「爆雷」后，吴某净亏损超过 166 万元，随后把叶某和天津银行一起告上法庭。一审判决支行存在管理过错，判令天津银行上海闸北支行承担投资者实际损失 10%（166227.40 元）的赔偿责任，违规销售飞单的理财经理叶某承担 15%（249341.10 元）；二审撤销银行的全部赔付责任，维持叶某赔偿 15% 的判决。二审法院的理由是：吴某购买理财产品（包括代销产品）达数百款，对购买渠道和流程应当十分清楚，但购买本案产品时经历了下载 App、注册、线上签约、柜台转账等诸多不同于以往的操作步骤，理应注意到该产品并非银行自营或代销产品——即便支行存在监管过错，也难言与吴某的财产损失构成法律上的因果关系。</p>
+<p><strong>哪一步走错</strong>：把「理财经理推荐」当成银行信用背书。正文 2.1「看什么：平台是否有金融牌照」和 1.3「不用来路不明的 App、微信群、直播间链接」写的正是这道防线：产品主体、合同文本、资金流向都要回到银行自己的系统里核验；任何「线下签约＋柜台转账到第三方」的组合都是飞单的典型路径。</p>
+<p><strong>正确做法</strong>：在银行买理财，产品要在银行 App 内可查、合同是银行盖章文本、资金进入银行托管账户（正文 2.2「看清起购金额、期限、赎回规则、费用」）；被引导去第三方平台签约的，当场终止。买完发现被骗的，按正文 Q9「看销售是否履行适当性义务、是否虚假宣传，保留宣传材料和合同，向监管投诉或起诉」——本案吴某拿到 15% 赔偿的依据正是销售者的违规责任。</p>
+<p><strong>结果</strong>：叶某赔偿 15%（249341.10 元），银行免责，其余损失由吴某自担——「熟人理财经理」四个字，抵不过一个陌生 App 的签约链接。</p>
+<h2 id="sec-1">案例 2：承诺保本付息、高额回报的「团贷网」，实控人获刑 20 年，未偿还金额 348.2 亿</h2>
+<ul>
+<li>来源：<a href="https://www.shanwei.gov.cn/swjrj/hudong/jrzs/ffcs/content/post_882541.html">汕尾市金融工作局转央视新闻：团贷网非法集资案一审宣判（2022-12-26）</a></li>
+</ul>
+<p><strong>经过</strong>：法院审理查明，2012 年 6 月至 2019 年 3 月间，派生集团未经许可，违规运营「团贷网」平台，以发布融资项目、「安盈宝」理财项目、私募基金类理财产品等形式，承诺保本付息、高额回报，向社会公众非法吸收巨额资金，未偿还金额 348.2 亿元。其间，派生集团发布虚假融资项目，非法吸存资金 325.6 亿元，主要用于违法操纵股票交易、个人消费及挥霍。2022 年 12 月 22 日，东莞市中级人民法院一审公开宣判：派生集团因集资诈骗罪、非法吸收公众存款罪、操纵证券市场罪数罪并罚，被判处罚金 16.1 亿元；原董事长唐军被判处有期徒刑二十年，并处罚金 5150 万元；原总经理张林被判处有期徒刑二十年，并处罚金 4100 万元；其他 44 人被判处有期徒刑一年六个月至十五年，并处罚金。</p>
+<p><strong>哪一步走错</strong>：出借人一端错在把「高收益」当成了收入来源——平台承诺的是「保本付息、高额回报」，正文 Q5「存款和国债低，债券基金中等，股票基金波动大。承诺保本高息的都是骗局」在这里具象成 348.2 亿元的未偿还金额。正文避坑「保本高息：不存在，十有八九是诈骗」「内部渠道：正规产品不需要『内部』」的两条识别信号，平台全占。</p>
+<p><strong>正确做法</strong>：第一次理财从正文 2.2 的低风险产品起步——存款（受存款保险同一银行 50 万元以内全额保障）、国债、货币基金；遇到「高息」先对照 Q6 的信号清单（保本高息、老师带单、拉人头返利、转账到个人账户）。平台爆雷后按正文 5「报警，保留转账和聊天记录，向金融监管投诉」——本案判决写明，法院考虑了唐军、张林等人配合办案机关追赃挽损等情节，但 348.2 亿元的未偿还金额提醒每个投资人：刑事判决能定罪，损失却未必追得回。</p>
+<p><strong>结果</strong>：唐军、张林各获刑二十年，另有 44 人被判处有期徒刑一年六个月至十五年；未偿还金额 348.2 亿元。收益率上多拿的每一个点，都在爆雷时连本带利吐回去。</p>
+<h2 id="sec-2">案例 3：稳健型客户被推荐高风险基金亏 57 万，法院判银行全额赔偿</h2>
+<ul>
+<li>来源：<a href="https://www.jiemian.com/article/3435263.html">界面新闻转中国基金报：代销银行被判全赔外加利息！销售机构做错了啥？（2019-08）</a></li>
+</ul>
+<p><strong>经过</strong>：2015 年 6 月 2 日，北京的王翔在建行恩济支行理财经理主动推介下，花 96.6 万元购买了一只中证军工指数型股票基金；2016 年初要求赎回时才发现亏损 30 余万元、且是第三方高风险产品，2018 年 3 月 28 日实际赎回时累计亏损 576,481.95 元。她的风险测评为稳健型——问卷明确显示不希望本金损失、对本金 10% 以内的损失会明显焦虑。法院认定银行三项过错：向稳健型客户主动推介较高风险股票基金；未出示和提供基金合同及招募说明书；无法举证王翔是充分知情下的自主购买。一审、二审均判银行全额赔偿亏损本金 576,481.95 元并支付利息，北京高院驳回建行再审申请。</p>
+<p><strong>哪一步走错</strong>：银行的错是未尽适当性义务；对普通投资者的提示是——正文 1.2「在银行或基金平台做风险测评，如实填写」的价值不在走流程，而在它是法律意义上的证据：如实填写的测评结果，是日后主张「产品风险等级与我不匹配」的基础。王翔能全额获赔，靠的就是那份写明「不能接受本金损失」的问卷。</p>
+<p><strong>正确做法</strong>：风险测评如实填写（正文 1.2）；买产品前核对产品风险等级与自己的测评等级匹配（正文 2.3「不买看不懂的产品」）；签字前索要并阅读基金合同和招募说明书——本案判决明确：通用格式文件上的签字不能免除银行对具体产品的说明义务，同理也不能替代你自己的阅读。被误导销售的按正文 5 向 12378 投诉或起诉。</p>
+<p><strong>结果</strong>：王翔获赔 576,481.95 元本金亏损加按存款利率计算的利息；此案成为「卖方机构适当性义务」的标志性判例——风险测评不是形式，是维权时最硬的证据。</p>
+<hr>
+<p>以上案例对应正文的三条主线：渠道核验（产品回到银行系统里查、不签第三方链接）、风险匹配（测评如实填、等级要对齐）、收益常识（存款国债才叫稳健，高息平台终会爆雷）。正文 30 秒速查的顺序仍然有效：先留 3–6 个月应急金，再谈收益。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

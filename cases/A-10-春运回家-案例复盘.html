@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-10 第一次春运回家 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-10 第一次春运回家 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：买软件囤 935 个账号替人「有偿抢票」，倒卖车票罪获刑 11 个月、罚金 124 万</a><a href="#sec-1">案例 2：蛇皮袋藏 9 把刀、拎一挂 3000 响鞭炮进站，春运安检口被罚</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院宣判报道和铁路警方通报；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%98%A5%E8%BF%90%E5%9B%9E%E5%AE%B6.html">A-10 第一次春运回家</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：买软件囤 935 个账号替人「有偿抢票」，倒卖车票罪获刑 11 个月、罚金 124 万</h2>
+<ul>
+<li>来源：<a href="http://legal.people.com.cn/n1/2020/0113/c42510-31545378.html">人民网法治频道转法制日报：江西男子利用抢票软件倒卖火车票获刑11个月（2020-01-13）</a></li>
+</ul>
+<p><strong>经过</strong>：2017 年 7 月起，江西人刘金福购置两台台式电脑，装上「天堂」「无底洞」抢票软件，花 2740 元买来 935 个 12306 实名注册账号，再以「星星车票工作室」的名义在微信、QQ 发布代抢火车票广告。2018 年 4 月至 2019 年 2 月，他替王树阁、孙永霞、吕波等人抢购车票 3749 张，票面数额 1327538.5 元，每张收取 50 元至 200 元佣金，非法获利 342420 元。2019 年 2 月 11 日他在井冈山市落网。2019 年 9 月南昌铁路运输法院一审判处有期徒刑 1 年 6 个月并处罚金 124 万元；2020 年 1 月 9 日南昌铁路运输中级法院二审认定构成倒卖车票罪，因如实供述、认罪悔罪从轻改判有期徒刑 11 个月，罚金 124 万元不变，非法获利 342420 元上缴国库。</p>
+<p><strong>哪一步走错</strong>：把「有偿代抢」当成跑腿生意，以为「票是真票、收的是辛苦费」就不违法。抢票软件自动破解 12306 验证码、多账户循环刷单、自动移除冲突乘客，挤占的是普通旅客的平等购票权；本案审判长明确：不具备代办铁路客票资质、为他人代办并非法加价牟利，就构成倒卖车票罪——罚金按票面价额一倍以上五倍以下法定判处，124 万元已是法定最低档。</p>
+<p><strong>正确做法</strong>：抢票只有一条合法路径，就是正文 30 秒速查写的「在哪买：12306 App 或官网，不要用第三方加速包」「抢不到：立即提交候补，勾选『接受新增列车』」。正文避坑提醒「黄牛票：实名制下『代抢』多为骗局」「加速包：多花钱不提高成功率，还可能泄露身份信息」对应的就是这类生意——买到票的付了冤枉钱，卖票的坐了牢，没买到票的依然没票。真抢不到，按正文 1.1 规划「中转、邻站上车、换乘其他交通方式」三个备选方案。</p>
+<p><strong>结果</strong>：刘金福被判处有期徒刑 11 个月，并处罚金 124 万元，非法获利 342420 元全部上缴国库；「星星车票工作室」的电脑、手机被当场查获。</p>
+<h2 id="sec-1">案例 2：蛇皮袋藏 9 把刀、拎一挂 3000 响鞭炮进站，春运安检口被罚</h2>
+<ul>
+<li>来源：<a href="http://www.chinanews.com.cn/sh/2022/02-21/9681820.shtml">中国新闻网：天津铁路警方春运返程查获危险品25365件（2022-02-21）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年 2 月 14 日 21 时 20 分，准备乘车回河北张家口老家的 60 岁赵女士在天津站南进站口过安检时，被查出携带一挂长约 2.5 米、共计 3000 响的鞭炮；2 月 17 日 9 时 40 分，39 岁的谢某在沧州西站进站口被查出编织袋里藏有 9 把刀具（网购收藏品），其中 3 把经鉴定属管制刀具。截至 2 月 20 日，天津铁路警方春运返程期间共查获各类危险品 25365 件、管制刀具 41 把、烟花爆竹 3125 响，依法处罚违法人员 27 名。</p>
+<p><strong>哪一步走错</strong>：把禁限带规定当成「多管闲事」，觉得自己带的只是年货和收藏品，不是「危险品」。鞭炮是易燃易爆品，管制刀具不看收藏动机一律禁带——安检刀刃上判的是物品属性，不是主观恶意。行李过机前没人检查自己的包，到了安检口才发现，春运队伍里折返处理既误车又误事。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查写明「不能带：易燃易爆、管制刀具、超量充电宝和酒」，出发前按 1.2「提前 1–7 天」的要求收拾行李、逐条对照《铁路旅客禁止、限制携带和托运物品目录》检查禁限带物品；真带了，按正文 2.2 安检环节的处理方式「可选择寄存、快递或放弃」，而不是硬闯或丢弃了事。</p>
+<p><strong>结果</strong>：赵女士被行政罚款 200 元，鞭炮被没收；谢某被行政拘留 5 日并处罚款 200 元。两人都没能带着这些东西上车，赶路的行程还要重新安排。</p>
+<hr>
+<p>以上案例对应正文的两条底线：抢票只走 12306 官方渠道，候补加备选方案比任何「代抢」都可靠；行李在出门前过一遍禁限带目录，别让一挂鞭炮、一把收藏刀把回家路变成拘留所。春运的变量多，正文 30 秒速查的最后一条最实在：至少提前 1 小时到站，给意外留出处理时间。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>I-04 第一次数据备份 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">I-04 第一次数据备份 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：一台勒索病毒加密 2 万多台电脑，赎金 110 元一台，「95 后」获刑六年半</a><a href="#sec-1">案例 2：手机恢复出厂设置后照样被恢复数据，一天之内 4 个账户被盗 10 万余元</a><a href="#sec-2">案例 3：买到的「新硬盘」里存着党政机关和银行的内部文件，倒查出废品出售链</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道、官方机关发布和央视调查；教训部分对应 <a href="../book/09-%E6%95%B0%E5%AD%97%E4%B8%8E%E7%BD%91%E7%BB%9C/I-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD.html">I-04 第一次数据备份</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：一台勒索病毒加密 2 万多台电脑，赎金 110 元一台，「95 后」获刑六年半</h2>
+<ul>
+<li>来源：<a href="https://www.secrss.com/articles/13464">安全内参：国内首例微信支付赎金勒索病毒案一审宣判（2019-09）</a></li>
+</ul>
+<p><strong>经过</strong>：2018 年 1 月，「95 后」罗某在东莞东坑镇的出租屋里研发出「cheat」木马病毒；11 月租用郑州某网络公司服务器，把病毒植入软件模块后在论坛发布，采用「供应链感染」方式传播。病毒加密用户电脑文件、弹出附微信收款二维码的勒索窗口，要求每台感染电脑支付 110 元赎金换解密密钥，同时通过监控键盘鼠标操作窃取淘宝、支付宝、QQ 账号密码。经司法鉴定，病毒共感染电脑主机 27939 台，记录键鼠操作 21546 条；实际收款 37 笔、非法所得 3990 元。2019 年 9 月 3 日，东莞市第三人民法院一审以破坏计算机信息系统罪判处罗某有期徒刑六年六个月——法院认定其行为「后果特别严重」，期间还触犯敲诈勒索罪、盗窃罪。</p>
+<p><strong>哪一步走错</strong>：受害者一端是正文 Q10 写明的场景：「备份能防勒索病毒吗？能，但要离线或异地备份。连接电脑的硬盘可能被加密」——27939 台被加密的电脑里，有离线备份的人当天就能恢复，没有的人只能面对 110 元赎金的弹窗。3990 元的赎金总额和 27939 台的感染规模，是「要不要做备份」这道题最贵的注脚。</p>
+<p><strong>正确做法</strong>：按正文 2.1/2.3 把 3-2-1 落地：电脑原件＋移动硬盘＋云盘，其中移动硬盘备份完即拔下、不常挂载；云盘开自动同步（正文 2.3「设置自动备份，不靠手动」）。中招后按正文 5「断网，保留样本，用离线备份恢复，报警」——不给赎金是底线，交钱也换不来可靠解密。</p>
+<p><strong>结果</strong>：罗某获刑六年六个月。一场只收到 3990 元赎金的病毒实验，代价是六年半刑期；对被感染者而言，损失的分界线不是技术，是「有没有一份离线备份」。</p>
+<h2 id="sec-1">案例 2：手机恢复出厂设置后照样被恢复数据，一天之内 4 个账户被盗 10 万余元</h2>
+<ul>
+<li>来源：<a href="http://jingji.cctv.com/2018/05/29/ARTIHnVYr8rPphRFCuR30oS7180529.shtml">央视网转新京报：二手手机泄露机主隐私，已删信息可恢复（2018-05-29）</a></li>
+</ul>
+<p><strong>经过</strong>：央视财经转新京报 2018 年调查：有消费者出售二手手机前已将手机恢复出厂设置，数据仍被技术手段恢复——手机绑定的银行卡和苹果支付被窃取，「一天之内 4 个账户的资金被用不同的方式迅速转走十万多元」。调查同时发现：删除或恢复出厂设置后，通讯录、照片、微信聊天记录仍可恢复，实体店收费约 60–80 元、网店可远程操作、成功率可达 90% 以上；有商贩按每条一毛钱、1000 条起打包出售机主电话信息；还有维修商承认出于猎艳恢复保存过女性顾客的相册。</p>
+<p><strong>哪一步走错</strong>：把「恢复出厂设置」当成「数据清零」——正文 Q9「旧硬盘能直接扔吗？不能。先彻底擦除或物理销毁，防止数据恢复」和分人群「常换设备的，旧硬盘不直接扔或卖，先彻底擦除」同样适用于手机。60–80 元的恢复费用对 10 万元的盗刷，这道防护的成本几乎可以忽略。</p>
+<p><strong>正确做法</strong>：出售旧设备前按正文口径做三件事：解除支付宝等支付软件绑定（含免密支付）、用第三方工具彻底粉碎数据或多次覆写、必要时拆解物理销毁存储芯片；换机当天改掉重要账号密码、退出登录。正文 2.4 的「加密」逻辑在这里反转使用——先让数据不可恢复，再谈流转。</p>
+<p><strong>结果</strong>：被盗刷者损失十余万元；报道推动「彻底清除再出售」成为换机常识。恢复出厂设置清掉的是「界面」，不是「数据」。</p>
+<h2 id="sec-2">案例 3：买到的「新硬盘」里存着党政机关和银行的内部文件，倒查出废品出售链</h2>
+<ul>
+<li>来源：<a href="https://www.secrss.com/articles/90277">安全内参转发国家安全部：闲置硬盘如何&quot;功成身退&quot;（2026-05-14）</a></li>
+</ul>
+<p><strong>经过</strong>：国家安全机关通报：某单位购买了一批标注为新品销售的硬盘，安全检测时发现盘内残留大量数据，涉及党政机关、高校、银行等机构的内部文件。倒查发现，另一单位的工作人员违反保密规定，仅简单清空数据就把内部使用的硬盘当废品出售，被不法商贩翻新后冒充新盘售卖——相关责任人员被依规依纪追责问责。国家安全部在文中给出的处置建议：普通硬盘先用专业工具多次擦除，或走二手平台官方上门回收、由专业人员现场全盘覆写；涉密硬盘严禁随意丢弃转卖，必须送有资质机构钻孔、粉碎或消磁。</p>
+<p><strong>哪一步走错</strong>：出售方「简单清空」四步错——普通删除只清数据索引，原始信息留在盘片和芯片里，专业工具可以轻松复原（这与案例二的手机逻辑完全一致）；购买方「低价捡漏」买来翻新盘，等于把别人删不掉的历史装进了自己的机器。正文 1.4 与避坑「旧设备直接卖：数据被恢复」讲的是个人版，这一案是国家机关版。</p>
+<p><strong>正确做法</strong>：个人处置按正文 Q9：彻底擦除（多次覆写）或物理销毁；购买存储设备走官方渠道并启用前格式化、查毒（正文 2.1）；涉及工作资料的硬盘按单位保密规定处理——「先擦除再流转」是唯一顺序，反过来就是泄密。</p>
+<p><strong>结果</strong>：涉事单位的责任人员被追责问责；残留党政机关、高校、银行内部文件的硬盘被追回处置。一块当废品卖掉的硬盘，牵出的泄露面横跨多家机构——数据的寿命比硬盘的服役期长得多。</p>
+<hr>
+<p>以上案例对应正文的三条主线：备份是防勒索的唯一主动权（Q10：离线或异地）、旧设备处置以「不可恢复」为标准（Q9）、加密不只是备份时的选项更是流转时的前提（2.4）。正文 2.5 的恢复演练别省——案例一里那 27939 台电脑中，演练过的人才知道自己的备份到底能不能用。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

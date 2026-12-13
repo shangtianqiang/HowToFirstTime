@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>E-04 第一次照顾新生儿 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">E-04 第一次照顾新生儿 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：月嫂把新生儿便血说成「假性例假」，法院认定失职，判赔 2 万、机构退费 1 万</a><a href="#sec-1">案例 2：儿童面霜检出禁用糖皮质激素，销售额 179 万余元，公司罚金 90 万、老板获刑 8 年</a><a href="#sec-2">案例 3：保姆三个月倒提摇晃、拍打婴儿 10 余次，虐待被看护人罪获刑一年四个月</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自北京法院生效判决、最高人民法院与市场监管总局联合发布的未成年人权益保护典型案例，以及媒体报道的刑事判决；教训部分对应 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%85%A7%E9%A1%BE%E6%96%B0%E7%94%9F%E5%84%BF.html">E-04 第一次照顾新生儿</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：月嫂把新生儿便血说成「假性例假」，法院认定失职，判赔 2 万、机构退费 1 万</h2>
+<ul>
+<li>来源：<a href="https://m.bjnews.com.cn/detail/1758637246168616.html">新京报报道：月嫂误判新生儿便血为「假性例假」延误就医，北京三中院认定违约判赔（2025-09-23）</a></li>
+</ul>
+<p><strong>经过</strong>：雇主赵某某年 8 月与月嫂机构签约，月嫂杨某上岗照护出生二十余天的女婴阳阳。女婴出现便血，杨某告知家属可能是「假性例假」（新生儿假性月经），未及时建议就医；8 月 23 日晚孩子急诊入院，诊断为新生儿结肠炎、肝功能损害、新生儿贫血等疾病。赵某起诉月嫂和机构，诉请退还服务费 12420 元、赔偿 90357 元。北京市第三中级人民法院生效判决认定杨某作为专业服务人员对新生儿异常负有识别和提醒就医的义务，其误判构成失职、违约：判令杨某赔偿赵某经济损失 2 万元，月嫂机构退还服务费 1 万元。</p>
+<p><strong>哪一步走错</strong>：错在月嫂把「便血」这种新生儿危险信号当成可以自己解释的小事。新生儿假性月经是阴道少量血性分泌物，大便带血完全是另一回事；正文 30 秒速查列出的危险信号是「发热、呼吸急促、拒奶、嗜睡、抽搐、皮肤发紫」，任何一项出现都要就医——便血同样属于「不认识就送医」的范畴，而不是「在家观察」的范畴。</p>
+<p><strong>正确做法</strong>：正文第 2.5 节要求每天记录喂奶次数、大小便次数、体温，就是为了能第一时间发现异常；第 5 节的应急路径写明「皮肤发紫、拒奶、嗜睡：立即就医」。雇月嫂时要写明服务内容（对应 E-01 避坑提醒「月嫂和月子中心合同：看清服务内容、退款和更换条款」），家里每个人记牢正文第 5 节的危险信号清单，谁看孩子谁都要会背——月嫂说「没事」不算数，异常送医院请儿科医生判断才算数。</p>
+<p><strong>结果</strong>：杨某赔 2 万元，机构退 1 万元，其余诉请未获支持。孩子住院治疗的病痛和风险，是这两万元换不回来的——新生儿异常症状的判断权永远在医院，不在月嫂嘴里。</p>
+<h2 id="sec-1">案例 2：儿童面霜检出禁用糖皮质激素，销售额 179 万余元，公司罚金 90 万、老板获刑 8 年</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/501751.html">最高人民法院、国家市场监督管理总局联合发布未成年人权益保护典型案例：某医药科技公司生产销售伪劣儿童护肤品案（2026-06-02）</a></li>
+</ul>
+<p><strong>经过</strong>：某医药科技有限公司及其法定代表人赵某某、副总经理王某某生产、销售的「安肤霜」等儿童护肤品中检出禁用糖皮质激素，销售金额总计 179 万余元。长期使用这类产品可致激素蓄积中毒、激素依赖性皮炎。法院以生产、销售伪劣产品罪判处该公司罚金人民币九十万元；赵某某有期徒刑八年、剥夺政治权利一年并处罚金 90 万元；王某某有期徒刑七年、剥夺政治权利一年并处罚金 90 万元。该案入选最高人民法院与市场监管总局联合发布的未成年人权益保护典型案例（人民法院报 2026-06-03 刊发解读）。</p>
+<p><strong>哪一步走错</strong>：错在企业把「见效快」当成卖点——激素确实能让湿疹「一夜消退」，代价是婴幼儿皮肤薄、吸收快，长期使用会激素蓄积中毒；家长错在轻信「纯天然」「无激素」宣传，没有查备案、看成分。</p>
+<p><strong>正确做法</strong>：正文第 1.1 节的用品清单只列必需品，避坑提醒里对应的是对婴儿用品保持克制（「婴儿用品营销」的提醒见 E-01 正文；本篇第 4 节也强调不自行用药、不挑马牙擦口腔）。给新生儿买护肤品认准「妆」字号备案，在国家药监局官网可查；成分表里有「倍他米松」「氯倍他索」等激素成分的直接排除；宝宝皮肤问题正文第 5 节写了去挂号看儿科，不自行涂「偏方药膏」。</p>
+<p><strong>结果</strong>：公司罚金 90 万元，两名责任人分别获刑 8 年、7 年并处罚金各 90 万元。179 万余元销售额对应的每一瓶问题面霜，都可能已在某个宝宝的皮肤上留下激素依赖——判刑解决不了已经涂上去的。</p>
+<h2 id="sec-2">案例 3：保姆三个月倒提摇晃、拍打婴儿 10 余次，虐待被看护人罪获刑一年四个月</h2>
+<ul>
+<li>来源：<a href="https://m.21jingji.com/article/20190918/herald/326e73bd9e6cc811feb8999c24b8afc5.html">21 财经报道：中山保姆倒提双脚摇晃虐婴被监控拍下，构成虐待被看护人罪获刑一年四个月（2019-09-18）</a></li>
+</ul>
+<p><strong>经过</strong>：65 岁保姆李某在中山市世纪新城的雇主家中，多次以倒提双脚摇晃（头朝下大力摇晃）、拍打、辱骂和强行喂食等方式虐待婴儿黄某芮（2017 年 5 月 15 日出生，案发时约 10 个月大），3 个月内虐待 10 余次，还故意关灯避开监控；强行灌食致孩子呛噎仍继续。2018 年 4 月 11 日，孩子母亲无意中通过手机查看家中监控发现虐待画面。中山市第一人民法院认定李某构成虐待被看护人罪（该市首例），判处有期徒刑一年四个月，并禁止其刑满后五年内从事护理、看护等职业。</p>
+<p><strong>哪一步走错</strong>：错在雇主把「经验丰富的熟面孔」直接当成了可托付的人：没有核实身份与健康状况、没有试用观察期，家里虽有监控却几个月没回看。孩子不会说话，被摇晃、拍打的表现只会是哭闹和异常睡眠——家长若不主动查证，永远不会知道。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查和第 5 节反复强调「嗜睡、抽搐、拒奶」这些异常要立即就医——反复被摇晃的婴儿出现异常表现时，别先归结为「这个月龄就这样」，先就医排查（用力摇晃婴儿可致摇晃婴儿综合征，造成脑损伤甚至死亡）。雇看护人参照 E-01 避坑提醒「月嫂和月子中心合同：看清服务内容、退款和更换条款」：核实资质、约定照护规范，家里装监控并每周回看，宝宝身上出现无法解释的淤青、哭闹异常，先调监控再问人。</p>
+<p><strong>结果</strong>：李某获刑 1 年 4 个月，刑满后 5 年禁止从事护理看护职业；约 10 个月大的孩子在 3 个月里被虐待 10 余次，直到母亲偶然点开监控。这起案件之后，全国对「虐待被监护、看护人罪」的适用明显增多——监控是家长唯一能自己掌握的证据链。</p>
+<hr>
+<p>以上案例对应正文的两条底线：新生儿的任何异常症状——便血、拒奶、嗜睡、反复哭闹——都按第 5 节的危险信号清单送医院判断，看护人（月嫂、保姆、老人）的「经验之谈」不能替代医生；婴儿用品从护肤品到看护服务，只走正规渠道、看清合同与资质，出现损害及时就医、固定证据，该走的诉讼路径法院已经趟平。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

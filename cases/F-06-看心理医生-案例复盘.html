@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-06 第一次看心理医生 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-06 第一次看心理医生 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：双相障碍女孩接受两次「脱敏治疗」后跳楼身亡，法院判咨询公司承担 30% 赔偿责任</a><a href="#sec-1">案例 2：短视频投广告、话术造「92% 挽回率」，「情感挽回大师」团伙 55 人以诈骗罪获刑</a><a href="#sec-2">案例 3：花 3 万元买「情感咨询」没挽回感情，法院依员工「退一半」承诺判机构返还 1.5 万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决和权威媒体调查报道；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%9C%8B%E5%BF%83%E7%90%86%E5%8C%BB%E7%94%9F.html">F-06 第一次看心理医生</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：双相障碍女孩接受两次「脱敏治疗」后跳楼身亡，法院判咨询公司承担 30% 赔偿责任</h2>
+<ul>
+<li>来源：<a href="https://tidenews.com.cn/news.html?id=3074700">潮新闻：女子进行心理咨询后自杀身亡，&quot;脱敏治疗&quot;是诱因吗？（2025-03-18）</a></li>
+</ul>
+<p><strong>经过</strong>：葛菲 2017 年被北京安定医院诊断为双相情感障碍，自 2015 年起在一家心理咨询公司（北京明心咨询有限公司）接受咨询。2021 年 9 月 27 日咨询师于欢为她做第一次&quot;系统脱敏治疗&quot;，此后她多次表示有自杀冲动、治疗后难受，9 月 30 日病历主诉&quot;有强烈自杀冲动……尝试跳楼被他人阻止&quot;；10 月 11 日第二次脱敏治疗，次日主诉&quot;每次脱敏治疗后都会导致情绪不好，出现自杀观念&quot;；10 月 22 日她从 18 楼天台坠亡。母亲杨敏起诉该公司。2023 年 11 月 13 日一审判决：死亡系外在因素与内在病症相互作用的结果，咨询行为为次要原因；法院认定于欢不符合心理咨询执业要求、脱敏操作不规范（无法证明记录真实、操作规范，视为过错），公司危机干预缺失滞后，判决明心公司对合理损失承担 30% 赔偿责任。双方均上诉，二审于 2024 年开庭，截至报道发布尚未宣判。</p>
+<p><strong>哪一步走错</strong>：机构一侧，明知来访者已有强烈自杀冲动仍继续降难度做脱敏、且没有危机干预——这正是正文避坑提醒「找无资质咨询师：看资质和受训背景」「只做咨询不诊断：严重抑郁、双相需要精神科评估」指向的双重错误：双相障碍是需要精神科医生的病，被放进了谈话咨询室。来访者一侧，症状在加重（治疗次日即有自杀观念）却没有回到医院精神科复诊。</p>
+<p><strong>正确做法</strong>：正文 0 秒速查第一条把界线画得很清楚：精神科/心理科能诊断开药，心理咨询机构只能做谈话治疗——确诊双相这类重性障碍，治疗主轴必须在精神科（正文 2.3 节「药物治疗：按医嘱，定期复诊」）。正文 2.5 节危机处理写明「有自伤、自杀念头，立即告诉家人或朋友，拨心理援助热线，或到精神专科急诊」——葛菲在两次治疗次日都表达过自杀念头，这正是应该启动的路径，而不是继续约下一次咨询。</p>
+<p><strong>结果</strong>：明心公司被判承担 30% 赔偿责任，案件进入二审；一个 25 岁左右的生命无法挽回——咨询记录、执业资质、危机干预，这家机构三项都经不起法院追问。</p>
+<h2 id="sec-1">案例 2：短视频投广告、话术造「92% 挽回率」，「情感挽回大师」团伙 55 人以诈骗罪获刑</h2>
+<ul>
+<li>来源：<a href="https://news.sina.cn/gn/2022-01-11/detail-ikyamrmz4434190.d.html">新浪新闻转正义网：上海首起&quot;情感挽回大师&quot;诈骗案宣判，55人获刑（2022-01-11）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 5 月上海金山警方接报后侦查，2021 年 12 月 30 日金山区人民法院公开宣判上海首起&quot;情感挽回大师&quot;诈骗案：肖某、王某等 55 名被告人以诈骗罪分别判处有期徒刑十一年至拘役四个月缓刑四个月不等，并处 20 万元至 2000 元不等罚金。该团伙通过短视频广告投放情感咨询广告吸引失恋者，由包装出来的&quot;金牌情感分析师&quot;谎称有专业团队、成功挽回几率&quot;92% 以上&quot;，先收 2880–3888 元咨询费，再以&quot;第三方分离&quot;&quot;技术植入监视微信&quot;&quot;分离第三方&quot;等实际无能力开展的服务层层收费——典型被害人王洋前后支付约 3.5 万元，得到的只有心灵鸡汤文章；一名 18 岁高中生被诱导用花呗借款付咨询费。王某等人骗取 300 余名被害人共 200 余万元，肖某等人骗取约 170 余万元。</p>
+<p><strong>哪一步走错</strong>：把情感危机当成付费咨询能解决的问题，还把「心理咨询师」的话术包装当成了专业能力——所谓分析师既无心理学背景，也谈不上去精神科评估。92% 的成功率、3888 元的起步价、&quot;分离第三方&quot;的升级费，全是按剧本念出来的焦虑。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「相信『心理咨询包治』：不是所有问题都靠谈话」在这里要再加一档：连&quot;谈话&quot;都可能是诈骗剧本。真实的服务在正文 1.1 节的分界里——综合医院精神科、精神专科医院、正规心理咨询机构、学校心理中心，每一类的能做什么写得很清楚；咨询价格正文 6 节给出 200–800 元/次的通行区间，一次收几千元再层层加码的不是咨询，是收割。感情危机涉及情绪持续低落、失眠的，按正文 0 秒速查「情绪低落、焦虑、失眠持续 2 周以上，影响工作学习」去精神科就诊。</p>
+<p><strong>结果</strong>：55 人全部获刑、最高十一年，罚金 20 万元至 2000 元；300 多名受害人的感情没挽回，钱也大多追不回——付费之前先问自己：对方是精神科医生、持证咨询师，还是一个视频号客服。</p>
+<h2 id="sec-2">案例 3：花 3 万元买「情感咨询」没挽回感情，法院依员工「退一半」承诺判机构返还 1.5 万元</h2>
+<ul>
+<li>来源：<a href="https://www.sohu.com/a/773770644_121119257">搜狐：男子花3万元&quot;挽回情感&quot;，失败后起诉机构退款，法院怎么判？（2024-04-23）</a></li>
+</ul>
+<p><strong>经过</strong>：2022 年 7 月 10 日，济南的唐某因与女友的恋爱矛盾与某公司签订《情感咨询服务合同》，十日内分三次付清 3 万元，合同约定线上导师辅导加线下上门&quot;一对一心理咨询、矛盾调解&quot;，同时注明&quot;不能保证 100% 挽回情感成功&quot;。公司提供了线上咨询和两次现场调解，感情没挽回。唐某起诉请求退还全部 3 万元。济南市槐荫区人民法院认定：合同合法有效、公司已履行约定的服务义务、唐某无法证明机构承诺过 100% 成功；但公司员工曾在微信和通话中表示&quot;如果没有挽回成功可以退还 50% 左右费用&quot;，依《民法典》第 170 条该承诺对公司发生效力，判决公司返还 50% 服务费即 1.5 万元。双方均未上诉，判决已生效。</p>
+<p><strong>哪一步走错</strong>：机构的&quot;不能保证 100% 挽回&quot;条款与员工的口头&quot;退一半&quot;承诺互相打架，最后法院按员工承诺判了——机构的话术漏洞自己买单。消费者一侧，把&quot;心理咨询&quot;四个字交给了一家卖挽回服务的公司：这类服务效果主观、无行业标准，3 万元买来的是不确定的口头承诺。</p>
+<p><strong>正确做法</strong>：正文 1.1 节的表格把正规心理咨询的形态列得清楚——按次收费、每次约 50 分钟、每周或每两周一次（正文 2.3 节），而不是&quot;3 万包挽回&quot;。找机构先核资质（正文避坑提醒「找无资质咨询师：看资质和受训背景」），费用和退费规则落在书面合同里——本案唐某能拿回 1.5 万元，靠的正是聊天记录里那句员工承诺。情绪困扰持续两周以上的，先去精神科做诊断（正文 0 秒速查），再决定要不要谈话咨询。</p>
+<p><strong>结果</strong>：唐某拿回 1.5 万元，另一半为这场&quot;挽回&quot;买了单；机构则留下一个生效判决——口头承诺也是承诺，员工的微信记录同样能让公司赔钱。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

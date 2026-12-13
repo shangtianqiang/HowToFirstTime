@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>H-08 第一次找家政/保姆 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">H-08 第一次找家政/保姆 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：试用期 5 天虐待 81 岁老人，保姆获刑一年并被禁止从业三年</a><a href="#sec-1">案例 2：假名入职的住家保姆，一年多转走失能老人 30 万元</a><a href="#sec-2">案例 3：独自抱起 90 岁老人摔倒骨折，保姆索赔 15 万被全部驳回</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道；教训部分对应 <a href="../book/08-%E5%B1%85%E4%BD%8F%E4%B8%8E%E7%94%9F%E6%B4%BB/H-08-%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%BE%E5%AE%B6%E6%94%BF%E4%BF%9D%E5%A7%86.html">H-08 第一次找家政/保姆</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：试用期 5 天虐待 81 岁老人，保姆获刑一年并被禁止从业三年</h2>
+<ul>
+<li>来源：<a href="https://hqtime.huanqiu.com/article/49VJ7IRypPl">环球网转新安晚报：合肥包河法院虐待被看护人罪案（2022-09-03）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 10 月 5 日，孙某芝经家政服务中心介绍、签有合同（试用期 7 至 15 日、日薪 100 元）到李某某家中做保姆。10 月 5 日至 9 日约 5 天内，她多次殴打 81 岁的被看护人张某某致其臀部受伤，还用热水烫脚、强迫老人观看不良视频。10 月 9 日她辞职后，家属发现老人身上有伤并送医，法医鉴定为轻微伤；老人同年 12 月 30 日因脑梗等原因抢救无效去世。2022 年 8 月 30 日，合肥市包河区法院一审认定孙某芝犯虐待被看护人罪，判处有期徒刑一年，三年内禁止从事看护工作，并酌定其承担 30% 的民事赔偿责任，向五名附带民事诉讼原告赔偿 31221.72 元。</p>
+<p><strong>哪一步走错</strong>：孙某芝的虐待触碰了《刑法》第二百六十条之一的虐待被看护人罪——这个罪不要求达到轻伤，情节恶劣即可入刑。家属一端的教训藏在时间线里：虐待发生在入职第 5 天，发现却是在保姆辞职之后——正文 2.4「每周沟通一次，及时反馈」和 Q7 的摄像头（告知后安装）就是要把发现窗口从「事后」提前到「当天」。经正规公司介绍、有合同，也不能替代上岗后的监督。</p>
+<p><strong>正确做法</strong>：按正文 2.2 签三方合同写清服务内容与责任；入职交接时说明摄像头位置（正文 2.3）；老人有表达障碍的，每天查看身体状态、每周与老人单独聊一次；发现伤痕立即送医、固定证据并报警（正文 5），同时向家政公司追责更换人员。</p>
+<p><strong>结果</strong>：有期徒刑一年、职业禁止三年、赔偿 31221.72 元；老人家庭失去了老人。「日薪 100 元的试用期」省下的监督成本，最后以刑事判决书的形式偿还。</p>
+<h2 id="sec-1">案例 2：假名入职的住家保姆，一年多转走失能老人 30 万元</h2>
+<ul>
+<li>来源：<a href="https://feng.ifeng.com/c/8xfnsYYsdeC">凤凰网转静安检察、南方都市报：上海保姆盗走失能独居老人30余万元案（2026 年报道）</a></li>
+</ul>
+<p><strong>经过</strong>：2024 年 6 月，高某某通过中介以假名「小杨」入职，成为失能独居老人李阿婆的住家保姆——她实际有盗窃前科和吸毒史。她利用帮老人购物之机获取微信转账密码，自 2024 年 11 月起多次秘密转账，累计盗取 30 万余元，用于偿还吸毒欠债和个人花销。2025 年 11 月底家属回国探望时发现 3 笔共 3.2 万元可疑转账；保姆辩称是工资和老人「自愿给的奖励」，退款 2 万元后被辞退，又谎称身份证遗落室内找锁匠撬锁，锁匠起疑报警。经上海市静安区人民检察院提起公诉，静安区人民法院以盗窃罪判处高某某有期徒刑六年六个月，并处罚金 3 万元。</p>
+<p><strong>哪一步走错</strong>：中介只登记身份、未核查前科——假名上岗畅通无阻；家属一端则是正文避坑「不核实身份：引狼入室风险」的完整案例：一年多的转账异常，直到家属回国翻流水才发现。正文 Q4「部分城市家政信用平台可查犯罪记录」和分人群里「请护工照顾老人的重点查健康证和传染病记录」之外，支付密码的管理同样致命：正文口径下，老人不应把支付密码交给照护人员。</p>
+<p><strong>正确做法</strong>：入职核验身份证原件并留存复印件、通过家政服务信用信息平台查证（正文 1.2/2.1）；老人的支付密码、银行卡由家属掌管，大额变动家属知情；子女异地定居的，定期远程核查微信和银行流水（检察官提醒原文）；发现异常转账立即冻结、报警。</p>
+<p><strong>结果</strong>：高某某获刑六年六个月、罚金 3 万元并部分退赔；30 万元的缺口追回了一部分，被消耗的信任追不回来。</p>
+<h2 id="sec-2">案例 3：独自抱起 90 岁老人摔倒骨折，保姆索赔 15 万被全部驳回</h2>
+<ul>
+<li>来源：<a href="https://www.sohu.com/a/798133352_162758">搜狐转光明网、云南法制报：昆明市西山区法院提供劳务者受害责任案（2024-08-02）</a></li>
+</ul>
+<p><strong>经过</strong>：侯某与家政服务部签订合同，雇佣保姆滕某照顾 90 岁行动不便的母亲。2020 年 11 月 1 日晚，滕某把老人从沙发抱到床上时摔倒，两人都摔在地上；滕某被诊断为重度骨质疏松伴胸腰椎压缩性骨折。她以提供劳务者受害责任纠纷起诉侯某，主张侯某抱人时未协助有过错，索赔 15 万余元。昆明市西山区法院依《民法典》第一千一百九十二条的过错原则认定：侯某无过错；滕某作为有经验的保姆应预见独自抱老人的风险，却未采取有效措施仍独自抱人，其骨质疏松更放大了受伤可能——一审判决驳回全部诉讼请求。律师同时指出：家政公司收取了费用却未培训、未核查身体状况，若要分担损失应由家政服务部承担。</p>
+<p><strong>哪一步走错</strong>：这一案的三方各有教训：保姆高估了自己、低估了风险；雇主按正文 2.2 签了合同且无过错，免责成立；真正的责任空白在家政服务部——收了中介费却没培训、没体检，这正是正文 Q5「保姆受伤谁负责？看合同和保险，家政公司应买责任险」要防的场景。</p>
+<p><strong>正确做法</strong>：雇主按正文 1.3 的清单把「保险单」落到合同：责任险和意外险问清谁买、保什么；工作内容写清老人体重、抱扶要求等具体禁忌（正文 2.3 入职交接）；家政公司一侧应培训上岗、核查健康。保姆一侧量力而行——不逞能就是最大的职业安全。</p>
+<p><strong>结果</strong>：滕某 15 万余元索赔全部驳回，自己承担全部损失；法院把责任的另一半指向了「收钱不培训」的家政服务部。雇主、保姆、公司三方的权利义务，全在三方合同的每一行字里。</p>
+<hr>
+<p>以上案例对应正文的三条主线：签三方合同写清责任（2.2）、身份健康保险三核验（1.2/1.3/Q5）、上岗后持续沟通与留痕（2.4/Q7）。正文 Q10 的结论在三案里反复出现：私下雇佣和「省掉核验」省下的钱，出事时都要加倍还。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

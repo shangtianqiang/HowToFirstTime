@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>B-08 回国入境 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">B-08 回国入境 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「海外代购第一案」——前空姐带货不申报，一审获刑 11 年，重审仍判 3 年</a><a href="#sec-1">案例 2：登机前吃退烧药压住 39℃ 高烧，向机组隐瞒病情，回国确诊后被立案侦查，59 名密切接触者被管控</a><a href="#sec-2">案例 3：劳力士装裤兜、宇舶戴手腕走无申报通道，逃税 25 万，两人双双获刑</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自中新网（转载京华时报）、人民政协网（转载&quot;平安北京&quot;通报）、财新网和新华网系媒体的法院判决报道；教训部分对应 <a href="../book/02-%E8%AF%81%E4%BB%B6%E4%B8%8E%E8%B7%A8%E5%A2%83/B-08-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%9B%9E%E5%9B%BD%E5%85%A5%E5%A2%83.html">B-08 第一次回国入境</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「海外代购第一案」——前空姐带货不申报，一审获刑 11 年，重审仍判 3 年</h2>
+<ul>
+<li>来源：<a href="https://www.chinacourt.cn/article/detail/2013/12/id/1163557.shtml">中国法院网：离职空姐代购案重审宣判 刑期改为3年（2013-12-17）</a>；案情细节另见 <a href="https://www.chinanews.com.cn/fz/2013/12-18/5632093.shtml">中国新闻网：离职空姐代购走私案重审 原判11年改判3年（2013-12-18）</a></li>
+</ul>
+<p><strong>经过</strong>：离职空姐李晓航伙同他人，以「客带货」方式从机场无申报通道将化妆品等货物携带入境、在淘宝网店销售。2012 年，她因网售走私化妆品被一审判处有期徒刑 11 年、罚金 50 万元，此案被称为「海外代购第一案」；2013 年 5 月，北京市高级人民法院以事实不清将此案发回重审；10 月 10 日北京市二中院再次开庭。2013 年 12 月 17 日重审宣判：认定的偷逃税款降至 8 万余元，法院以走私普通货物罪判处李晓航有期徒刑三年、罚金 4 万元（同案其他人被判处有期徒刑三年到二年四个月不等，罚金 4 万到 2 万元）。</p>
+<p><strong>哪一步走错</strong>：把&quot;免税店买、随身带、网上卖&quot;当成一门没有成本的小生意，忘了回程的每一段行程都是一次入境申报义务。自用物品和个人代销货物是两回事：多次、多件、同一品类带入并销售，在海关眼里就是货物贸易，逃税累计到数额就不再是&quot;补税了事&quot;，而是走私普通货物罪。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第二行「申报：有超量物品走红色通道，没有走绿色」和避坑提醒「超额不申报：补税之外还可能被处罚」对应的就是这一步。给自己带的礼物按 Q3 的口径算——居民旅客境外获取自用物品通常 5000 元以内免税，超出就走红色通道补税；帮人带货或想做代购，按正文第 7 节延伸资源去海关总署查物品监管规定，该按货物报关的走报关，别用行李通道运商品。</p>
+<p><strong>结果</strong>：一审 11 年、罚金 50 万元，重审改判 3 年、罚金 4 万元——即便按最终认定的 8 万余元逃税额，刑期依然是实打实的有期徒刑。</p>
+<h2 id="sec-1">案例 2：登机前吃退烧药压住 39℃ 高烧，向机组隐瞒病情，回国确诊后被立案侦查，59 名密切接触者被管控</h2>
+<ul>
+<li>来源：<a href="http://www.rmzxw.com.cn/c/2020-03-16/2539301.shtml">人民政协网转载：长期定居美国，隐瞒实情回国，黎某被立案侦查（2020-03-16）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 3 月，37 岁的黎某（长期定居美国马萨诸塞州，博士，美国百健生物制药公司员工）3 月 1 日出现寒战发热，最高 39℃，多次就诊，3 月 11 日胸片已显示肺炎影像，在美国三次申请核酸检测均被拒。3 月 12 日凌晨，她服用退烧药降温后，与丈夫、儿子从洛杉矶乘国航 CA988 航班回国；登机后未向乘务人员如实申报本人及同行人健康状况，落座 1 小时后以&quot;低血糖&quot;为由要求调到最后一排隔离区。3 月 13 日早上抵京，当天确诊，丈夫和儿子诊断为疑似病例；据&quot;平安北京&quot;3 月 16 日通报，北京顺义公安分局以涉嫌妨害传染病防治罪对其立案侦查，共确定 59 名密切接触者，其中 14 人在京。</p>
+<p><strong>哪一步走错</strong>：把健康申报当成&quot;入境麻烦&quot;能省则省，用退烧药把症状压下去当没发生。健康申报不是问卷，是公共卫生的第一道关——瞒报的直接后果是传染链失控：同机 59 名密接分散各地，防疫部门要多花几倍的力气去追。而这个&quot;省事&quot;换来的，是涉嫌妨害传染病防治罪的刑事立案。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「健康申报填错：如实填写，虚假申报可能被追究」和 Q7「按当时海关和疾控部门要求，登机前查海关总署公告」说的就是这条线。正文 1.2 节要求把护照、登机牌、申报二维码放在随手可取的位置——申报信息同样要逐项如实填，身体有症状的，按第 5 节&quot;身体不适：找机场医疗点&quot;主动报告，而不是靠药物掩藏。</p>
+<p><strong>结果</strong>：确诊当天成为输入病例，59 名密切接触者被追踪管控；回国第 3 天被立案侦查，涉嫌妨害传染病防治罪——一次瞒报，把回国行程变成了刑事案件。</p>
+<h2 id="sec-2">案例 3：劳力士装裤兜、宇舶戴手腕走无申报通道，逃税 25 万，两人双双获刑</h2>
+<ul>
+<li>来源：<a href="https://m.voc.com.cn/xhn/news/202112/13309241.html">华声在线转载：两人手戴兜揣 4 块奢侈表入境，逃税 25 万获刑（2021-12-17）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 7 月 7 日 15 时许，浦某和师某从北京首都国际机场 T3 航站楼入境，选择无申报通道，未申报任何物品。浦某手腕上戴着一块宇舶表，裤子口袋里装着 4 块劳力士表；同行师某的手提袋里有 6 张手表保修卡。海关当场查获，经核算偷逃税款 250470.59 元。北京市第四中级人民法院审理后认定二人构成走私普通物品罪：出资购表的浦某判处有期徒刑 1 年 2 个月、缓刑 2 年，罚金 16 万元；师某作为从犯判处有期徒刑 9 个月、缓刑 1 年，罚金 10 万元。</p>
+<p><strong>哪一步走错</strong>：自作聪明地开发&quot;藏表技巧&quot;——表戴手上、盒留家里、保修卡分人拿，以为海关只查箱子不查人。个人自用有&quot;合理数量&quot;的边界，一次入境随身 5 块名表、总价远超 5000 元免税额度数十倍，已经不是&quot;忘了申报&quot;，而是有组织地规避监管；偷逃税额超过 10 万元即达走私普通货物、物品罪的追诉标准。</p>
+<p><strong>正确做法</strong>：正文 Q4「给家人带的礼物要申报吗？总价超过免税额度或属于不予免税商品的，要申报」和 2.4 海关「无申报走绿色，有申报走红色并交单」就是标准答案：名表、首饰这类高单价物品，要么控制在免税额度内自用，要么老实走红色通道补税——补税是按税率交钱，藏匿被查是刑法条文。按正文 1.1 节登机前「查海关总署关于免税额度、禁限物品的最新公告」、购物小票集中放好，走红色通道时几分钟就能办完手续。</p>
+<p><strong>结果</strong>：两人各获刑并处罚金合计 26 万元，涉案手表全部起获——省下的 25 万元税款，变成了两份刑事判决书和 26 万元罚金。</p>
+<hr>
+<p>以上案例对应正文的三句话：超额物品走红色通道申报，补税和坐牢之间隔着的只是&quot;是否如实&quot;；健康申报逐项如实填写，瞒报有专门的罪名等着；免税额度按自用合理数量理解，代购和藏匿都会把入境通道变成刑事案卷。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

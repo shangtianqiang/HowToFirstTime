@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>H-11 第一次约家政保洁与空调清洗 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">H-11 第一次约家政保洁与空调清洗 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：钟点工 6 次从同一抽屉抽走现金，一根棉丝和一台监控定了案</a><a href="#sec-1">案例 2：保姆精神状况异常伤人，家政公司因未尽审核义务担责两成</a><a href="#sec-2">案例 3：800 元办的年卡没用几次商家停业，最高法判按比例退 599 元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和最高法发布案例；教训部分对应 <a href="../book/08-%E5%B1%85%E4%BD%8F%E4%B8%8E%E7%94%9F%E6%B4%BB/H-11-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%BA%A6%E5%AE%B6%E6%94%BF%E4%BF%9D%E6%B4%81%E4%B8%8E%E7%A9%BA%E8%B0%83%E6%B8%85%E6%B4%97.html">H-11 第一次约家政保洁与空调清洗</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：钟点工 6 次从同一抽屉抽走现金，一根棉丝和一台监控定了案</h2>
+<ul>
+<li>来源：<a href="https://m.gmw.cn/toutiao/2024-03/13/content_1303684599.htm">光明网转东方网：上海松江钟点工盗窃案（2024-03-13）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 8 月起，上海刘女士家请了多年的保洁钟点工「小丽」先后 6 次从存放现金的抽屉抽取百元大钞，共计 3000 余元——归案后她的供述是「心情不好」。案发的过程很典型：2023 年 11 月，刘女士父母发现现金减少，家人起初以为是老人糊涂；刘女士在抽屉里夹入细棉丝试探（按约定小丽无需翻动该抽屉），她离开后棉丝落地、现金少了三百元；随后安装监控拍到她再抽两百元，随即报警。松江区人民检察院以盗窃罪提起公诉，松江区人民法院判决小丽犯盗窃罪，判处有期徒刑六个月、缓刑一年，并处罚金二千元。</p>
+<p><strong>哪一步走错</strong>：雇主一端把「请了多年」当成「不用防」——正文 1.4「贵重物品、现金、证件收好或随身」没有时限，做了五年保洁也一样执行；家中存放大量现金本身就是检察官提醒里点名的风险。正文分人群「首次服务或高层住户建议在家」之外的延伸：熟客服务同样建议定期在场。</p>
+<p><strong>正确做法</strong>：按正文 1.2 用「家政信用查」小程序查人员信用后再放人进门（花一分钟）；现金和高值物品不入服务区域；发现财物异常，先留证（本案的棉丝和监控都是合法自证手段）再报警——正文 5「失窃怀疑：第一时间报警，物业调监控配合；订单和沟通记录是依据」。</p>
+<p><strong>结果</strong>：有期徒刑六个月、缓刑一年、罚金二千元。3000 余元的现金和五年的信任，一起进了判决书。</p>
+<h2 id="sec-1">案例 2：保姆精神状况异常伤人，家政公司因未尽审核义务担责两成</h2>
+<ul>
+<li>来源：<a href="https://news.cctv.com/2021/09/08/ARTIeZrXHGFIW2SvqYc6wqLq210908.shtml">央视网转北京青年报：丰台法院三起家政纠纷典型案例解读（2021-09-08）</a></li>
+</ul>
+<p><strong>经过</strong>：北京丰台法院公布的典型案例：保姆胡某虐待老人，制止时与雇主亲属发生冲突致其受伤住院，事后发现胡某精神状况不正常。法院判决胡某承担赔偿责任；家政公司虽只提供居间服务，但对从业人员的资质、健康、精神状况等未尽合理审核义务，存在过错，被判承担 20% 的责任，赔偿约 2386 元。同篇报道的法律分析指出：家政用工分员工式与中介式两种模式，中介式下家政公司不替保姆的侵权行为买单——除非未尽合理审核义务。</p>
+<p><strong>哪一步走错</strong>：家政公司一端把「居间」当成「免责」——审核义务是法律底线；雇主一端则是正文避坑「不核信用直接放人进门」的同款风险：没有走正文 1.2 的核验动作（家政信用查、居家上门服务证、健康证），出事后连「谁该赔」都要靠法院先定责任主体。</p>
+<p><strong>正确做法</strong>：下单前按正文 1.2 三查——平台或公司的资质、人员的信用记录、上门服务证；正文 2.2 签合同时确认用工模式（员工式还是中介式），因为「出事找谁赔」直接由它决定；首次服务在家陪同（正文 Q6），观察人员状态。</p>
+<p><strong>结果</strong>：家政公司赔偿约 2386 元（20%），保姆自担其余——「中介不担责」的说法在未尽审核义务面前失效。这 2386 元就是省掉核验流程的市场定价。</p>
+<h2 id="sec-2">案例 3：800 元办的年卡没用几次商家停业，最高法判按比例退 599 元</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/459331.html">最高人民法院涉预付式消费典型案例：白某诉李某服务合同纠纷案（2025-03-14 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：白某微信转账 800 元办理儿童乐园年卡，游乐场 2022 年 2 月停业。白某起诉解除合同并要求退款，法院以停业时起算剩余履行期限、按比例计算，判令李某返还 599 元。同批发布的典型案例还包括：健身公司停业案（张某付 2000 元购 50 次卡、消费 12 次后终止服务，法院把赠送的 10 次计入总量按优惠方案折算，判退 1600 元）和「职业闭店人」案（帮助经营者闭店逃债的薛某被判退还 8260 元）。配套的预付式消费司法解释自 2025 年 5 月 1 日施行：经营者恶意逃避退款的承担惩罚性赔偿责任，并支持 7 日无理由退款。</p>
+<p><strong>哪一步走错</strong>：正文避坑「预付大额年卡：跑路风险真实存在。按次付费或小面额卡」——白某的 800 元年卡、张某的 2000 元健身卡，都是停业那天变成「对商家的债权」的钱。预付的每一笔优惠，背后都是「商家先拿钱、你赌它活到期末」的结构。</p>
+<p><strong>正确做法</strong>：买卡前算清单价再决定（正文 Q11），选短周期季卡或按次付；真要预付的，保留付款凭证和合同（最高法新规支持 7 日无理由退款）；商家停业的立即起诉——本批案例给出了明确的裁判规则：停业日起算、按比例退、赠送次数计入总量折算，「职业闭店人」也会被追到个人头上。</p>
+<p><strong>结果</strong>：白某拿回 599 元、张某拿回 1600 元、「职业闭店人」薛某被判退 8260 元并另有人因骗取 146 万余元获刑。预付卡的优惠价与跑路风险，如今都有了可执行的司法答案——但对消费者来说，不预付大额仍然是最便宜的选择。</p>
+<hr>
+<p>以上案例对应正文的三条主线：放人进门先查信用（1.2）、确认用工模式定责任主体（2.2）、预付克制凭证齐全（Q11）。正文 30 秒速查的「报价写清三样：计价方式、服务范围清单、耗材谁出」，在三案之外补上第四样——出事了找谁赔。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

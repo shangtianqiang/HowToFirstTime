@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-07 租车自驾 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-07 租车自驾 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：「信用免押」出了事故，平台直接划走 6000 元押金，法院判退还</a><a href="#sec-1">案例 2：还车几小时后被告知「有划痕」，个人车主拒退 1.5 万元押金，法院判退还</a><a href="#sec-2">案例 3：生日租两辆豪车让朋友开，撞坏宾利后自赔 70 万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自广州互联网法院判决（北京市密云区政府网站「信用中国」栏目刊发）、上海法治报报道的法院判决和北京日报客户端报道的朝阳法院判决；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-07-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%A7%9F%E8%BD%A6%E8%87%AA%E9%A9%BE.html">A-07 第一次租车自驾</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：「信用免押」出了事故，平台直接划走 6000 元押金，法院判退还</h2>
+<ul>
+<li>来源：<a href="https://www.bjmy.gov.cn/zwgk/ztbd/xymy/fxts/202108/t20210810_168785.html">北京市密云区人民政府网站转「信用中国」：租车「信用免押」合同纠纷风险提示（2021-08-10）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 11 月 7 日，王某通过租车平台预订租车，支付服务费 208 元，并用「信用免押」免掉了 3000 元租车押金和 3000 元违章押金。11 月 8 日他驾车发生涉水事故，车辆未投保涉水险，与出租方就赔偿产生纠纷。2021 年 1 月 6 日，平台依据出租方的申请，直接从王某绑定的银行账户划扣 6000 元。王某起诉要求退还。广州互联网法院审理认定：平台服务协议并未约定可以依据出租方单方申请划扣「信用免押」款项，也未告知审查材料、申诉救济等内容，划扣「缺乏合同依据」，判决平台退还 6000 元，并向平台发出司法建议，要求明确扣款情形、流程及用户申诉和救济渠道。</p>
+<p><strong>哪一步走错</strong>：王某开通「信用免押」时没有把授权条款读完——免押不等于没押，只是把押金从「预授权冻结」换成了「绑卡授权」，出了纠纷平台可以直接动他的银行卡。而这次事故的险种缺口（涉水险）也在取车前没人给他讲清，事故一发生，平台和出租方各执一词，他的 6000 元先被划走了再说。</p>
+<p><strong>正确做法</strong>：对应正文 0. 30 秒速查「保险：看清交强险、商业险和免赔额，必要时加购不计免赔」——取车前把险种清单和自己的行程对一遍，涉水、山区、雪地这类特殊路况先确认是否在保。开通免押服务前，把「什么情况下可以划扣、划扣多少、怎么申诉」的条款逐条看完；真被无故划扣，按正文第 5 节「押金纠纷：出示合同、验车照片和还车单，向平台投诉或拨 12315」，法院这一层还有互联网法院可以直接起诉。</p>
+<p><strong>结果</strong>：法院判决平台退还押金 6000 元，并向平台发出司法建议。免押省下的 6000 元冻结额度，差点变成一笔说不清的扣款。</p>
+<h2 id="sec-1">案例 2：还车几小时后被告知「有划痕」，个人车主拒退 1.5 万元押金，法院判退还</h2>
+<ul>
+<li>来源：<a href="http://www.shfzb.com.cn/shfzb/h5/html5/2025-04/22/content_150510_2098894.htm">上海法治报：租豪车按时归还后 商家却说发现划痕 法院判决：退还押金（2025-04-22）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 7 月 27 日，「95 后」小董在闲鱼上向个人车主小韩租了一辆宝马 M3，租期一天（27 日 23 时至 29 日 10 时），租金 400 元，押金 1.5 万元（车辆押金 1.3 万元＋违章押金 2000 元）。7 月 28 日晚 11 时小董按时还车。几小时后小韩来电称车辆右前大灯和右前保险杠有碰撞痕迹，拒绝退还押金——但他还车当时没拍照片、没录像，没报警、没报保险，评估损失 15834 元、修车费 1.58 万元都称现金支付无法提供凭证，而这辆车还是他从别人手里转租来的。上海市闵行区人民法院审理认为，现有证据不足以证明车辆受损发生在小董承租期间、系小董所致，判决小韩返还押金；双方确认承租期间产生 200 元违章罚款从押金中扣除，实际返还 1.48 万元。</p>
+<p><strong>哪一步走错</strong>：小董的软肋是取还车都没留影像证据——还车在深夜，双方没有共同验车，口头交接。这个案子他赢在法律把举证责任压给了收押金的一方；但如果换一个手握「验车记录」的商家，没有时间戳照片的租客未必还能这么干脆地拿回钱。小韩一方则错得更彻底：没有证据就扣人押金，最后连自己的损失都没处说理。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「不验车就开走：还车时旧伤算你的。绕车拍视频，重点拍保险杠和轮毂」和「私人租车：没有营运资质，出事故保险可能拒赔。选正规租赁公司」——闲鱼上的个人转租正是这类「私人租车」。按正文 2.2「验车」：绕车一圈拍照录像，验车单双方确认，照片带时间戳；按 2.5「还车」：损伤认定有异议，当场出示取车时的照片和视频，验车签字后再离开。</p>
+<p><strong>结果</strong>：法院判决小韩返还押金 1.48 万元（扣除小董认可的 200 元违章罚款）。双方各自补了一课：租车人不留证据赌的是对方讲理，商家没证据就扣钱赌的是对方不告。</p>
+<h2 id="sec-2">案例 3：生日租两辆豪车让朋友开，撞坏宾利后自赔 70 万元</h2>
+<ul>
+<li>来源：<a href="https://xinwen.bjd.com.cn/content/s62e26945e4b0f80526930c12.html">北京日报客户端：18 岁小伙租劳斯莱斯、宾利庆生，结果一个生日赔 70 万（2022-07-28）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 2 月，小李操办自己的 18 岁生日，花 2 万余元租下劳斯莱斯库里南和宾利欧陆两辆豪车，租期 1 天，按每天 7000 元的租金标准签了合同。筹划时他还未满 18 岁、本人没有驾照，由有驾照的成年朋友戴某出面签了租赁合同。生日次日 0 时 10 分许，在河北香河县新开街，宾利由另一名朋友周某驾驶右转弯时失控撞上道路中央金属护栏，交警认定周某负全责。修车费 35 万余元由保险公司理赔，但车修了三个多月。租车公司起诉索赔停驶损失（110 天×7000 元）77 万元和车辆贬值损失 21 万元。北京朝阳法院 2022 年 7 月 28 日一审判决：由实际出资用车的小李赔偿停驶期间损失 55 万元、车辆贬值损失 15 万元，合计 70 万元；其余请求被酌减驳回。</p>
+<p><strong>哪一步走错</strong>：三步连错。第一步，把车交给合同之外的驾驶人——周某不是租赁合同登记的驾驶员，相当于拿「保险可能不赔」的牌开局；第二步，以为「车有保险就万事大吉」，商业险赔了 35 万修车费，但停驶损失和贬值损失根本不在保险赔付范围；第三步，无驾照的小李借朋友名义签约，法院直接认定他是实际用车人，70 万元的责任照样落回他头上。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「把车借给他人：合同通常只允许登记驾驶人驾驶，出事故保险可能不赔」；对应 1.2「材料与资格」：驾驶证正副页、驾龄符合平台要求，谁开车就登记谁。事故发生后按正文第 5 节「交通事故：先救人，拨 122 和 120，拍照，报保险和门店，不私了」——本案手续齐全的部分（保险理赔修车费）恰好证明了流程走对的价值。</p>
+<p><strong>结果</strong>：小李赔偿租车公司停驶损失 55 万元、车辆贬值损失 15 万元，合计 70 万元。保险公司只埋了 35 万修车费的单，剩下 70 万是他自己的成人礼账单。</p>
+<hr>
+<p>以上案例对应正文的三条主线：免押和保险条款在取车前逐条读完，出了纠纷才知道平台能对你做什么；取车绕车拍视频、还车共同验车，押金纠纷赢在时间戳；合同登记的驾驶人之外，谁都不许碰方向盘——车是你的名字租的，账单也是。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

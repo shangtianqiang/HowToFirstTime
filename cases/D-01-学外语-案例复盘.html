@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-01 第一次学外语入门 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-01 第一次学外语入门 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：21 年老牌英语培训机构一夜停摆，上万名学员「课停了，贷还在还」</a><a href="#sec-1">案例 2：「30 天告别中国式英语」「100% 母语国家外教」，哒哒英语被顶格罚款 250 万</a><a href="#sec-2">案例 3：华尔街英语全面停业，学员起诉解除合同，法院判全额退还 5 万元及利息</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自权威媒体对培训行业倒闭、监管处罚和法院判决的报道；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-01-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%AD%A6%E5%A4%96%E8%AF%AD%E5%85%A5%E9%97%A8.html">D-01 第一次学外语入门</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：21 年老牌英语培训机构一夜停摆，上万名学员「课停了，贷还在还」</h2>
+<ul>
+<li>来源：<a href="http://paper.people.com.cn/zgjjzk/html/2019-10/30/content_1956760.htm">人民网-中国经济周刊：韦博英语败局（2019-10-30）</a></li>
+</ul>
+<p><strong>经过</strong>：创立于 1998 年、在全国 60 多个城市拥有 150 多家中心、累计培训近百万名学员的韦博英语，2019 年 6 月起已有关店传言；国庆假期前，北京、上海、成都、太原等地分校以「装修、封楼」为名停课，节后多地人去楼空，10 月 11 日天猫旗舰店产品全部下架。在读学员估算至少数万人，全国涉及资金或超亿元，学费多为 3 万至 4 万元，最高有人超过 15 万元。更致命的是：约七成学员是用消费贷款分期缴纳学费的，人均分期贷款超 2 万元，放贷方包括浦发银行、京东数科、招联消费金融、百度度小满等——机构停课后，一次性拿到全款的放贷方仍要求学员按月还贷，否则影响征信。</p>
+<p><strong>哪一步走错</strong>：把「报班」当成学外语的必要条件，并且一次性预付了半年到两年的学费——2018 年国办文件早已明确校外培训机构「不得一次性收取时间跨度超过 3 个月的费用」，韦博的收费期限少则半年、多则两年。学员等于把几万元押在了一家公司的现金流上，机构一倒，课没了、债还在。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查和 Q7 写得很清楚——「报班不是必需品，先看预算和能不能坚持」；第 6 节费用预算里课程一项就是「零到几千元」，官方文化机构课程、公开课、慢速广播都是免费资源，自学 90 天足够建立入门框架。真要报班，就按最短周期买、用能承受的现金付，把正文避坑提醒里「报班后不复习」之外还有一条隐含底线守住：预付的钱越少，机构跑路时你损失的本金越小。</p>
+<p><strong>结果</strong>：韦博各地校区陆续关闭，大批员工被拖欠两三个月工资；北京、上海、成都等地只给出「转线上、转第三方机构、协商退费」三条安置渠道，应退学费超过总学费金额的一半，大部分学员的退费诉求悬置——成都 3 家门店停业就涉及约 800 名学员、学费逾 2000 万元。</p>
+<h2 id="sec-1">案例 2：「30 天告别中国式英语」「100% 母语国家外教」，哒哒英语被顶格罚款 250 万</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.cn/chanjing/gsxw/2021-06-01/detail-ikmxzfmm5886275.d.html">新浪财经：哒哒英语被顶格处罚250万，涉虚假宣传、价格欺诈虚构教师资质（2021-06-01）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 5 月，上海市市场监管部门查处上海卓赞教育科技有限公司（哒哒英语），6 月 1 日市场监管总局在新闻发布会上集中公布。哒哒英语在官方 App、微信公众号和小程序里宣传「每天 15 分钟 30 天告别中国式英语」，并宣称授课教师是「100% 来自母语为英语国家的外教老师」——前者被认定夸大培训效果，后者属于虚构教师资质，违反《反不正当竞争法》第八条第一款；同时它销售课程时标示「90 天欧美外教课程 ¥599.00 ¥800.00」之类的划线价，经核实相关课程从未以标示原价成交过，构成价格欺诈，违反《价格法》。哒哒英语被顶格罚款 250 万元。同批公布的还有华尔街英语、掌门 1 对 1、精锐教育（各罚 250 万元）、新东方、学而思等，15 家机构合计顶格罚款 3650 万元，其中新东方「名师风采」栏 103 名教师里 76 人的宣传教龄与事实不符。</p>
+<p><strong>哪一步走错</strong>：机构把「速成承诺」和「外教光环」当成卖课的钩子；买课的人则把宣传页当成了效果承诺书。「30 天告别中国式英语」这类话术恰恰命中了学习者最想抄近路的心理，而「100% 母语国家外教」这种绝对化表述，监管部门查实时就是虚假宣传的铁证。</p>
+<p><strong>正确做法</strong>：正文避坑提醒第一条就是「『30 天流利』承诺：语言学习没有速成，按指导学时估算更现实」——Cambridge 给出的指导学时是 A1 约 90–100 小时，30 天每天 15 分钟连 A1 的下限都覆盖不了。按正文 1.1 节先把目标写成可检查的动作（能自我介绍、问路、点餐），再倒推学时，任何「X 天流利」的宣传在这个框架下都不攻自破；对「外教」「名师」资质，要求机构出示可核验的教师资格信息，而不是看宣传图。</p>
+<p><strong>结果</strong>：哒哒英语被罚 250 万元，同批 15 家机构合计被罚 3650 万元，全部为顶格处罚；宣传里的「30 天」「100%」在处罚决定书里变成了《反不正当竞争法》第八条和《价格法》第十四条的违法证据。</p>
+<h2 id="sec-2">案例 3：华尔街英语全面停业，学员起诉解除合同，法院判全额退还 5 万元及利息</h2>
+<ul>
+<li>来源：<a href="https://finance.sina.cn/2022-05-07/detail-imcwiwst6099650.d.html">新浪财经（转载自中国裁判文书网）：华尔街英语培训合同纠纷一审判决（2022-05-07）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 3 月，广州一家公司（传音）与华尔街英语培训中心（上海）有限公司签订《英语培训协议》，总价款 5 万元。2021 年 7 月起华尔街英语已无法正常开展培训课程且一直未退款，8 月 12 日全面停业。学员起诉后，广州市天河区人民法院一审判决确认《英语培训协议》于 2022 年 1 月 1 日解除，华尔街英语构成根本性违约，判令退还 5 万元款项及利息。</p>
+<p><strong>哪一步走错</strong>：机构端的错误和韦博同源——超长期限预收费撑起的商业模式，资金链一断就批量违约；学员端则是停业后先经历了几个月的「一直未退款」，把协商窗口耗尽后才起诉，期间利息损失和执行风险都在放大。</p>
+<p><strong>正确做法</strong>：正文第 5 节「特殊情况与应急」给出的路径是先协商、留证据、再升级。机构停业后要做三件事：第一时间书面（微信记录也算）提出解除合同并退费，固定合同、付款凭证、停业通知等证据；协商无果就向 12315 投诉并尽快起诉——本案判决确认「合同解除日」后，利息从解除日起算是写进判决的权益，拖得越久对手方财产越少；诉讼时把「根本性违约」的事实（停课、停业、失联）列清楚，法院支持解除合同和退费的倾向是稳定的。另外注意和韦博案同样的贷款问题：学费是分期贷款付的，退费判决不等于贷款自动结清，要同步与放贷方确认处理方案。</p>
+<p><strong>结果</strong>：法院确认协议于 2022 年 1 月 1 日解除，华尔街英语被判退还 5 万元及利息；但同期华尔街英语欠付学员学费的新闻屡见报端，判决能兑现多少取决于机构还有多少可执行财产——这正是正文「预付的钱越少越安全」的又一注脚。</p>
+<hr>
+<p>以上三个案例拼出同一条曲线：预付大额学费给机构（韦博）、被速成和外教宣传打动（哒哒）、机构出事后维权（华尔街英语-传音案）。正文给的替代路径更便宜也更抗风险——先定 CEFR 目标、用免费官方资源自学 90 天，报班只按短期、小额、可退的方式买。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

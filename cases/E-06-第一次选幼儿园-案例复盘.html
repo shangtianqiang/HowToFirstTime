@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>E-06 第一次选幼儿园 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">E-06 第一次选幼儿园 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：幼儿园把网购颜料掺进面点「提色」，247 名幼儿血铅异常，这家园连办学许可证都没有</a><a href="#sec-1">案例 2：幼儿园教师用针状物扎 4 名幼童，虐待被看护人罪获刑一年六个月，五年内禁止从事看护教育工作</a><a href="#sec-2">案例 3：孩子在滑梯上摔成九级伤残，幼儿园拿不出「尽到管理职责」的证据，被判赔偿 8 万余元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自甘肃省委省政府调查组通报（甘肃省人民政府网站发布）、央视网报道的刑事判决，以及河南法院网刊载的法院判决；教训部分对应 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%80%89%E5%B9%BC%E5%84%BF%E5%9B%AD.html">E-06 第一次选幼儿园</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：幼儿园把网购颜料掺进面点「提色」，247 名幼儿血铅异常，这家园连办学许可证都没有</h2>
+<ul>
+<li>来源：<a href="https://www.linxia.gov.cn/lxz/zwgk/fdzdgknr/hygq/rdhy/art/2025/art_5895ef333438485c8d16cd30d332140c.html">甘肃省人民政府网站（临夏州人民政府网站转载）：甘肃省委省政府调查组关于天水市麦积区褐石培心幼儿园幼儿血铅异常问题调查处置情况的通报（2025-07-21）</a></li>
+</ul>
+<p><strong>经过</strong>：天水市麦积区褐石培心幼儿园有在园幼儿 251 名、教职员工 34 名，未取得办学许可证就公开招生。2024 年初，园长朱某琳为了提高招生吸引力，想让食品色泽更好看，经投资人李某芳同意，授意厨师贺某霞网购颜料掺进食品，并把成品拍成照片、视频，持续发到微信群和朋友圈。贺某霞于 2024 年 4 月 23 日、2025 年 2 月 20 日两次网购黄色颜料 1200 克、红色颜料 1000 克（单价均为每 100 克 6.12 元）和绿色颜料 900 克（每 100 克 6.88 元），外包装上明确标着「不可食用」。厨师把颜料掺入面粉，做成玉米卷肠包和三色红枣发糕，从 2024 年 5 月到案发，平均每月 6 次提供给幼儿和教职员工食用。2025 年 7 月 1 日公安机关进园调查；7 月 12 日甘肃省成立省委省政府调查组提级调查。检测显示，两样面点留样的铅含量分别为 1340mg/kg 和 1052mg/kg，而《食品安全国家标准 食品中污染物限量》（GB 2762-2022）的铅限量指标是 ≤0.5mg/kg。截至 7 月 20 日 12 时，全园血铅异常幼儿 247 名、教职员工 28 名，其中 235 名幼儿住院治疗。</p>
+<p><strong>哪一步走错</strong>：园方错在两处：没有办学许可证就开园招生；为了让食品「上镜」、便于发朋友圈招生，把包装上写着「不可食用」的颜料掺进孩子的面点。通报写明，这家园原本买过可食用的天然果蔬粉，每 100 克 5.04 元，比颜料还便宜，只是觉得掺颜料「更鲜亮」。家长这一侧的教训是：餐点照片拍得好看，证明不了伙食安全；一家无证园能公开招生，颜料面点吃了一年多才被查获，说明只看环境和宣传、不查证件，是选园时最容易踩的坑。</p>
+<p><strong>正确做法</strong>：正文开头一句话就是「先看办学许可和收费公示」；30 秒速查的「资质」「伙食」两条，分别要求看办学许可证、食品经营许可证和每周食谱、留样；第 1.2 节「实地看园」清单开头几项里就有「办学许可证挂在显眼位置」「食品经营许可证」。第 1.3 节「问问题」里要问清「伙食来源、是否留样」，常见问题 Q7 给了查伙食的三个抓手：食品经营许可证、每周食谱公示、留样记录。两证拿不出来、食谱不公示、不让看厨房的园，再漂亮也不要去。孩子吃出异常，按正文第 5 节「食物中毒」的路径：就医，保留餐食样本，拨 12315 和疾控部门。</p>
+<p><strong>结果</strong>：通报发布时，朱某琳、李某芳等人因涉嫌生产有毒、有害食品罪，6 人被依法执行逮捕，2 人被刑事拘留，3 人被取保候审，案件进一步侦办中。监管一侧，麦积区教育局被指对无证招生「视而不见」，当地市场监管所人员违规接受李某芳宴请并收受购物卡，每季度的食品安全检查流于形式；纪检监察机关对区教育局局长何旭、区市场监管局局长张海斌等 5 人立案审查调查，并对省、市、区相关负责人等 10 人立案问责。通报还披露，2023 届、2024 届已离园的 72 名幼儿中，已检验的 70 名里有 5 名血铅异常。</p>
+<h2 id="sec-1">案例 2：幼儿园教师用针状物扎 4 名幼童，虐待被看护人罪获刑一年六个月，五年内禁止从事看护教育工作</h2>
+<ul>
+<li>来源：<a href="http://tv.cctv.com/2018/12/28/ARTIved9U0CY53JvlIemZSz0181228.shtml">央视网报道：北京红黄蓝幼儿园虐童案一审宣判（2018-12-28）</a></li>
+</ul>
+<p><strong>经过</strong>：央视网报道，2018 年 12 月 28 日，北京市朝阳区人民法院依法对被告人刘亚男虐待被看护人案公开宣判。法院经审理查明，刘亚男是北京市朝阳区红黄蓝新天地幼儿园国际小二班的教师；2017 年 11 月间，她在所任职的班级内，使用针状物先后扎 4 名幼童，之后被查获归案。经刑事科学技术鉴定，这些幼童所受损伤均不构成轻微伤。法院以虐待被看护人罪一审判处刘亚男有期徒刑一年六个月，同时禁止她自刑罚执行完毕之日或者假释之日起五年内从事未成年人看护教育工作。</p>
+<p><strong>哪一步走错</strong>：教师把针扎当成对待孩子的手段，是这起案件的罪责所在。对家长来说，难处在于它发生在教室里、家长看不到：针扎留下的损伤连轻微伤都够不上，孩子回家不说，或者说了家长没当真，事情就会一直藏在教室里——直到刘亚男被查获时，被扎的孩子已经有 4 名。</p>
+<p><strong>正确做法</strong>：正文常见问题 Q6 说判断老师要「看是否持教师资格证、说话是否耐心、孩子是否愿意亲近，问师生比和流动率」；第 1.3 节「问问题」清单里有「是否有监控，家长能否查看」。选园时把这两项问实：老师有没有证、带班老师换得勤不勤、监控家长能不能看。入园后每天接孩子时留意身上有无不明的针眼、淤青；孩子突然抗拒入园、夜里反复惊醒时，别只当成正文常见问题 Q9 说的入园不适应，先蹲下来问清楚。一旦怀疑，按正文第 5 节写明的路径走：「疑似虐童：立即报警，向教育局投诉，保留证据」。</p>
+<p><strong>结果</strong>：刘亚男获刑一年六个月，刑满或假释后五年内不得再从事未成年人看护教育工作。4 名孩子身上的损伤够不上轻微伤，但虐待被看护人罪照样成立——对幼童下手，不需要等到「伤得重」才有人管。</p>
+<h2 id="sec-2">案例 3：孩子在滑梯上摔成九级伤残，幼儿园拿不出「尽到管理职责」的证据，被判赔偿 8 万余元</h2>
+<ul>
+<li>来源：<a href="https://rmft.court.gov.cn/2050/gzdt/866.jhtml">河南省人民法庭信息网（来源：西平县人民法院）：幼儿玩耍受伤 学校被判担责（2020-05-13）</a></li>
+</ul>
+<p><strong>经过</strong>：2019 年 4 月 10 日下午，王某某在河南省西平县某幼儿园的滑梯上玩耍时摔伤，住院治疗 37 天，医疗费和后续治疗费等共计 96767.71 元，经法医临床司法鉴定为九级伤残。幼儿园主动付给家长 16000 元，其余赔偿谈不拢，王某某的父亲起诉到法院。西平县人民法院盆尧法庭审理后认为：按照当时施行的《侵权责任法》第三十八条，无民事行为能力人在幼儿园受到人身损害，幼儿园应当承担责任，除非能证明自己尽到了教育、管理职责；这家幼儿园辩称伤害是孩子「未经老师允许、不遵守游戏规则所致」，却并未提供证据予以证明，免责理由不能成立。法院判决幼儿园赔偿王某某各项损失共计 80767.71 元。</p>
+<p><strong>哪一步走错</strong>：园方在孩子摔伤后，把原因归结为学龄前的孩子「不遵守游戏规则」；到了法庭上，又拿不出任何证据证明自己尽到教育、管理义务。法律把举证责任放在幼儿园一边——无民事行为能力的孩子在园受伤，先推定园方有责，园方举证不了就担责，现行《民法典》第一千一百九十九条延续了这一规则。</p>
+<p><strong>正确做法</strong>：这正是正文第 5 节「孩子受伤：要求园方说明并查看监控，必要时就医报警」的用武之地——先送医、留好病历和票据，再要园方说明经过并调取监控。风险要在选园阶段就往下压：第 1.2 节「实地看园」要看「户外活动场地」「消防通道畅通」「门禁和接送制度」；第 1.3 节要问「孩子生病、受伤怎么处理」；正文避坑提醒「不签合同：收费、退费、责任要有书面约定」，把园方的看护责任写进书面协议。谈不拢赔偿时，像王某某的父亲一样起诉，举证责任在园方。</p>
+<p><strong>结果</strong>：幼儿园在已付的 16000 元之外，再赔 80767.71 元，96767.71 元损失全部由园方承担。孩子住院 37 天、留下九级伤残，赔偿金补不回身体上的损伤——户外活动时老师有没有在看，差别就是这么大。</p>
+<hr>
+<p>以上案例对应正文的三条底线：选园先查证件，办学许可证和食品经营许可证缺一不可，无证园不仅随时可能关停，还可能游离在监管之外；伙食和师资要看实物、看证件、看监控，照片和装修都说明不了问题；孩子在园受伤或疑似被虐待时，先就医、再调监控、留证据，该报警报警，该起诉起诉，法律把举证责任放在了幼儿园一边。孩子升入小学后的「学位」「赞助费」骗局和校园受伤的责任认定，见 <a href="E-07-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%80%81%E5%AD%A9%E5%AD%90%E4%B8%8A%E5%B0%8F%E5%AD%A6-%E6%A1%88%E4%BE%8B%E5%A4%8D%E7%9B%98.html">E-07 第一次送孩子上小学 · 案例复盘</a>。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

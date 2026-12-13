@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>I-09 第一次发短视频/开直播 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">I-09 第一次发短视频/开直播 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：直播间卖「糖水燕窝」，退一赔三 6198 万，直播方和品牌方各被罚数十万</a><a href="#sec-1">案例 2：偷拍取快递女子编造「出轨快递员」，110 个微信群扩散，两人各获刑一年</a><a href="#sec-2">案例 3：16 岁少年两个多月打赏主播近 160 万，天津三中院二审中促成全额返还</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自市场监管处罚通报和法院判决报道；教训部分对应 <a href="../book/09-%E6%95%B0%E5%AD%97%E4%B8%8E%E7%BD%91%E7%BB%9C/I-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8F%91%E7%9F%AD%E8%A7%86%E9%A2%91%E4%B8%8E%E5%BC%80%E7%9B%B4%E6%92%AD.html">I-09 第一次发短视频/开直播</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：直播间卖「糖水燕窝」，退一赔三 6198 万，直播方和品牌方各被罚数十万</h2>
+<ul>
+<li>来源：<a href="https://china.cnr.cn/gdgg/20201223/t20201223_525372672.shtml">央广网转广州市市场监管局：辛巴直播带货即食燕窝事件调查处理通报（2020-12-23）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 11 月，一名在主播「辛巴」直播间购买燕窝的消费者反映「燕窝里都是糖水」，怀疑产品造假；几天后，「辛巴」和一直负责燕窝销售的主播「时大漂亮」在直播间回应称燕窝没有问题。此后职业打假人王海把直播间销售的茗挚牌即食燕窝送去检测，结果显示蔗糖含量 4.8%、成分表碳水化合物 5%、蛋白质成分为 0%，不符合燕窝各等级质量规定中蛋白质含量约在 30%–50% 之间的标准。11 月 27 日，「辛巴」通过个人微博发布声明，承认直播间销售的燕窝确实存在夸大宣传——燕窝成分不足每碗 2 克——表示道歉并向购买燕窝的消费者承诺「退一赔三」，共赔付 6198 万元。12 月 23 日，广州市市场监督管理局通报调查处理结果：主播「时大漂亮」推广商品「茗挚碗装风味即食燕窝」时，仅凭品牌方广州融昱贸易有限公司提供的「卖点卡」等内容加上个人理解进行直播推广，强调商品的燕窝含量足、功效好，未提及商品的真实属性为风味饮料；涉事直播间开办者广州和翊电子商务有限公司和融昱公司在直播活动中均存在引人误解的商业宣传行为，市场监管部门责令停止违法行为，拟分别处以罚款 90 万元和罚款 200 万元的行政处罚。通报同时显示，经涉案商品产地的市场监管部门抽检，该商品 13 个项目符合相关质量标准要求，但商品标签存在瑕疵。</p>
+<p><strong>哪一步走错</strong>：主播把「夸大宣传」当成带货话术的一部分——正文避坑「直播夸大宣传：『全网最低』『用了保证有效』这类话术属于虚假或引人误解的宣传，带货要担责」的「担责」在这案里具体为：直播方和品牌方被责令停止违法行为、拟分别罚款 90 万元和 200 万元，主播方承诺「退一赔三」共赔付 6198 万元。值得注意的是，通报认定商品本身符合风味饮料的质量标准，问题出在「只念卖点卡、不说真实属性」——正文 2.4「不对商品性能、销量、用户评价做虚假或引人误解的介绍」不是平台规矩，通报引用的《反不正当竞争法》第八条第一款写的就是这一条。</p>
+<p><strong>正确做法</strong>：带货前按正文 2.6 走完资质核验和商品把关：看检测报告、核实供应商资质、留好宣传话术的依据（正文「照实说，留证据」）；直播口播里每个「保证」「最低」都要能拿出证据。出事后的路径是先赔后查：主动召回退赔能把民事责任控制在范围内，行政处罚则躲不掉。</p>
+<p><strong>结果</strong>：通报拟对直播方罚款 90 万、品牌方罚款 200 万；主播方承诺的「退一赔三」共赔付 6198 万元。6198 万这个数字，就是「夸大宣传」四个字的真实价签。</p>
+<h2 id="sec-1">案例 2：偷拍取快递女子编造「出轨快递员」，110 个微信群扩散，两人各获刑一年</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2021/0430/c1008-32093284.html">人民网：一审宣判！两被告人犯诽谤罪获刑一年（2021-04-30）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 7 月 7 日，郎某某在杭州余杭区某快递驿站用手机偷拍正在取快递的谷某某并发到微信群；何某某冒充谷某某与自己的微信号聊天，两人分别冒充谷某某和快递员，捏造谷某某结识快递员并多次发生不正当性关系的微信聊天记录，还配造「赴约途中」「约会现场」的视频图片，发布数十张截图。信息扩散到 110 余个微信群（群成员 2 万余人），多个公众号转载；微博话题「被造谣出轨女子至今找不到工作」阅读量达 4.7 亿。谷某某报案后，两人被行政拘留；因情节严重危害社会秩序，案件由自诉转为公诉。2021 年 4 月 30 日，杭州市余杭区法院以诽谤罪当庭宣判：郎某某、何某某各判处有期徒刑一年、缓刑二年。</p>
+<p><strong>哪一步走错</strong>：把「随手拍路人＋编段子」当成流量素材——正文 Q6「发布前要征得对方同意。打码能降低风险，但不等于替代同意」和 2.4「画面里出现路人，提醒或遮挡后再继续」管的是「拍到」，这案管的是「拍到之后做什么」：编造、拼接、配文字，性质从侵权跳到犯罪。正文红线清单第一项「谣言」的边界，这案给出了权威说法：网络诽谤「严重危害社会秩序」的，可以由自诉转为公诉——余杭这起案件经检察机关指导发出检察建议后，公安机关以涉嫌诽谤罪立案侦查，追诉的责任由司法机关承担，不再只靠受害人自己去起诉。</p>
+<p><strong>正确做法</strong>：街拍、直播、Vlog 里出现路人正脸的，先取得同意或干脆删掉（正文 1.2「出镜的亲友都同意露脸」）；拍到的素材只用于真实记录，不加工成「故事」。被造谣的一方按正文 Q11 和 5 的路径：报案、固定证据（本案谷某某的报案正是案件进入公诉的起点）、要求平台删除，赔偿和追责交给司法。</p>
+<p><strong>结果</strong>：两人各获刑一年、缓刑二年，主动赔偿谷某某。4.7 亿的话题阅读量救不回受害人的工作和生活，但让「网暴式造谣」从道德问题变成了刑事案件。</p>
+<h2 id="sec-2">案例 3：16 岁少年两个多月打赏主播近 160 万，天津三中院二审中促成全额返还</h2>
+<ul>
+<li>来源：<a href="http://legal.people.com.cn/n1/2020/0716/c42510-31786269.html">人民网法治频道：以案说法｜未成年人打赏主播近160万巨额款项能否追回？（2020-07-16）</a></li>
+</ul>
+<p><strong>经过</strong>：刘某生于 2002 年、初中辍学。2018 年其父车祸后让他帮忙打理生意；2018 年 10 月 23 日至 2019 年 1 月 5 日，他使用父母用于生意资金流转的银行卡，向某直播平台累计打赏近 160 万元。父母发现后要求平台退款被拒，起诉后一审仅判退还部分金额；上诉至天津市第三中级人民法院后，经多番沟通协调，当事双方达成庭外和解，原告申请撤回起诉——涉案公司自愿返还近 160 万元打赏款项并已履行完毕。最高法《关于依法妥善审理涉新冠肺炎疫情民事案件若干问题的指导意见（二）》明确：限制民事行为能力人未经监护人同意打赏，支出与其年龄、智力不相适应的款项，监护人请求返还的，法院应予支持。</p>
+<p><strong>哪一步走错</strong>：这案的三方都有 lesson：家长把生意银行卡和密码交给 16 岁孩子却没设任何支付管控；平台对明显异常的连续大额打赏未拦截（正文 2.4「不用抽奖、比礼物等方式暗示或鼓励用户大额打赏，不引诱未成年人打赏」对应平台义务）；孩子则在两个多月里，把家里用于生意资金流转的近 160 万元打赏给了主播。</p>
+<p><strong>正确做法</strong>：正文分人群「孩子偷打赏可按流程申请退款」的操作按 Q10 执行：先联系平台客服，提交监护人和子女的身份材料、亲子关系证明、打赏记录申请退款；平台处理慢的定期跟进并留好沟通记录，协商不成起诉——最高法的指导意见就是诉讼时的规则依据。事前防线：支付账户与孩子隔离、开支付限额、开青少年模式。</p>
+<p><strong>结果</strong>：近 160 万元全额返还。「退得回」不等于「随便花」——诉讼要几个月，教训是即时的。</p>
+<hr>
+<p>以上案例对应正文的三条主线：带货口播要有证据（2.4/避坑「夸大宣传」）、路人素材先授权且不加工（Q6/红线「谣言」）、未成年人打赏有法定退款通道（Q10/分人群）。正文 30 秒速查的「红线」清单，三条案例恰好各踩了一条。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

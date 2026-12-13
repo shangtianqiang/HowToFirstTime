@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>B-04 第一次过海关 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">B-04 第一次过海关 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：带 2.63 公斤象牙制品回国当礼物，「不知道违法」也判了刑</a><a href="#sec-1">案例 2：帮人带一箱「中药粉」换报酬，行李箱夹层里是 5185 克可卡因</a><a href="#sec-2">案例 3：20.2 公斤榴莲肉真空分装带回国，禄口机场最大一起截获</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决报道和海关现场通报；教训部分对应 <a href="../book/02-%E8%AF%81%E4%BB%B6%E4%B8%8E%E8%B7%A8%E5%A2%83/B-04-%E7%AC%AC%E4%B8%80%E6%AC%A1%E8%BF%87%E6%B5%B7%E5%85%B3.html">B-04 第一次过海关</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：带 2.63 公斤象牙制品回国当礼物，「不知道违法」也判了刑</h2>
+<ul>
+<li>来源：<a href="http://cpc.people.com.cn/n/2012/1205/c87228-19794388.html">人民网转重庆日报：携2.63公斤象牙制品回国 打工男被判两年徒刑（2012-12-05）</a></li>
+</ul>
+<p><strong>经过</strong>：2012 年 12 月 4 日，重庆市第一中级人民法院向媒体披露一起案件：36 岁的四川安岳人唐先生，2007 年起被公司派往尼日利亚的分部做厨师，其间以约 3 万元人民币购买了 14 件象牙制品。2012 年 1 月 17 日，他把这些制品分别放进酒盒、牛皮纸袋和塑料包，藏匿于随身携带的行李箱内，从尼日利亚经卡塔尔转机带回重庆，次日入境时被重庆海关查获——14 件象牙制品累计重 2.63 公斤，鉴定价值近 11 万元。庭审中他辩称「我真不知道携带象牙制品回国是违法的」，说当地象牙交易非常普遍且便宜，购买是打算回国作为礼物送给亲戚朋友。法院认定其违反海关法规、逃避海关监管，非法携带国家禁止进出口的珍贵动物制品入境，构成走私珍贵动物制品罪；鉴于其系初犯、主观恶性较小、社会危害不大，且到案后如实供述、认罪态度较好，依法从轻处罚。</p>
+<p><strong>哪一步走错</strong>：把「买来送人、不是卖」当成免责理由。象牙及其制品属于国家禁止进境物品，不管自用、送人还是转卖，无证携带入境就构成走私——正文 Q4「帮朋友带东西可以吗？」的答案权重在这里升级：连自己买的东西带进来都可能获刑，替别人带的更要当面验明。正文避坑「买象牙、玳瑁制品：濒危物种制品禁止贸易，可能触犯刑法」说的就是这条红线。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查「禁带：肉类、蛋、奶、新鲜水果、燕窝（罐装除外）、濒危动植物制品」——出关购物前先过一遍禁带清单，拿不准的按第一条「不确定就走红色申报通道」问关员，而不是买完再赌。已经在境外买了的，按规定留在当地或放弃，别抱着「查到再说」的心态过绿色通道——正文避坑「走错通道：带了超量物品走绿色通道，属于逃避监管」。</p>
+<p><strong>结果</strong>：唐先生犯走私珍贵动物制品罪，一审被判处有期徒刑 2 年、缓刑 3 年，并处罚金 1 万元，涉案象牙制品没收。「送人的礼物」变成了一份刑事判决书。</p>
+<h2 id="sec-1">案例 2：帮人带一箱「中药粉」换报酬，行李箱夹层里是 5185 克可卡因</h2>
+<ul>
+<li>来源：<a href="https://www.thepaper.cn/newsDetail_forward_14634245">澎湃新闻：一男子获刑15年！辩称&quot;被查获才知行李箱藏毒&quot;未被法院采信（2021-09-23）</a></li>
+</ul>
+<p><strong>经过</strong>：2019 年 7 月 20 日，陈某乘坐 CA908 航班抵京。海关在其托运行李箱夹层中发现 2 包白色粉末，鉴定为可卡因，净重 5185.02 克。他受境外网友「葱头」委托带回所谓「中药粉」，以此换取高额报酬，自称过海关时才知道箱内是毒品。北京四中院发布的典型案例认定：法院未采信其「不知情」的辩解（其多次供述存在矛盾），认定其构成走私毒品罪。</p>
+<p><strong>哪一步走错</strong>：接下「帮带行李换报酬」这个活儿的那一刻，风险就已经不可控——行李箱夹层里的东西你验不了，出了关境责任全在携带人身上。正文避坑「帮陌生人带行李：风险极高，坚决拒绝」和 Q6「帮朋友带东西可以吗？不建议。不明物品可能涉及毒品、走私，一旦查出，携带人承担责任」就是针对这种场景的。</p>
+<p><strong>正确做法</strong>：按正文 1.1 的纪律执行：自己的行李自己装、自己全程看管；任何人（包括「朋友的朋友」）提出有偿带货，一律拒绝；出发前确认行李里只有自己的物品。已经接了不明行李的，在值机前当面开箱查验，验不清就交回并脱身——这才是正文 Q6 答案「携带人承担责任」的唯一避法。</p>
+<p><strong>结果</strong>：陈某犯走私毒品罪，被判处有期徒刑 15 年、剥夺政治权利 3 年，没收个人财产 3 万元。同一篇报道还提到黄某从巴西携带约 24 公斤可卡因回国、2015 年被北京三中院一审判处死刑的先例——「帮个忙」的代价没有上限。</p>
+<h2 id="sec-2">案例 3：20.2 公斤榴莲肉真空分装带回国，禄口机场最大一起截获</h2>
+<ul>
+<li>来源：<a href="http://jsnews.jschina.com.cn/shms/201805/t20180508_1584720.shtml">中国江苏网：携带20公斤榴莲肉入境时被没收（2018-05-08）</a></li>
+</ul>
+<p><strong>经过</strong>：2018 年 5 月，一名旅客乘坐来自新加坡的 TR180 航班抵达南京禄口机场，随身携带 20.2 公斤新鲜榴莲肉，用塑料盒分装、贴着「机器真空包装，无味，可带出国」的中文标签——因为新加坡榴莲便宜，他买了准备分送亲友。金陵海关旅检关员当场截获，这是禄口机场截获榴莲量最大的一次；榴莲送实验室检验后销毁。</p>
+<p><strong>哪一步走错</strong>：把「真空包装＋无味＋商家说能带」当成检疫豁免——商家标签是营销话术，不是检疫审批。新鲜水果禁止携带入境的原因是可能携带有害生物，与包装方式、气味无关。正文 Q4「可以带水果、肉类回国吗？不可以。新鲜水果、蔬菜、肉类、蛋、奶等动植物产品禁止携带入境」写得明白；正文避坑「带肉制品、水果：检疫犬能闻出来，轻则没收重则罚款」的「重则」还包括罚款和信用记录。</p>
+<p><strong>正确做法</strong>：按正文 1.1「不携带肉类、水果、种子、土壤入境，避免检疫风险」执行，境外买水果就地吃完或送当地朋友； vacuum 包装食品看清是否属于「罐装燕窝除外」这类少数许可情形，拿不准就按 30 秒速查第一条走红色通道问关员。被截获的配合处理，按正文 5「物品被扣：索取扣留凭单，按通知办理退运、补税或放弃」。</p>
+<p><strong>结果</strong>：20.2 公斤榴莲全部截获销毁，旅客损失了果钱，还耽误了通关——「送亲友的心意」没送出去，换来禄口机场的截获纪录。</p>
+<hr>
+<p>以上案例对应正文的三条底线：禁带名录之外没有「商家说能带」；象牙等濒危制品带进门就是走私，自用送人都一样；任何人的行李都不帮带——报酬越高，夹层里的东西越危险。通关的动作正文 30 秒速查已经写全：不确定走红色通道，超额如实申报，12360 热线随时可问。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>F-02 第一次体检 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">F-02 第一次体检 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：体检报告写「未见异常」，1 年半后确诊肺癌晚期，体检机构因漏诊判赔 13.7 万元</a><a href="#sec-1">案例 2：花几百元找「枪手」代检入职体检，替检者伪造身份证获刑六个月，找人代检的劳动合同无效</a><a href="#sec-2">案例 3：医生承认体检报告「并非本人审核」，美年富海门诊部被责令改正、无放射诊疗许可被立案处罚</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院判决、权威媒体调查报道和卫健部门处理通报；教训部分对应 <a href="../book/06-%E5%81%A5%E5%BA%B7%E4%B8%8E%E5%8C%BB%E7%96%97/F-02-%E7%AC%AC%E4%B8%80%E6%AC%A1%E4%BD%93%E6%A3%80.html">F-02 第一次体检</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：体检报告写「未见异常」，1 年半后确诊肺癌晚期，体检机构因漏诊判赔 13.7 万元</h2>
+<ul>
+<li>来源：<a href="https://news.cctv.cn/2025/02/23/ARTIxesoYWRlCpcyb179M0uI250223.shtml">央视新闻：体检&quot;无问题&quot;，1年半后确诊癌症晚期，法院判了！（2025-02-23）</a></li>
+</ul>
+<p><strong>经过</strong>：陈某参加单位组织的体检，2019 年 11 月 25 日体检报告显示双肺&quot;未见异常&quot;。2021 年 4 月 16 日再次体检发现异常，同年 6 月 3 日确诊左上肺低分化腺癌 IIIA 期。事后调阅 2019 年的胸部 CT 发现，当时肺部已存在约 12.5mm×12.3mm 的实质性结节，体检机构既没发现也没给出任何建议提醒。司法鉴定认定该机构影像诊断漏诊、导致错过最佳治疗时机，建议承担 85%–95% 责任。陈某起诉索赔约 35.6 万元，广州市天河区人民法院判决体检机构赔偿约 13.7 万元，双方服判息诉。</p>
+<p><strong>哪一步走错</strong>：机构把体检当成流水线生意，影像漏诊、报告无提醒——法院明确体检属于医疗行为范畴，诊疗注意义务不应低于疾病诊疗活动。而陈某这一侧的教训是：看到「未见异常」就再没复查过，漏诊拖成了晚期。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第一条「看医疗机构执业许可证，选公立医院体检中心或正规连锁」对应的就是本案被告这类民营门诊机构——资质核实之后再决定做不做；正文 Q7「报告有异常怎么办」和 0 秒速查「报告异常项按医生建议复查」反过来也成立：报告写&quot;未见异常&quot;不等于终身免疫，40 岁以上按正文加项建议把低剂量螺旋 CT 等专项做上，异常和存疑的影像隔期复查。保管好历年报告（正文避坑提醒「报告随手丢」），本案正是靠 2019 年的原始 CT 才做了漏诊鉴定。</p>
+<p><strong>结果</strong>：体检机构赔 13.7 万元并承担漏诊后果；陈某错过了 1 年半的治疗窗口——赔偿弥补不了病情，体检报告上的每一个&quot;未见异常&quot;都该被认真对待。</p>
+<h2 id="sec-1">案例 2：花几百元找「枪手」代检入职体检，替检者伪造身份证获刑六个月，找人代检的劳动合同无效</h2>
+<ul>
+<li>来源：<a href="http://news.cyol.com/gb/articles/2021-09/10/content_veAvQSl5W.html">中国青年报：体检找&quot;枪手&quot;要担法律责任（2021-09-10）</a></li>
+</ul>
+<p><strong>经过</strong>：2019 年，小宋、小冯参加教育系统公开招聘教师考试并通过笔试，担心体检不过，通过贴吧找人代检；小张为获利同意替检，并找办假证者伪造了这两人的居民身份证，在人才中心组织的体检中被工作人员识破报警。法院认定小张构成伪造身份证件罪，判处有期徒刑六个月、并处罚金 5000 元。同篇报道还提到：肖某 2010 年 7 月已确诊尘肺病，仍请人冒名顶替参加职业病上岗前体检、骗取健康证明入职一家煤炭公司，目的是入职后索赔；煤炭公司发现后与其解除劳动关系，因以欺诈手段订立的劳动合同无效，单位无须支付一次性伤残就业补助金及职业病诊断费用。</p>
+<p><strong>哪一步走错</strong>：把代检当成「几百元解决一件事」的灰色小忙。实际上替检要冒用他人身份——伪造居民身份证件直接触刑；被代检的一方隐瞒真实健康状况订立劳动合同，属欺诈，合同自始无效，出了职业病也没人赔。记者检索裁判文书网还发现，代检公司事后敲诈（报价 1000 元、检后索要三五千元否则向单位举报）也是常见套路。</p>
+<p><strong>正确做法</strong>：正文避坑提醒写明「轻信&quot;体检代检&quot;：违法，入职体检代检会被辞退」，本案把后果具体化了——不是&quot;辞退&quot;这么简单，替检者坐牢、求职者合同无效一无所获。身体指标真的不合格，按正文 1.2 节体检前 3 天的要求调整饮食作息、如实告知病史（「不告知病史：医生无法判断结果」），带病入职骗来的岗位，最后连工伤和职业病保障都拿不到。</p>
+<p><strong>结果</strong>：替检的小张获刑六个月、罚金 5000 元；肖某合同无效，伤残补助金和职业病待遇全落空；两位教师应聘者的考试资格也随之作废——一场几百元的&quot;代检&quot;，换来的是刑期、无效合同和失去的工作机会。</p>
+<h2 id="sec-2">案例 3：医生承认体检报告「并非本人审核」，美年富海门诊部被责令改正、无放射诊疗许可被立案处罚</h2>
+<ul>
+<li>来源：<a href="https://m.21jingji.com/article/20180801/429cef5f6bf4d1851d81cc77ef69d4b8.html">21世纪经济报道：美年健康深陷&quot;假医门&quot;，天河卫计局通报调查进展（2018-08-01）</a></li>
+</ul>
+<p><strong>经过</strong>：2018 年 7 月底，前员工谭女士举报广州美年富海门诊部用无资质人员上岗、违规出具体检报告。7 月 31 日广州市天河区卫计局通报调查进展：对举报涉及的三名医生现场询问并调取体检报告，医生陈某明确表示部分患者报告并非本人审核，机构&quot;涉嫌违规出具报告&quot;，现场发出卫生监督意见书责令立即改正；同时对门诊部涉嫌未取得放射诊疗许可开展放射诊疗服务（拍胸片等）的行为立案处罚；使用无资质人员上岗、冒用医生签名等问题继续调查。消息当日引发美年健康股价一字跌停，市值单日蒸发约 68 亿元。</p>
+<p><strong>哪一步走错</strong>：机构让报告签名的医生不看片子、无放射许可先开展放射检查——体检报告的主检医师审核签名是法定要求，形式签名等于造假。对消费者而言，&quot;大品牌连锁&quot;四个字不是资质本身。</p>
+<p><strong>正确做法</strong>：正文 0 秒速查「机构：看医疗机构执业许可证」之外，还要核对报告规范性——正文 5 节「体检纠纷：保留报告和缴费凭证，向卫健部门投诉」给出的是事后路径；事前可以按正文 1.1 节问清主检医师审核流程。报告上签名医师与实际接诊人员对不上、机构答不出&quot;谁审的片子&quot;，就是危险信号。</p>
+<p><strong>结果</strong>：门诊部被责令改正、因无放射诊疗许可被立案处罚，上市母公司市值蒸发约 68 亿元、收到深交所关注函；而那些当年拿着&quot;医生签名&quot;报告的体检者，可能至今不知道自己的片子没人看过。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

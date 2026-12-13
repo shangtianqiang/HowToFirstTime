@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>E-09 第一次照顾年迈父母 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">E-09 第一次照顾年迈父母 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：以「养老服务」为名预存消费，189 名老人的 562 万余元投给了建不成的「养老基地」</a><a href="#sec-1">案例 2：「以房养老」变成抵押房产去投资，吸收资金 2.98 亿余元、损失 1.68 亿余元，主犯被判无期徒刑</a><a href="#sec-2">案例 3：通道上高出地面的井盖绊倒老人致骨折，养老中心未做适老化改造，担责 60%</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院发布的养老诈骗犯罪典型案例和涉养老服务民事纠纷典型案例；教训部分对应 <a href="../book/05-%E5%AE%B6%E5%BA%AD%E4%B8%8E%E8%82%B2%E5%84%BF/E-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%85%A7%E9%A1%BE%E5%B9%B4%E8%BF%88%E7%88%B6%E6%AF%8D.html">E-09 第一次照顾年迈父母</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：以「养老服务」为名预存消费，189 名老人的 562 万余元投给了建不成的「养老基地」</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/369771.html">最高人民法院：人民法院重点打击六类养老诈骗犯罪典型案例·案例一肖开俊、陈荣集资诈骗案（2022-08-24）</a></li>
+</ul>
+<p><strong>经过</strong>：2016 年 6 月，肖开俊、陈荣与蔡新（已判刑）共谋以开展养老服务之名实施非法集资，先后成立自贡益寿园养老服务有限公司、四川归然养老服务有限公司，并在自贡市、内江市、攀枝花市等地设立分公司或营业网点。三人明知公司无融资资质、「养老基地」不可能建成使用，仍安排融资团队以养老服务名义，采取打电话、发传单、推介会、口口相传等方式，辅以发礼品、参观「养老基地」等手段，在自贡市等地公开集资。他们承诺支付每月 1%–3% 的固定收益、享有养老基地优先居住权和折扣及期满后返还本金，与集资参与人签订《预存消费协议》《预存合同》等，收取预存消费款，共吸收 189 名老年人 562 万余元。融资团队从集资款中提成 45%–50%，其余除用于公司运转外，被肖开俊、陈荣和蔡新等人分赃。本案由四川省自贡市自流井区人民法院一审，四川省自贡市中级人民法院二审：以集资诈骗罪判处肖开俊有期徒刑十三年，并处罚金人民币二十万元；判处陈荣有期徒刑十二年六个月，并处罚金人民币二十万元；责令肖开俊、陈荣退赔集资参与人经济损失。</p>
+<p><strong>哪一步走错</strong>：老人们看中的是「每月固定收益＋养老基地优先居住权」，签的是《预存消费协议》——看上去像办卡，实际上是向一家没有融资资质的公司交出养老钱。最高人民法院在案例的典型意义里写明：这类犯罪以预售养老床位、虚构养老服务项目等名义，通过办理会员卡、明显超过床位供给能力承诺服务、预交养老服务费用等手段，诈骗老年人钱财。两名被告人明知「养老基地」不可能建成使用，将集资款的 45%–50% 用于融资团队提成并按比例分赃，集资款未用于投资建设「养老基地」。子女一端的失误更常见：父母的养老安排自己没有参与，等知道时老人已经签了协议。</p>
+<p><strong>正确做法</strong>：选养老机构，先按正文 1.3「了解资源」核实养老机构等级和收费，再按常见问题 Q7「实地看机构资质和护理员配比」；遇到「预存」「返点」「优先入住权」这类说法，直接对照正文避坑提醒「轻信“养老返利”：非法集资，血本无归」。最高人民法院在同批案例二里给老年人的提示是「三看一抵制」：一看养老项目是否有登记、备案，二看养老项目是否真实合法，三看收益是否符合市场规律；抵制高利诱惑，拒绝非法集资——同时建议老年人谨慎投资高额返利项目，多与子女沟通商量。这句话反过来说就是：商量这一步，子女要主动做到前面。发现以养老服务名义非法集资的，不听、不信、不参与，及时向有关部门提供线索。</p>
+<p><strong>结果</strong>：肖开俊获刑十三年、陈荣获刑十二年六个月，各并处罚金二十万元，责令退赔。189 名老人的 562 万余元里，近一半被融资团队提成拿走，「养老基地」始终没有建成。</p>
+<h2 id="sec-1">案例 2：「以房养老」变成抵押房产去投资，吸收资金 2.98 亿余元、损失 1.68 亿余元，主犯被判无期徒刑</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/369771.html">最高人民法院：人民法院重点打击六类养老诈骗犯罪典型案例·案例四沈移平集资诈骗、顾乃祥非法吸收公众存款案（2022-08-24）</a></li>
+</ul>
+<p><strong>经过</strong>：2015 年 1 月至 2017 年 11 月，沈移平先后成立、收购上海俐煜金融服务信息有限公司、上海灿宏融资租赁有限公司，以投资经营德国米拉山奶粉、长青发公司等项目为幌子，以承诺高息回报为诱饵，通过借款方式向社会公众募集资金。2016 年下半年，沈移平推出「以房养老」项目，引诱投资客户将房产抵押给小额贷款公司获取抵押款，再将抵押款转投灿宏公司。顾乃祥为获取好处费，明知沈移平通过俐煜公司、灿宏公司向社会不特定公众吸收资金，仍引诱并帮助老年客户将房产抵押给小额贷款公司获取抵押款，再将抵押款转借给沈移平。截止案发，沈移平共计吸收资金 2.98 亿余元，造成集资参与人经济损失 1.68 亿余元；顾乃祥参与房产抵押 17 套，帮助沈移平吸收资金 5450 万元，未兑付总额 5006 万余元，投案后家属退缴 2954 万余元。沈移平集资诈骗案由上海市第二中级人民法院一审，宣判后在法定期限内没有上诉、抗诉，原判已发生法律效力：以集资诈骗罪判处沈移平无期徒刑，剥夺政治权利终身，并处没收个人全部财产；违法所得予以追缴，不足部分责令继续退赔。顾乃祥非法吸收公众存款案由上海市静安区人民法院一审，上海市第二中级人民法院二审：以非法吸收公众存款罪判处顾乃祥有期徒刑三年四个月，并处罚金人民币五万元；责令顾乃祥退赔违法所得，连同已冻结的钱款，按比例发还各集资参与人。</p>
+<p><strong>哪一步走错</strong>：老人把房本抵押出去换钱，再交给一家公司「理财」——房子的抵押权在小额贷款公司手里，理财公司资金链一断，房屋被行使抵押权，正如最高人民法院在典型意义里写的「钱房两空」。这套话术专门冲着老人来：「房本在家无用」「不耽误自住或出租」。而最高人民法院对这类案件的分析是，不法分子利用老年人金融防范意识较差的特点恶意设套。对子女来说，问题在于房产抵押这样的大事，自己往往是最后知道的人。</p>
+<p><strong>正确做法</strong>：家里的大额资产和证件，子女要和父母一起心里有数——正文 1.1「健康档案」要求把身份证、医保卡、病历、用药清单整理成册，房产证和重要合同也应同样归置、知道放在哪里；凡涉及抵押、担保、过户的决定，先放一放，全家商量后再办，并按正文 30 秒速查「法律：提前沟通意定监护和遗嘱，按民法典办理」把谁能替父母做主说清楚，别等到失能后才想起正文避坑提醒里的「不沟通意定监护：失能后无人有权代理」。日常陪伴本身就是防线：正文 2.4「日常照护」要求「保持社交，防孤独」「观察情绪和认知变化」，避坑提醒也写了「忽视情绪：老年抑郁常被当成“脾气不好”」。最高人民法院在这个案例后的提示里专门点到子女：投资理财时不要盲目被高收益诱惑，同时子女也要关心、照顾老人，国家、社会、家庭和个人联动起来，最大限度挤压犯罪分子「行骗空间」。</p>
+<p><strong>结果</strong>：沈移平被判无期徒刑、没收个人全部财产；顾乃祥获刑三年四个月、罚金五万元，家属退缴的 2954 万余元连同冻结钱款按比例发还。1.68 亿余元的经济损失背后，是一套套被抵押出去的房子。</p>
+<h2 id="sec-2">案例 3：通道上高出地面的井盖绊倒老人致骨折，养老中心未做适老化改造，担责 60%</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/zixun/xiangqing/425652.html">最高人民法院：涉养老服务民事纠纷典型案例·案例二马某某诉某养老中心经营场所、公共场所的经营者、管理者责任纠纷案（2024-02-20）</a></li>
+</ul>
+<p><strong>经过</strong>：马某某入住某养老中心时，养老中心对其进行了身体状况评估，「行走于平地」一项得分为 10 分/15 分；《莫尔斯跌倒评估量表》载明马某某近三个月内无跌倒记录，评估为「低度危险 标准防止跌倒措施」。某日，马某某在养老中心内通往卫生间的路上跌倒致骨折，经住院治疗后愈合。视频资料显示，该养老中心院内有一井盖，位置正对大门进出口，井盖及其下沿明显高于周边地面数公分，且处于日常通行道路上。马某某主张其系被井盖绊倒致受伤，起诉要求养老中心承担赔偿责任。审理法院认为，养老中心未对其经营场所进行适老化改造，其场所内通道上高于地面的井盖对老年人行动构成安全威胁，并导致马某某摔倒受伤，养老中心存在过错；根据其过错程度及对损害后果的参与度，酌定由养老中心承担 60% 的赔偿责任。</p>
+<p><strong>哪一步走错</strong>：一位经评估「行走于平地」得 10 分、「低度危险」的老人，摔在了通往卫生间的路上。最高人民法院指出，养老机构作为提供养老服务的经营场所的经营者，负有法定的安全保障义务，相较于一般经营场所，还应结合养老服务的特殊性、老年人的身体状况，对经营场所进行适老化改造，排查和消除可能对老年人造成危险和妨碍的安全隐患。家属一端的疏忽是：选机构时只看房间和报价，没有沿着老人每天要走的路线——床到卫生间、餐厅到活动区——实地走一遍。老人住在家里的同理：正文 30 秒速查「防跌倒：浴室扶手、防滑垫、夜灯、清除地面杂物」针对的，正是家里那些不起眼的高差和杂物。</p>
+<p><strong>正确做法</strong>：父母住在家里的，按正文 1.2「居家安全」逐项做：浴室装扶手和防滑垫、卧室到卫生间装夜灯、清除地面电线和杂物、准备拐杖或助行器、煤气电器定期检查。选养老机构的，按常见问题 Q7「实地看机构资质和护理员配比」，把通道、地面高差和扶手列为必查项，并问清入住评估怎么做、跌倒后怎样通知家属——同批案例四说明，养老机构事先开展入院评估、在《托养服务协议书》中约定老人突发疾病时及时通知家属并由家属决定送医或拨打 120，且夜间巡查发现老人摔倒后及时通知家属送医的，法院认定其已尽到救助义务，驳回了家属的赔偿请求。同批案例五则提醒预付费的风险：向某某与某公司签署《养老机构服务合同》，预缴养老费 3 万余元，约定在重庆的养老基地居住；第二年该基地暂停经营，老人非因本人意愿被安排至云南、四川等地，法院认定养老机构频繁变更服务地点违反合同约定，判决退还养老服务费 1 万余元——服务地点、变更安排和退费条件，签约前要写清楚。</p>
+<p><strong>结果</strong>：养老中心承担 60% 的赔偿责任。跌倒评估做了、分数也不差，老人还是在去卫生间的路上摔了——防跌倒看的是路和环境，不只是评估表。</p>
+<hr>
+<p>以上案例对应正文的三条主线：养老钱和养老方式的选择要子女参与（避坑「养老返利」/1.3/Q7）、大额资产和法律安排提前沟通（30 秒速查「法律」/1.1/避坑「不沟通意定监护」）、防跌倒要落到实处（30 秒速查「防跌倒」/1.2）。正文分人群里还有一句提醒：「兄弟姐妹多的分工照护，别全压在一个人身上，照护者也要防垮」——老人身边有人、有人商量，骗子和隐患才更难得手。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

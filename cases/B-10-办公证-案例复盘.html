@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>B-10 办公证 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">B-10 办公证 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：10 分钟签完一摞「全权委托」公证，住了 35 年的房子被卖掉</a><a href="#sec-1">案例 2：9 名公证员成&amp;quot;套路贷&amp;quot;帮凶，68 人 70 套房被骗 1.78 亿，主犯判无期</a><a href="#sec-2">案例 3：拿着伪造的法院调解书办公证，窗口当场被识破</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自人民日报（人民网）、央视网和新华社等权威媒体报道；教训部分对应 <a href="../book/02-%E8%AF%81%E4%BB%B6%E4%B8%8E%E8%B7%A8%E5%A2%83/B-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8A%9E%E5%85%AC%E8%AF%81.html">B-10 第一次办公证</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：10 分钟签完一摞「全权委托」公证，住了 35 年的房子被卖掉</h2>
+<ul>
+<li>来源：<a href="http://politics.people.com.cn/n1/2017/0726/c1001-29428548.html">人民日报（人民网）：谁&quot;偷&quot;了老人的房子？（2017-07-26）</a></li>
+</ul>
+<p><strong>经过</strong>：2016 年 5 月，家住北京朝阳区新源西里社区、已在这套房里住了 35 年的李阿姨，经人介绍认识了自称&quot;北京店网副总裁&quot;的广某。对方推荐的&quot;以房养老&quot;项目号称：房产证做 3 个月抵押贷款借钱给他，就能领 5% 月息、净赚近 50 万元利息。随后&quot;委托代理人&quot;龙某陪李阿姨到北京某公证处，在他的催促下，李阿姨不到 10 分钟就签字按手印公证了厚厚一摞预先备好的文书——包括一份全权委托书：解除抵押、买卖、产权登记、缴税、网签、过户、提款、转委托全由龙某代办，公证员始终没告诉她签的是什么；除了一张 190 万元借条，所有文书都由龙某领取保留，李阿姨连副本都没有。2016 年 10 月 16 日，房主已变成陌生人的房子被人上门撬锁清房。致诚公益律师团队统计，类似&quot;理财抵押房产失房&quot;案件多达数十起，仅广某、龙某、王某这一条链就坑了 11 户老人。2017 年 5 月 3 日，司法部对北京市国立公证处作出处分，吊销两名曾为&quot;房诈&quot;办理公证的公证员执业执照；广某因涉嫌非法集资、诈骗罪被检察院批准逮捕。</p>
+<p><strong>哪一步走错</strong>：把公证当成&quot;走个流程的签字手续&quot;——不逐份看文书内容、不在意委托权限写了多大、连副本都不要。一份全权委托书加上强制执行债权文书公证，等于把房子连同处分权一起交了出去；而她全程只听见&quot;等着数钱&quot;。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「委托权限写&#39;全权&#39;图省事：权限越大风险越大，限定事项和期限更安全」和 Q5「权限写&#39;全权委托&#39;前想清楚边界」说的就是这份文书。按正文 2.2 节，签字前要把谈话笔录和每份文书逐条看清——公证员有义务讲清每份公证的内容和后果，看不懂就当场问，问不清就不签；办完按 2.3 节凭回执领取公证书副本，自己留一份。真正需要委托卖房的，把权限限定在单一事项、写明期限和价格底线，而不是&quot;一切处分权利&quot;。</p>
+<p><strong>结果</strong>：住了 35 年的唯一住房一天之内被强行腾退；11 户老人卷入同一条作案链，有人靠诉讼和异议登记暂时保住房子；司法部处分涉事公证处并吊销 2 名公证员执照，广某被批捕。</p>
+<h2 id="sec-1">案例 2：9 名公证员成&quot;套路贷&quot;帮凶，68 人 70 套房被骗 1.78 亿，主犯判无期</h2>
+<ul>
+<li>来源：<a href="http://m.news.cctv.com/2020/01/15/ARTIiQUikFyjjNI14GEyd52Q200115.shtml">央视网：骗 68 人 70 套房，公证员律师合伙助纣为虐！北京最大涉黑&quot;套路贷&quot;案一审宣判（2020-01-15）</a></li>
+</ul>
+<p><strong>经过</strong>：2013 年 9 月至 2018 年 9 月间，林国彬团伙以房产抵押贷款为名诱骗老年人，带他们到公证处一口气办三份公证：赋予抵押借款合同强制执行效力的公证、全权售房委托公证、解押抵押公证。凭这三份文书，团伙可以在老人不知情时直接申请强制执行、把房产过户到九州寰球等五家空壳公司名下再变现，共骗取 68 名被害人（大多数是老年人）的 70 套房屋，造成经济损失 1.78 亿余元。2019 年 9 月北京警方采取集中抓捕行动，陆续将 52 名犯罪嫌疑人悉数抓捕归案。2019 年 12 月 30 日，北京市第三中级人民法院一审宣判：林国彬犯组织、领导黑社会性质组织罪、诈骗罪、寻衅滋事罪、虚假诉讼罪、敲诈勒索罪，数罪并罚判处无期徒刑、剥夺政治权利终身、没收个人全部财产；9 名明知是&quot;套路贷&quot;仍协助办证的公证员以诈骗罪共犯判刑——公证员王纯获刑 5 年、罚金 10 万元（其 2016 年仅&quot;提成&quot;就达 190.7 万元），齐玮、王俊杰、杨益、李铁林各获刑 3 年 6 个月；涉案律师李春杰获刑 16 年、一名原民警庞笑天获刑 17 年，系列案 52 人获刑，11 人被判 15 年以上。</p>
+<p><strong>哪一步走错</strong>：对老人而言，错在把&quot;抵押贷款&quot;办成了&quot;三连公证&quot;——强制执行公证意味着欠债可以不经诉讼直接拍卖房子，全权委托公证意味着房子可以不经同意直接过户，两份文书叠加，法律保护被提前清零。对公证员而言，错在明知文书是套路贷工具仍按&quot;模板&quot;出证，公证书成了犯罪的第一道工序。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第一行「先打电话：办公证前打当地公证处电话报事项，问清材料和是否需预约」的意义在这里显形：被中介&quot;全程陪同&quot;推进公证处的，往往就是没走自己核实的那一步。涉及房产处分的委托公证，按正文 Q5 逐要素确认委托事项、权限范围、期限，坚决拆掉&quot;全权&quot;二字；对同一笔业务同时要求办&quot;强制执行公证 + 全权委托 + 解押公证&quot;组合的，按正文第 1.1 节想清楚用途——正常抵押贷款根本用不着全权卖房授权。行动不便的老人可按第 5 节申请公证员上门办理，而不是被&quot;接送&quot;到对方安排的公证处。</p>
+<p><strong>结果</strong>：68 名老人失去 70 套房产、损失 1.78 亿余元；主犯林国彬被判无期徒刑，9 名公证员作为诈骗共犯获刑，律师、民警等帮凶一并落网，52 人获刑——公证书盖的章再红，也盖不住刑事判决书。</p>
+<h2 id="sec-2">案例 3：拿着伪造的法院调解书办公证，窗口当场被识破</h2>
+<ul>
+<li>来源：<a href="https://www.xinhuanet.com/politics/2018-01/17/c_1122268912.htm">新华网转载人民日报：多部门将综合整治&quot;利用假证假人骗公证&quot;行为（2018-01-17）</a></li>
+</ul>
+<p><strong>经过</strong>：2017 年 6 月，一名中年女士到北京市中信公证处办理抵押借款公证，声称已离婚、没有离婚证，但出示了一份法院的离婚纠纷调解书，内容显示这套价值近千万的房产归她个人所有。公证员审看发现调解书字体、纸张、排版都不规范，生效日期也有问题；与法院核实后，调解书上的案号与法院存档的案号根本不是同一件案子，户口簿随后也被查出系伪造。原来这位女士并非离婚，而是丧偶——公婆还健在，她担心办理继承手续太复杂贻误商机，就自作聪明企图用假证件蒙混过关。同一篇报道里还有两单：一起是「丈夫带着假媳妇来办公证」，办理出售房产的委托公证，身份证等证件都是真的，但人证比对时发现「妻子」和证件有出入，询问孩子和家庭信息答不上来；还有学生用伪造学历办公证出国，被退学后反过来要求公证处赔偿留学费用。报道给出的行业背景：全国公证机构年办证量近 1400 万件，公证文书发往 180 多个国家和地区；据不完全统计，北京市公证行业的不诚信公证记录已达 600 多条；2017 年 8 月司法部下发《公证执业「五不准」的通知》，明确不准为未查核真实身份的申请人办理公证、不准未经实质审查出具公证书。</p>
+<p><strong>哪一步走错</strong>：以为公证只是&quot;对材料盖章&quot;的形式环节，伪造一份&quot;关键证明&quot;就能绕开继承、婚姻这类前置法律关系。但公证员的本职就是审查真实性与合法性——存疑的会向法院、民政等出证单位核查，查实伪造的不仅公证办不成，提供虚假材料骗取公证本身就要承担法律责任；用假学历办的公证书所支撑的留学，退学只是迟到的结局。</p>
+<p><strong>正确做法</strong>：正文 2.2 节「审查与核实：公证员审查材料真实性与合法性，存疑的会向有关单位核实」就是这单&quot;拦截&quot;的依据；反过来说，正文避坑提醒「材料带复印件就去：公证核对的是原件，原件原件原件」也在提醒，真实材料齐全才是顺利出证的前提。材料有瑕疵、权属有争议的，按正文第 1.1 节先向用件方和公证处问清替代路径（如继承权公证、亲属关系公证），而不是造假绕道；境外用途的按 2.4 节确认要附加证明书还是领事认证，办错重办的钱比材料费贵得多。</p>
+<p><strong>结果</strong>：千万元房产的抵押公证被当场拦下，伪造的调解书和户口簿被识破；当事人被列入公证行业不诚信记录，按《公证法》为虚假材料承担法律责任——公证处这一关拦住的不是手续，是一场官司。</p>
+<hr>
+<p>以上案例对应正文的三条主线：委托权限永远限定事项和期限，&quot;全权&quot;两个字值一套房；本人到场、逐条看清文书再签字，任何&quot;陪同办证&quot;的第三方都不该替你理解你签的是什么；公证员会审查也会核实，伪造材料骗公证的结果是拦下、拉黑和追责，而不是盖章。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

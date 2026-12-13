@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-10 第一次出差 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-10 第一次出差 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：出差「低住高报」三年，4 名员工套取 80 余万元被判刑</a><a href="#sec-1">案例 2：全所把虚报差旅费当「津补贴」，6 名干部被处分</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例一来自央视新闻（环球网转载）报道的刑事判决，案例二来自中央纪委国家监委网站刊发的党纪处分案例。教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-10-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%87%BA%E5%B7%AE.html">C-10 第一次出差</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：出差「低住高报」三年，4 名员工套取 80 余万元被判刑</h2>
+<ul>
+<li>来源：<a href="https://m.huanqiu.com/article/4RT1vDIAmIO">环球网转载央视新闻：虚报差旅费套取单位资金超 80 万元，4 人因职务侵占罪被判刑（2026-05）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年至 2024 年间，某事业单位的郭某、金某、黄某、张某 4 名工作人员利用出差住宿报销漏洞，反复操作同一套路：预订高价房型、实际入住低价房，再串通酒店或民宿老板返还差价，用虚高的发票向单位报销。4 人长期、多次虚增支出或使用虚假高价发票，造成单位财务账目虚假平账，套取资金合计 80 余万元，被直接侵吞、瓜分。2024 年 11 月 28 日，单位负责人向公安机关报案。案件移送成都高新区检察院审查起诉，检察机关确认 4 人不属于国家工作人员，排除贪污罪，按职务侵占罪提起公诉。</p>
+<p><strong>哪一步走错</strong>：把「住低价房、报高价发票」的差价当成不拿白不拿的外快，还以为是同事之间心照不宣的「惯例」。报销的本质是单位按实际支出补偿，发票上的数字就是向单位作出的承诺——虚构的每一分钱都是非法占有单位财物，单次几百元不起眼，三年累积就到了刑事追诉标准。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「超标住宿：超出标准部分自理，先审批再订」说的是反面——实际住多少报多少，发票金额与住宿水单一致；正文 2.5 报销一节要求「发票查验真伪，金额与标准一致」。想省差旅成本，走正文 30 秒速查的路：订公司差旅平台或协议酒店，省下的钱是公司的预算，不是个人的奖金。</p>
+<p><strong>结果</strong>：法院以职务侵占罪判处 4 人有期徒刑一年三个月至十个月不等，各并处罚金，判决已生效——80 余万元一分没落着，换来的是四个前科。</p>
+<h2 id="sec-1">案例 2：全所把虚报差旅费当「津补贴」，6 名干部被处分</h2>
+<ul>
+<li>来源：<a href="https://www.ccic.com/ztzl/ljcx/jzzm/art/2019/art_4ef71f3efaf04fff83f10e059ceae4c4.html">中央纪委国家监委网站（韩亚栋）：虚报差旅费的「小九九」不可打——中国纪检监察报，2019-12-18，中检集团转载</a></li>
+</ul>
+<p><strong>经过</strong>：2015 年 1 月至 2018 年 4 月，海南省文昌市农科所 6 名干部职工（含所长林先群、副所长黄海燕、报账员郑庆导）几乎每月虚报 4 至 5 次差旅费，每次多则五六百元、少则一两百元，全所累计虚报差旅费 116840 元、超标报销车辆燃油费 11400 元，合计 128240 元。手法包括把一次跨市县出差拆成两三次市内出差报销、没有出差也虚填差旅报销单——该所既无出差审批也无登记备案，「填报多少审批多少报销多少」。所长林先群个人虚报 25280 元，还把虚报来的钱当津补贴使。案发很偶然：文昌市委巡察组核对「农业科技 110」服务登记表，发现登记的出差地点与同一日记账凭证上的出差地点多次对不上。</p>
+<p><strong>哪一步走错</strong>：第一次虚报可能真是「跨市县出差不会处理，图方便」，但开了头就变成全所惯例，甚至演变成变相发补贴；所长认为「数额差别不大，不是什么问题」，审批层层失守。差旅报销的前提是真实出差加真实票据，拆分、虚填都是造假，金额小不改变性质。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第一条「制度：先看差旅标准：交通舱位、住宿上限、补贴、审批流程」，正文 1.2 清单里的「出差审批单截图」和 2.5 节「填报销单，粘发票，附行程单和审批单」就是给这种单位兜底用的——报销必须能和审批、行程对上账。真实发生的出差才报，一次出差就是一张单，别学「分身术」。</p>
+<p><strong>结果</strong>：2019 年 4 月，林先群受到党内严重警告、政务记过处分，另外 5 名违纪人员受到相应组织处理，违纪款被追缴；2019 年 10 月，海南省纪委监委将其问题公开通报曝光，全所持续三年的「惯例」一朝清零。</p>
+<hr>
+<p>以上案例对应正文的两条主线：报销的全部信用建立在「真实」二字上——真实出差、真实金额、真实发票，低住高报和虚填单子都是职务侵占或违纪；制度是保护也是凭证——先审批再订、行程单审批单留全，个人不碰差价，单位经得起巡察。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

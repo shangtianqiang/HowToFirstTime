@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-08 第一次学游泳 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-08 第一次学游泳 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：七旬老人携外孙女泳池溺亡，泳池经营者被判担责七成</a><a href="#sec-1">案例 2：遛狗时走进河道消力池溺亡，最高法指导案例 141 号：管理方不担责</a><a href="#sec-2">案例 3：三个孩子相约河沟捉虾，4 岁女童溺亡，监护人担主责、同伴各担 5%</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自最高人民法院指导性案例和法院判决报道；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-08-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%AD%A6%E6%B8%B8%E6%B3%B3.html">D-08 第一次学游泳</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：七旬老人携外孙女泳池溺亡，泳池经营者被判担责七成</h2>
+<ul>
+<li>来源：<a href="http://society.people.com.cn/n1/2022/0729/c1008-32488858.html">人民网转人民法院报：七旬老人泳池内溺亡赔偿责任如何划分？（2022-07-29）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 7 月 26 日晚，重庆的唐某某（年近七旬）携外孙女到小区泳池游泳，购票进入后在浅水区溺水，身旁游客发现其呼之不应后呼救；救生员将其抬上岸实施心肺复苏并拨打 120，抢救无效死亡，派出所确认系溺水死亡。泳池所属体育公司投保了公众责任险。此后家属与体育公司达成赔偿协议（公司承担全部责任、赔偿 70 万元），保险公司核定后按 50% 责任比例赔付 282146.4 元；体育公司起诉要求保险公司补足。重庆两江新区法院审理认定：体育公司作为经营者，在设施、设备、救生人员配置管理上有过错、未及时发现溺水，未尽安全保障义务，应承担 70% 责任；唐某某作为完全民事行为能力人、年近古稀且不擅游泳，却带着孩子下水、携带的辅助设备是儿童漂浮板，溺水时未有效呼救，自担 30%——最终体育公司获赔后仍需补足 112858.56 元。</p>
+<p><strong>哪一步走错</strong>：唐某某的错是「对自己状态误判」——正文 1.3「有心脏病、癫痫、皮肤病，先问医生」和避坑「过度依赖浮板：一直不脱板，学不会」两条规定各占一半：年近七十、不擅游泳、辅助设备只保孩子，这三条凑在一起就是正文要求下水前自问的完整清单。经营者一端的错在救生配置与管理（正文 1.1「看救生员是否在岗」的监管镜像）。</p>
+<p><strong>正确做法</strong>：下水前按正文 1.3 体检自评、热身、饭后一小时；家长带娃下水的，按分人群要求「全程一臂距离看护」的应该是会游泳的成年人自己——本案的漂浮板是给孩子的，老人却把它当成了自己的安全保障。经营者一侧，救生员在岗率和巡查密度是法院认定七成责任的核心事实。</p>
+<p><strong>结果</strong>：泳池公司担责 70%，扣除保险赔付后补足 11 万余元。浅水区不会「自动安全」——水不认年龄，只认准备。</p>
+<h2 id="sec-1">案例 2：遛狗时走进河道消力池溺亡，最高法指导案例 141 号：管理方不担责</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/fabu/xiangqing/263581.html">最高人民法院指导性案例第25批：指导案例141号支某1等诉北京市永定河管理处案（2020-10 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：2017 年 1 月，支某3 外出遛狗后失踪，当晚被发现溺亡于永定河拦河闸附近的消力池内——该消力池属于卢沟桥分洪枢纽水利工程，由北京市永定河管理处管理维护，事发地周边设有防护栏杆和警示标牌。家属起诉索赔。北京市丰台区法院一审驳回、北京二中院二审维持。最高人民法院将该案列为指导性案例第 141 号，裁判要点：消力池属于禁止公众进入的水利工程设施，不属于侵权责任法规定的「公共场所」；管理人已采取合理安全提示和防护措施的，完全民事行为能力人擅自进入造成自身损害，管理人不承担侵权责任。裁判理由强调：支某3 明知进入河道冰面有风险仍进入，属于过于自信的过失，「成年人应是自己安危的第一责任人」。</p>
+<p><strong>哪一步走错</strong>：正文避坑第一条「野泳：水库、河道没有救生员，水温复杂，危险」——这案把「危险」两个字讲到了司法层面的极限：连「我没让它危险、我挂了牌子拦了栏杆」的管理方都不用赔。消力池不是泳池，警示牌不是摆设，冰面下的水流和温差是正文说的「水温复杂」的极端版。</p>
+<p><strong>正确做法</strong>：野泳的一切风险自担不是吓唬——法律的回答是「管理人尽了提示义务后，你自己负全责」。想游泳按正文 2.1 进正规泳池：水深标识、救生员位置、紧急出口「看什么」三件套一样不能少；看到「禁止游泳」「水深危险」的牌子，它就是这案的裁判要点本身。</p>
+<p><strong>结果</strong>：一审驳回、二审维持，最高法定为指导性案例。这个案例的标题可以写成：野泳溺亡，连国家机关都不赔——因为法律把第一责任人的位置还给了成年人自己。</p>
+<h2 id="sec-2">案例 3：三个孩子相约河沟捉虾，4 岁女童溺亡，监护人担主责、同伴各担 5%</h2>
+<ul>
+<li>来源：<a href="https://paper.hebiw.com/epaper/hbrb/2013/05/15/RB03/story/432879.shtml">鹤壁日报：致1人溺水身亡，法院判决：溺亡儿童监护人担主责，同伴负次责（2013-05-15）</a></li>
+</ul>
+<p><strong>经过</strong>：河南淇县的三名儿童——6 岁的小亮、5 岁的小东、4 岁的小朵——2011 年 4 月 17 日上午相约到村边河沟捉虾。三人先在浅处玩耍，后来小东说别处有大虾大鱼， 大家走到了河桥下水深的地方；据小亮说，小东脱衣下水游泳，小朵也跟着下了水，游到河沟深处就没能上来。小东急忙上岸呼救，路人跳入水中把小朵捞了上来，经急救无效，年仅 4 岁的小朵不幸溺亡。小朵的父母将两名同伴及其监护人告上法庭，要求小东、小亮的监护人承担 60% 的赔偿责任、赔偿 80491.86 元。法院经审理判定：女童父母作为监护人没有尽到监护职责，应承担主要责任；两名同伴是造成女童脱离监护的原因之一，也应承担一定责任——酌定小亮、小东各承担 5% 的责任，赔偿原告死亡赔偿金、丧葬费各项损失合计 6281.3 元；该事件系共同过错，二被告承担连带赔偿责任；因二被告未满 10 周岁系无民事行为能力人，由其法定监护人承担赔偿责任。因原告小朵的父母具有重大过错，其要求精神赔偿的理由不足，法院不予支持。</p>
+<p><strong>哪一步走错</strong>：正文避坑「儿童无人看护：几分钟就可能溺水，家长要一臂距离」和分人群「带娃的……家长全程一臂距离看护、不交给大孩子」——这案里三个孩子最大的 6 岁、最小的 4 岁，没有一个成年人。「交给大孩子看」的侥幸，在判决书里被量化为监护人主责加精神损害赔偿落空。</p>
+<p><strong>正确做法</strong>：带孩子学游泳按正文 2.1–2.3 的顺序：正规场馆、浅水区、教练和家长双看护；野外水沟、水塘、河滩没有「浅水区」的概念——孩子问「能不能去河边玩」，答案参照本案判决书第一段。同伴家长一侧也要知道：孩子相约玩水出了事，同伴依过错分担次要责任（本案 5%）。</p>
+<p><strong>结果</strong>：监护人担主责，两名同伴各赔 5%（合计 6281.3 元），精神损害赔偿被驳回。80491.86 元的主张和 6281.3 元的判决之间的落差，量的是「监护缺位」在法律天平上的重量。</p>
+<hr>
+<p>以上案例对应正文的三条主线：只进有救生员的正规泳池（1.1）、野泳和禁止水域的一切风险自担（避坑/指导案例141号）、孩子下水成年人一臂距离（分人群/Q7）。正文 Q10 的溺水施救顺序——呼救、拨 120、用浮物施救、不盲目下水——是三案里每个现场最后都验证过的动作。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

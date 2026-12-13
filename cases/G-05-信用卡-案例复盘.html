@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>G-05 第一次用信用卡 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">G-05 第一次用信用卡 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：谎称银行员工代办「大额度信用卡」，办卡 46 张套现 1324 万</a><a href="#sec-1">案例 2：一条「ETC 异常」短信，72 小时盗刷 40 余人 100 余万，25 人获刑</a><a href="#sec-2">案例 3：差 69.36 元还清账单，被按全额罚息 317.43 元，二审改判返还</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自检察院指导性案例和法院判决报道；教训部分对应 <a href="../book/07-%E9%92%B1%E4%B8%8E%E6%B6%88%E8%B4%B9/G-05-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%94%A8%E4%BF%A1%E7%94%A8%E5%8D%A1.html">G-05 第一次用信用卡</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：谎称银行员工代办「大额度信用卡」，办卡 46 张套现 1324 万</h2>
+<ul>
+<li>来源：<a href="http://www.ynzhenkang.jcy.gov.cn/dxal/202407/t20240715_6561403.shtml">云南省镇康县人民检察院转发高检指导性案例：孙旭东非法经营案（检例第177号，2024-07 转载）</a></li>
+</ul>
+<p><strong>经过</strong>：2013 年间，孙旭东对外谎称是某银行工作人员，可以帮助不符合申办条件的人代办大额度信用卡。他与该行支行办卡员工王某君（在逃国外）商议，先帮申办人办储蓄卡、把孙旭东自己账户的钱转入凑存款达标，审核通过后转回，再帮申办人填写虚假工作单位和收入资料。办出信用卡后，他用在同乡经营的食品公司名下注册的 POS 机以虚构交易方式全额刷卡套现，截留部分作为「好处费」。通过这种方式，孙旭东为他人申办信用卡 46 张，套现资金共计 1324 万元；案发时 30 张信用卡持卡人逾期未还的套现资金达 458 万余元。最高人民检察院将此案列入第四十四批指导性案例（检例第177号）。</p>
+<p><strong>哪一步走错</strong>：申办人这一端的入口错误是正文 1.1 明令禁止的两件事——「不通过中介办卡，不交『包装费』」：所谓「内部关系办大额卡」的链条，一端是伪造收入资料（告知承诺制式的材料造假），另一端是把卡交给陌生人套现，钱没到手卡已被刷空，逾期上征信的还是持卡人本人。</p>
+<p><strong>正确做法</strong>：申卡只走银行官方渠道，材料自己填、信息必须真实（正文 1.1）；卡办下来自己激活、自己设置密码和交易提醒（正文 1.2），任何「帮你刷卡养额度」的提议都按 Q7 的口径拒绝——套现违反领用合约，情节严重的构成非法经营，本案的 POS 机方已经入刑。</p>
+<p><strong>结果</strong>：孙旭东以非法经营罪被追诉，成为最高检指导性案例；史悦等持卡人因信用卡诈骗罪获刑（史悦获刑五年八个月、罚金六万元）——「包装办卡」链条上的每一方都有罪名等着。</p>
+<h2 id="sec-1">案例 2：一条「ETC 异常」短信，72 小时盗刷 40 余人 100 余万，25 人获刑</h2>
+<ul>
+<li>来源：<a href="https://df.youth.cn/dfzl/202504/t20250422_15958811.htm">中国青年网转北京市朝阳区检察院：警惕NFC盗刷陷阱 北京相关案件25人获刑（2025-04-22）</a></li>
+</ul>
+<p><strong>经过</strong>：北京市朝阳区的李先生驾车时忽然收到银行交易提醒短信——他的信用卡在海南两家商户接连被刷了近三万元。经查，位于海南省某地的黎某、许某等 25 人利用手机 NFC 功能盗刷信用卡，72 小时内接连盗刷 40 余名被害人钱款 100余万元。本案 25 名被告人涉及绑卡、盗刷、取现三个环节：黎某与刘某某是「操盘人」，向许某等 5 人提供作案资金购买带 NFC 功能的手机，将网购虚拟手机号逐一绑定开通虚拟钱包，再通过群发「ETC 异常需登录恢复」等诈骗短信获取卡号、密码、手机号、验证码，把被害人的卡「绑进」手机钱包，静置三个月；许某等人联系邢某某等 8 名 POS 机主盗刷，钱款经结算账户转至陈某某等 7 人提供的银行账户，由「车手」取现或转出。检察机关以信用卡诈骗罪、掩饰隐瞒犯罪所得罪对 25 人提起公诉：一审判处黎某等 10 人有期徒刑十一年六个月至三年不等，邢某某等 15 人有期徒刑四年六个月至十个月不等；黎某等 11 人上诉后，北京市第三中级人民法院裁定驳回上诉、维持原判。</p>
+<p><strong>哪一步走错</strong>：被害人共同的一步是「在短信链接里填了卡号和验证码」——正文 30 秒速查「盗刷：立即挂失、报警、申诉」是事后动作，事前防线是正文 2.1「网购注意商户是否正规」和 1.2「开通交易提醒」：卡号＋密码＋验证码凑齐的那一刻，你的卡就等于装进了别人的手机。</p>
+<p><strong>正确做法</strong>：不点陌生链接、不在非官方页面输入银行卡信息和验证码（对应 I-01 的三不一多口径）；开通交易提醒让每一笔异常当场可见（正文 1.2）；发现盗刷立即按 Q8 执行——挂失冻结、保留交易记录、报警、向银行申请拒付。</p>
+<p><strong>结果</strong>：25 人获刑、主犯十一年六个月；40 余名被害人的损失经刑事追赃程序处置。「银行卡没丢、没刷、没借」也可能被盗刷——防线只剩一条：验证码谁要都不给。</p>
+<h2 id="sec-2">案例 3：差 69.36 元还清账单，被按全额罚息 317.43 元，二审改判返还</h2>
+<ul>
+<li>来源：<a href="http://china.cnr.cn/xwwgf/20180103/t20180103_524086057.shtml">央广网：信用卡69元欠款逾期10天生息317元 当事人告银行罚息不合理获改判（2018-01-03）</a></li>
+</ul>
+<p><strong>经过</strong>：李晓东 2012 年 11 月办理了一张建设银行信用卡。2016 年 5 月账单显示，当月他消费欠款 18869.36 元，因约定还款账户余额不足，建行自动扣款 18800 元，尚欠 69.36 元未还；10 天后他发现被扣了 317.43 元利息——银行按「全额计息」惯例，以全部消费额从入账日起每天万分之五计息，已偿还的 18800 元也被计息。李晓东认为申领时银行未告知罚息规定、条款未在重要提示栏显示，侵犯知情权、自主选择权，将银行方起诉到法院。一审法院驳回其诉讼请求；北京市第二中级人民法院二审采纳「透支利息即违约金且应当适当减少」的意见，认定对未偿款项占比很低、迟延时间较短的善意欠款消费者，银行全额计息不合理，于 2017 年 12 月 28 日终审改判：撤销一审判决，建行北京分行返还扣划的款项 253.75 元，驳回其他诉讼请求。</p>
+<p><strong>哪一步走错</strong>：差 69.36 元看起来是小事，但正文 Q2 的口径「未还部分按日息约万分之五计息，按月计复利」在全额罚息规则下被放大成了按 18869.36 元全额计息——还款差一分钱，利息按全部算。真正的错不是「还了 99.6%」，而是没有设自动全额还款、没有核对到账金额。</p>
+<p><strong>正确做法</strong>：正文 1.2 的两条免费保险用足：设置自动还款（绑储蓄卡全额扣款）、每月账单日核对消费明细（正文 2.2）确认到账金额覆盖全部欠款。已经产生争议的，按正文 5「年费争议/征信错误：核对条件，向银行申诉」，协商不成保留凭证起诉——本案证明息费过高的条款在法院是可以被调减的。</p>
+<p><strong>结果</strong>：李晓东拿回 253.75 元；这 253 元的官司促成了监管层对信用卡计息规则的重新审视。对普通持卡人的启示更直接：账单金额、还款金额、到账金额三核对，别让 69 元的差额变成 317 元的罚息和一场官司。</p>
+<hr>
+<p>以上案例对应正文的三条主线：办卡走官方渠道、材料真实不找中介（正文 1.1）；卡号密码验证码三件套谁要都不给，交易提醒常开（正文 1.2）；还款以「全额到账」为目标，最低还款和罚息的成本正文 Q2/Q3 已经算给你看。逾期上征信的影响（Q4、Q10）发生在上面每一个案子里。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

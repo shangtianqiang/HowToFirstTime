@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>D-06 第一次写论文 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">D-06 第一次写论文 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：两所名校硕士论文同题同图，一「代写」一「买卖」，学位证双双注销</a><a href="#sec-1">案例 2：花 5.4 万委托代写 SCI 论文，期刊没发出，法院判协议无效、全额退款</a><a href="#sec-2">案例 3：毕业两年后被撤销博士学位，学生告母校胜诉——法院撤的是「程序」，不是「抄袭」</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自高校官方处理通报的媒体转载、法院判决报道和教育部文件；教训部分对应 <a href="../book/04-%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%8A%80%E8%83%BD/D-06-%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%86%99%E8%AE%BA%E6%96%87.html">D-06 第一次写论文</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：两所名校硕士论文同题同图，一「代写」一「买卖」，学位证双双注销</h2>
+<ul>
+<li>来源：<a href="https://news.sciencenet.cn/htmlnews/2020/7/442675.shtm">澎湃新闻报道（科学网转载）：天大、厦大两份硕士学位论文高度雷同，两校撤销涉事学生学位（2020-07-11）</a></li>
+</ul>
+<p><strong>经过</strong>：天津大学软件学院 2018 届工程硕士刘宇宸，与厦门大学信息学院 2014 级软件工程领域工程硕士林鲤，两人的硕士学位论文题目完全相同——《基于 J2EE 的环保管理系统的设计与实现》，在标题、摘要、关键词、正文结构、内容及图表上雷同或高度相似，连致谢和参考文献都相仿。2020 年 7 月 8 日媒体曝光后，两校分别于 7 月 10 日晚发布调查处理通报：天津大学认定刘宇宸的论文存在由他人代写的事实，违反《高等学校预防与处理学术不端行为办法》（教育部令第 40 号），学位评定委员会审议表决撤销其 2018 年 6 月 26 日获得的工程硕士学位，收回学位证书；厦门大学认定林鲤存在买卖论文的学术作假行为，撤销硕士学位、撤回论文并注销学位证书。</p>
+<p><strong>哪一步走错</strong>：把学位论文当成可以外包的商品——一个买了别人的成品，一个卖了自家格子。教育部办公厅 2018 年《关于严厉查处高等学校学位论文买卖、代写行为的通知》（教督厅函〔2018〕6 号）早已写明：对参与购买、代写学位论文的学生给予开除学籍处分，已获得学历证书、学位证书的依法予以撤销并注销。这两份论文不是「查重没过」的小问题，而是连买家卖家两个源头都在同一场通报里现形——同题同图的雷同让两个「买家」互相咬出，谁都没跑掉。</p>
+<p><strong>正确做法</strong>：正文 2.3 节的写作纪律是逐条防线：先写提纲再填内容、每天固定字数不拖到最后、每引用一个观点立刻标出处——代写生意的入口正是「临时抱佛脚」（避坑提醒第一条）。数据不够就按 Q7 缩小研究范围或补做实验，而不是外包。已经交出去的论文若被抽检（Q10），确保数据真实、引用规范即可，抽检不合格的代价远比提前 3–6 个月好好写一稿大。</p>
+<p><strong>结果</strong>：两个硕士学位全部撤销，学位证书收回、注销；教育部随后援引此事向部属高校作出警示——「代写」和「买卖」在两份官方通报里都定性为学术作假，而非普通的写作质量问题。</p>
+<h2 id="sec-1">案例 2：花 5.4 万委托代写 SCI 论文，期刊没发出，法院判协议无效、全额退款</h2>
+<ul>
+<li>来源：<a href="https://news.sciencenet.cn/htmlnews/2021/12/471317.shtm">科学网（源自济南中院）：5.4万买SCI论文未果，把代写公司告了！法院这样判决（2021-12-22）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 5 月，李某（化名）与某公司签订《SCI 委托服务协议》，委托对方代为写作并投稿发表一篇 SCI 医学论文（《应用综合评价方法进行手术室护理质量控制的临床探讨》），约定 12 个月内被期刊接收，服务费 5.4 万元（不含版面费）一次性付清，合同还承诺赠送一件加分发明专利、逾期发表全额退款。到期论文没有被接收，李某催要退款无果，起诉到法院。济南市历城区法院审理认为，代写论文的委托内容违背公序良俗，双方协议无效，该公司基于无效协议取得的 54000 元服务费应予返还。</p>
+<p><strong>哪一步走错</strong>：双向的错——公司拿「包写包发、送专利、不成功退款」当卖点，李某则把论文当成可以花钱买到的交付物，还主动签了约、付了全款。判决书给出的定性比「退不退钱」更重要：这类委托自始违背公序良俗，合同无效；即便你是「受害者」一方，这单生意在法律上从签下那一刻起就不被承认。教育部、科技部、基金委也已将论文买卖代写列入科研失信行为，涉事人还可能面临撤稿、取消职称称号、记入失信档案的后续处理。</p>
+<p><strong>正确做法</strong>：正文第 6 节费用预算里，学位论文的正常开销只有查重、打印装订和文献数据库——没有「代写代发」这一项；真正该花的是 3–12 个月的时间（每天固定字数）。收到「包写包发」「送专利」类推销时，直接对照正文 Q3：引用别人的话都要标注出处，整篇买来的论文在学术体系里没有任何合法位置。若已经付费想止损，法院的裁判倾向是合同无效、款项返还，但「退钱」不等于「没参与」。</p>
+<p><strong>结果</strong>：协议被认定无效，54000 元全额返还；但李某的论文方向、已付的一年时间和这笔钱一样，全部沉没——法院同时提示，此类委托人的身份在监管层面也是失信风险点。</p>
+<h2 id="sec-2">案例 3：毕业两年后被撤销博士学位，学生告母校胜诉——法院撤的是「程序」，不是「抄袭」</h2>
+<ul>
+<li>来源：<a href="https://news.sciencenet.cn/htmlnews/2017/7/383469.shtm">中青在线报道（科学网转载）：北大女博士于艳茹被撤销学位诉母校终审胜诉（2017-07-27）</a></li>
+</ul>
+<p><strong>经过</strong>：于艳茹是北京大学历史学系 2008 级博士生，2013 年 7 月 5 日毕业获博士学位；其论文《1775 年法国大众新闻业的「投石党运动」》于毕业 18 天后在《国际新闻界》刊出。2014 年 8 月 17 日，该刊发布公告认定这篇论文大段翻译原作者论文并直接使用对方注释，构成严重抄袭。2015 年 1 月 9 日，北京大学学位评定委员会表决撤销其博士学位；她先后向校学生申诉委员会、北京市教委申诉均未获支持，2015 年 7 月起诉母校。2017 年 1 月 17 日海淀法院一审认为，北大作出决定前未充分听取其陈述和申辩，有违正当程序原则，且撤销决定仅列规范名称、未指明具体条款，判决撤销该决定；北大上诉后，北京市一中院 2017 年 6 月终审维持原判。</p>
+<p><strong>哪一步走错</strong>：抄袭是于艳茹的起点错——一篇在校期间发表的论文，让毕业近两年的博士学位仍被启动撤销程序，正文避坑提醒「抄袭不标：查重能查出来，后果严重」在这里有了时间维度：学位的追责期不随毕业典礼结束。但本案同时暴露了程序一侧的问题：校方在作出撤销决定前没有充分听取当事人陈述申辩，法律依据没有指明具体条款——程序违法足以让实体上有依据的撤销决定被法院推翻。</p>
+<p><strong>正确做法</strong>：对写论文的人，第一条还是正文的老规矩：每引用一个观点立刻标出处（2.3 节），转述也要注明（Q3），别让任何一段文字在毕业后还留有「可被追认成抄袭」的空间。万一被认定学术不端，按正文第 5 节的应急路径走：按学校程序申诉、提供原始数据和修改记录；申诉和诉讼要盯的正是本案争点——调查有没有给你陈述申辩的机会、处理决定有没有写明依据条款。学位被撤销属于可提起行政诉讼的事项，程序瑕疵是申诉时最有力的抓手。</p>
+<p><strong>结果</strong>：一审、二审均判决撤销北大的处理决定，于艳茹程序层面胜诉；北大回应尊重判决，同时声明「对任何违反学术道德、抄袭剽窃的行为绝不姑息」——学位证是否重新核发另行处理，抄袭认定本身并未被法院洗白。</p>
+<hr>
+<p>三个案例拼出论文作假的完整代价表：买或卖论文丢学位（天大/厦大通报）、花钱代写钱文两空（济南法院判决）、毕业多年仍可能被追缴学位（于艳茹案）。正文那句「提前 3–6 个月准备」不只是进度建议——按 2.3 节每天固定字数写出来的论文，才是唯一不用担心的版本。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

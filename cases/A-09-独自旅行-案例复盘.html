@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-09 第一次独自旅行 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-09 第一次独自旅行 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：跟了低价团，导游嫌购物少辱骂威胁，强迫交易罪获刑半年</a><a href="#sec-1">案例 2：不购票擅闯黄山未开发区域被困，首例有偿救援自掏 3206 元</a><a href="#sec-2">案例 3：客房藏着针孔摄像头连拍三家酒店，偷拍者被判非法使用窃照专用器材罪</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自法院宣判报道、最高人民法院典型案例和权威媒体报道；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-09-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%8B%AC%E8%87%AA%E6%97%85%E8%A1%8C.html">A-09 第一次独自旅行</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：跟了低价团，导游嫌购物少辱骂威胁，强迫交易罪获刑半年</h2>
+<ul>
+<li>来源：<a href="http://www.xinhuanet.com/politics/2018-06/12/c_1122970660.htm">新华网转载新京报：云南导游强迫游客购物获刑半年 警示低价游强买强卖（2018-06-12）</a></li>
+</ul>
+<p><strong>经过</strong>：2017 年 12 月 13 日至 15 日，游客参加昆明云迪国际旅行社导游李云带队的云南低价团。李云嫌游客购物少，当面辱骂「你低价团，给我的感觉就是在这骗吃骗喝」，还对不参加消费的游客不发放房卡、对发生争执的游客驱赶换乘车辆，迫使 8 名游客购物并消费「傣秀」自费项目，交易金额 15156 元。相关辱骂视频 12 天内被 60 余家媒体转载，影响恶劣。2018 年 6 月 10 日，云南省景洪市人民法院一审公开宣判。</p>
+<p><strong>哪一步走错</strong>：作为旅行经营者的李云，把辱骂、威胁、扣房卡当成「催单」手段，用强迫方式让游客掏钱——这是《刑法》里的强迫交易罪，不是「带团手法凶一点」。对游客一方，入口级的错误是被明显低于成本的团费吸引：低价团的利润本来就指望购物回扣填回去，购物少必然被施压。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「低价一日游：路上加价、强制购物，选正规旅行社并签合同」说的就是这种团——报名前先问团费够不够覆盖成本，签正规合同。行程中真遇到辱骂、威胁、不给房卡，按正文 30 秒速查的「求助：110 报警、120 急救、12345 政务热线」当场报警并保留录音、票据，事后还可以向文旅部门投诉索赔，而不是忍到行程结束自认倒霉。</p>
+<p><strong>结果</strong>：李云犯强迫交易罪，被判处有期徒刑 6 个月，并处罚金 2000 元；旅行社将其开除、罚款 3000 元并扣当团服务费，涉事旅行社和购物企业被责令暂停经营。这是云南省首例导游以强迫交易罪被判刑的案件。</p>
+<h2 id="sec-1">案例 2：不购票擅闯黄山未开发区域被困，首例有偿救援自掏 3206 元</h2>
+<ul>
+<li>来源：<a href="http://paper.people.com.cn/zgcsb/html/2019-07/08/content_1935014.htm">人民网·中国城市报：游客的「任性」，该由谁买单（2019-07-08）</a></li>
+</ul>
+<p><strong>经过</strong>：2019 年（报道刊发于 7 月 8 日），安徽游客王某某未购买门票，擅自进入黄山风景区未开发、未开放区域后被困。景区管委会组织救援，救援累计产生费用 15227 元。经审核，其中 3206 元由当事人个人承担，汇入管委会指定资金账户——这是黄山风景区《有偿救援实施办法》实施一年来开出的首例收费。报道同时引用《旅游法》第八十一条、第八十二条：旅游者接受救助后，应当支付应由个人承担的费用。</p>
+<p><strong>哪一步走错</strong>：把「人少景美」的未开发区域当成正规景点的平替，不购票、不走步道、不带装备就往里闯。一个人进入没有步道、没有通信覆盖的山区，一旦被困，救人是义务，但违规探险的账单要自己付——这正是正文开头把「徒步探险和无人区穿越等高危活动」列为不适用范围的原因。</p>
+<p><strong>正确做法</strong>：独自旅行按正文 2.3「白天游玩」走：按预约时间入园，看景区安全提示，迷路用地图 App 定位、问景区工作人员，不脱离正规线路。正文避坑提醒「深夜走小路：省几分钟，风险成倍增加」在这里是加强版——未开发区域连路都没有，风险不是成倍而是成量级增加。再按 1.1 行前准备买一份含紧急救援的旅游意外险，正文避坑提醒说得直接：「不买保险：几百元保费换紧急救援，值得」。</p>
+<p><strong>结果</strong>：王某某获救，承担救援费用 3206 元（总费用 15227 元），钱汇入管委会指定账户；黄山风景区以此确立违规探险有偿救援的先例，此后此类收费在黄山成为常态。</p>
+<h2 id="sec-2">案例 3：客房藏着针孔摄像头连拍三家酒店，偷拍者被判非法使用窃照专用器材罪</h2>
+<ul>
+<li>来源：<a href="https://www.court.gov.cn/shenpan/xiangqing/449581.html">最高人民法院发布：颜某平、颜某建非法使用窃照专用器材案（2024-12-11 发布）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 3 月起，颜某平、颜某建从电商平台购买窃照器材，安装进三家酒店的多个房间，通过手机 App 连接酒店 WiFi 远程实时观看、回放、下载录像，发现住客性行为即下载保存。2021 年 10 月 7 日，旅客唐某某发现房间里的设备后报警，案发。湖南省临武县人民法院审理后认定二人构成非法使用窃照专用器材罪。</p>
+<p><strong>哪一步走错</strong>：酒店、民宿客房是私密空间，拿针孔摄像头对着住客拍摄就是刑事犯罪——不论设备是自己装的还是别人装的，「只是装着看看」也构成非法使用窃照专用器材罪。对住客一方，教训反着读：谁都不能默认客房百分之百干净，尤其是没有消防和治安许可的小旅馆、无证民宿。</p>
+<p><strong>正确做法</strong>：正文 Q1「一个人住酒店安全吗？」要求选正规酒店、入住实名登记，进房先看门锁、猫眼和消防通道——把这条执行到细处：进房后对床、正对床的摆件、烟感、插座多看一圈，发现可疑设备立即拍照取证并报警（本案唐某某的做法就是标准动作），按正文 30 秒速查「求助：110 报警」处理。订房时执行避坑提醒「无证民宿：没有消防和治安许可，出事难维权」，只订正规平台上有执照、评价真实的店。</p>
+<p><strong>结果</strong>：颜某平被判处有期徒刑一年三个月，颜某建被判处有期徒刑一年，判决已生效；住客发现设备报警的处置直接终止了偷拍链条。</p>
+<hr>
+<p>以上案例对应正文的三条底线：明显低于成本的团不是便宜是陷阱；正规景区之外没有「说走就走」的野生路线，违规探险的账单自己付；住宿只选正规店，进房先查一圈，发现异常第一时间报警取证。真正省心的路径正文 30 秒速查已经写全：行程报备、正规住宿、证件和钱分开放、夜里不走偏僻路段、遇事拨 110。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

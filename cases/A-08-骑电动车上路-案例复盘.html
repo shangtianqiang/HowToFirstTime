@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>A-08 骑电动车上路 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">A-08 骑电动车上路 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：把电池带进卧室充电，凌晨起火 2 死 1 伤，车主犯失火罪获刑四年六个月</a><a href="#sec-1">案例 2：把电摩当电动车骑，无证无牌无保险，长沙首例行政拘留 2 日、罚款 1000 元</a><a href="#sec-2">案例 3：倒手 6 次的改装电动车充电爆炸，18 岁车主身亡，前车主和改装者连带赔偿 52.7 万元</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例来自北京日报客户端报道的法院终审判决、湖南日报报业集团华声在线报道的交警处罚通报和中国新闻网（来源：法治日报）报道的泰州两级法院判决；教训部分对应 <a href="../book/01-%E5%87%BA%E8%A1%8C%E4%B8%8E%E4%BA%A4%E9%80%9A/A-08-%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%AA%91%E7%94%B5%E5%8A%A8%E8%BD%A6%E4%B8%8A%E8%B7%AF.html">A-08 第一次骑电动车上路</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：把电池带进卧室充电，凌晨起火 2 死 1 伤，车主犯失火罪获刑四年六个月</h2>
+<ul>
+<li>来源：<a href="https://xinwen.bjd.com.cn/content/s6625c408e4b0181b998b8ad8.html">北京日报客户端：判了！北京一男子将电动车电池带回家充电，起火致两死一伤（2024-04-22）</a></li>
+</ul>
+<p><strong>经过</strong>：2023 年 4 月 6 日 22 时许，周某把绿能牌电动自行车的锂电池带进北京市丰台区的家中，放在北侧卧室桌上充电；4 月 7 日凌晨 4 时许，充电中的电池热失控起火。火灾致郭某（88 岁）、黄某（52 岁）两人经抢救无效死亡；六层住户陈某某下楼逃生时受重度吸入性损伤、烧伤、一氧化碳中毒。消防部门认定，起火原因系锂电池充电过程中热失控引燃周边可燃物。丰台区人民法院一审认定周某犯失火罪，鉴于其有自首情节、认罪认罚并获部分被害人谅解，判处有期徒刑四年六个月；北京市第二中级人民法院二审驳回上诉、维持原判。</p>
+<p><strong>哪一步走错</strong>：把电池当成了可以随手搬进卧室的「充电宝」。锂电池热失控从冒烟到轰燃只有几十秒，而火发生在凌晨 4 点、人在睡梦中的卧室里——楼下邻居下楼逃生都被烧伤，留给他自己的逃生窗口是零。充电棚再远、再麻烦，也远不过一次火灾的代价。</p>
+<p><strong>正确做法</strong>：对应正文 Q5「能在楼道里充电吗？不能。禁止在高层民用建筑公共门厅、疏散走道、楼梯间、安全出口停放电动自行车或充电」和 Q6「电池能带回家充吗？不建议。电池起火多在室内充电时发生，应使用室外集中充电设施」；对应避坑提醒「电池入户：一旦起火，逃生时间只有几十秒」。万一电池冒烟，按正文第 5 节：立即断电，撤离并拨 119，不用水直接扑救锂电池。</p>
+<p><strong>结果</strong>：有期徒刑四年六个月，两条人命，一位邻居重伤。充电棚就在楼下，一步之差变成四年半的铁窗。</p>
+<h2 id="sec-1">案例 2：把电摩当电动车骑，无证无牌无保险，长沙首例行政拘留 2 日、罚款 1000 元</h2>
+<ul>
+<li>来源：<a href="https://hunan.voc.com.cn/news/202103/24134887.html">华声在线（湖南日报报业集团）：长沙首例！男子无证驾驶电动摩托车被拘留（2021-03-24）</a></li>
+</ul>
+<p><strong>经过</strong>：2021 年 3 月 23 日早上 7 时 50 分左右，长沙天心交警大队在芙蓉路中意路口开展电动自行车集中整治，55 岁的石某骑着一辆红色两轮电动摩托车被拦下——他没有取得机动车驾驶证，车辆无牌照、未购买交强险。依据《道路交通安全法》第九十九条第一款第一项及第二款，石某被处以行政拘留 2 日、罚款 1000 元，成为长沙首例无证驾驶电动摩托车被拘留的案例。交警同时在通报里说明：电动摩托车属于机动车，驾驶人须持摩托车驾驶证并购买交强险；市民购车时要看合格证，分清电动自行车与电动摩托车。</p>
+<p><strong>哪一步走错</strong>：凭外观和商家口头说法把电摩当成了非机动车——「不就是电动车吗」。合格证上白纸黑字写着车辆类型，他没看；无证、无牌、无交强险三样占全。被查的那一刻，处罚标准已经按机动车来算，而他的驾照本上什么都没有。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「商家把电摩当电动车卖：看合格证，不看口头承诺。需要驾驶证的车型，无证上路会被罚」；对应 0. 30 秒速查「先分类：有脚踏、时速≤25 km/h、功率≤400 W 的是电动自行车」「驾驶证：电动轻便摩托车要 F 证，电动摩托车要 E 证，还要交强险」；买车前按正文 1.1 的表格逐项核对合格证参数。</p>
+<p><strong>结果</strong>：行政拘留 2 日、罚款 1000 元，车无牌无险照旧上不了路。首例只是开始——电摩按机动车管，是全国各地交警的统一口径。</p>
+<h2 id="sec-2">案例 3：倒手 6 次的改装电动车充电爆炸，18 岁车主身亡，前车主和改装者连带赔偿 52.7 万元</h2>
+<ul>
+<li>来源：<a href="https://www.chinanews.com.cn/sh/2025/01-15/10353457.shtml">中国新闻网（来源：法治日报）：倒手 6 次的电动自行车爆炸致车主死亡 谁来担责？（2025-01-15）</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年，赖某向冯某购买电动自行车，并委托冯某更换电池、电池控制器、车灯等零件，属非法拼装改装。此后这辆车经历 6 次转卖、7 人使用：赖某→程某（6000 元）→陈某→张某→卢某→蒋某→小磊，中间卢某还受蒋某之托花 1000 余元到维修店修理电池、更换保护板。2022 年 10 月 3 日，蒋某通过二手平台以 6000 元把车卖给当时未满 18 岁的小磊。10 月 15 日凌晨 1 时左右，车辆在小磊家中一楼客厅充电时发生爆炸，小磊全身大面积二、三度烧伤超过体表 90% 并伴呼吸道烧伤，入院后休克、多脏器衰竭，约两天后在转院救护车上死亡。泰兴市消防救援大队认定起火点位于车座下方电池处，不能排除电池故障所致。泰兴市人民法院一审认定：小磊明知是拼装车仍购买、违规在客厅充电且处置不当，自担 60% 责任；改装者冯某和各前车主共 7 人对车辆自燃均有过错，连带承担 40%。泰州市中级人民法院二审维持原判，7 名被告连带赔偿总损失约 130 余万元中的 40%，即 52.7 万余元。</p>
+<p><strong>哪一步走错</strong>：一辆被非法改装过、倒手 6 次的车，每一手买家都只问价钱、不查合格证和改装痕迹，每一手卖家都抱着「我骑的时候没出事」的侥幸把风险传给下家。小磊自己明知是拼装车还买、在客厅充电，是压垮他的最后一根稻草——但前 6 个人转走的每一段风险，最后都被法院追了回来。</p>
+<p><strong>正确做法</strong>：对应正文避坑提醒「改装限速：解除限速后刹车距离变长，事故责任和保险理赔都吃亏」；买二手车按正文 1.1「看车辆合格证上的『车辆类型』，不要听商家口头说」，电池、控制器被换过的车直接放弃；按 Q6 的口径，充电只用室外集中充电设施，电池不进客厅。</p>
+<p><strong>结果</strong>：7 名被告连带赔偿 52.7 万余元，一条未满 18 岁的生命。改装一次、转卖一次，法律责任就跟着传一次——二手电动车的价签里，从来不含这条命的价格。</p>
+<hr>
+<p>以上案例对应正文的三条底线：电池只进充电棚、不进楼不入户，入室的代价写在这份判决书里；买车看合格证分清电动自行车和电动摩托车，该考证考证、该上牌上牌、该买交强险买交强险；改装车和来路不明的二手车不碰，充电用室外集中设施。电动车上路的每一项手续，都是在给自己和邻居留活路。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>

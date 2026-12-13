@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%23d9edbd'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='18' font-weight='bold' fill='%231e3a2b' text-anchor='middle'%3E一%3C/text%3E%3C/svg%3E">
+<title>C-14 第一次缴灵活就业社保 · 案例复盘 · 人生第一次</title>
+<style>
+  :root {
+    --green-900: #1E3A2B;
+    --green-800: #284B37;
+    --green-700: #34644A;
+    --green-link: #2F6B3F;
+    --lime: #D9EDBD;
+    --green-soft: #E6F1D4;
+    --paper: #FBFAF5;
+    --card: #FFFFFF;
+    --ink: #22301F;
+    --muted: #5D6B5A;
+    --line: #E7E3D6;
+    --serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 15.5px;
+  }
+  a { color: var(--green-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; border-radius: 4px; }
+
+  .topbar {
+    background: var(--green-900);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 6px 20px rgba(21, 42, 29, .18);
+  }
+  .topbar-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    color: #fff; text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px; height: 30px;
+    display: grid; place-content: center;
+    background: var(--lime); color: var(--green-900);
+    border-radius: 9px;
+    font-family: var(--serif); font-size: 15px; font-weight: 700;
+  }
+  .brand strong { font-size: 14.5px; letter-spacing: .02em; }
+  .topbar-in > .home {
+    margin-left: auto;
+    color: #D8E6CF; text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .topbar-in > .home:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+  .page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
+
+  .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+  .crumbs a { color: var(--muted); }
+
+  h1.post-title {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    font-weight: 800;
+    margin: 6px 0 14px;
+    letter-spacing: .01em;
+  }
+
+  .meta-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2.5px 11px;
+    white-space: nowrap;
+  }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.status-verified { color: var(--green-700); background: var(--green-soft); border-color: #D5E4BC; }
+  .chip.status-draft { color: #A05A14; background: #F7ECD9; border-color: #EBD9B4; }
+  .chip.status-stale, .chip.status-disputed { color: #B0452F; background: #F9E7E1; border-color: #EBCDC4; }
+  .chip.risk-low b { color: #2E7D4F; }
+  .chip.risk-mid b { color: #A8690F; }
+  .chip.risk-high b { color: #B0452F; }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin: 16px 0 4px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .toc a {
+    font-size: 12.5px;
+    color: var(--green-800);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3.5px 12px;
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--green-soft); border-color: #D5E4BC; }
+
+  .content { margin-top: 10px; }
+  .content h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 40px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--green-700);
+    line-height: 1.4;
+    scroll-margin-top: 70px;
+  }
+  .content h3 { font-size: 16.5px; font-weight: 700; margin: 24px 0 8px; }
+  .content p { margin: 10px 0; }
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+  .content li input[type="checkbox"] { margin-right: 7px; accent-color: var(--green-700); }
+  .content blockquote {
+    margin: 14px 0;
+    padding: 12px 18px;
+    background: var(--green-soft);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 12px 12px 0;
+    color: #3A4A38;
+  }
+  .content blockquote p { margin: 4px 0; }
+  .content code {
+    background: #F0EDE2;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: .86em;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+  .content pre {
+    background: #1E3A2B;
+    color: #E8F0DC;
+    border-radius: 12px;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+  .content pre code { background: transparent; border: 0; color: inherit; padding: 0; word-break: normal; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  .content table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  .content th, .content td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .content th { background: var(--green-soft); color: var(--green-900); font-weight: 700; white-space: nowrap; }
+  .content tr:nth-child(even) td { background: #FAF8F0; }
+  .content td code { word-break: break-all; }
+  .content td a { word-break: break-all; }
+  .content td { min-width: 3.5em; }
+  .content hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+  .content img { max-width: 100%; border-radius: 12px; }
+
+  .neighbor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .neighbor a {
+    display: flex; flex-direction: column; gap: 3px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 16px;
+    text-decoration: none;
+    transition: border-color .15s ease;
+  }
+  .neighbor a:hover { border-color: var(--green-700); }
+  .neighbor a.next { text-align: right; }
+  .neighbor .dir { font-size: 11.5px; color: var(--muted); letter-spacing: .08em; }
+  .neighbor .name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+  .back-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--line);
+  }
+  .back-row a {
+    font-size: 13px;
+    color: var(--green-800);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 18px;
+    text-decoration: none;
+  }
+  .back-row a:hover { border-color: var(--green-700); background: var(--green-soft); }
+
+  .ext-box {
+    margin-top: 36px;
+    padding: 15px 18px;
+    background: var(--green-soft);
+    border-radius: 14px;
+  }
+
+  .ext-box h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--green-900); }
+
+  .ext-box a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--green-link);
+    text-decoration: none;
+  }
+
+  .ext-box a:hover { text-decoration: underline; }
+
+  footer.site {
+    background: var(--green-900);
+    color: #B9CFBB;
+    padding: 26px 0 34px;
+  }
+  .footer-in {
+    width: min(880px, calc(100% - 32px));
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between;
+    font-size: 12px;
+  }
+  footer.site a { color: #A8C79B; }
+
+  @media (max-width: 560px) {
+    .neighbor { grid-template-columns: 1fr; }
+    .neighbor a.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">一</span><strong>人生第一次</strong></a>
+    <a class="home" href="../index.html">检索全部条目</a>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="crumbs"><a href="../index.html">检索首页</a> · <a href="../README.html">总目录</a></nav>
+  <h1 class="post-title">C-14 第一次缴灵活就业社保 · 案例复盘</h1>
+  
+  <nav class="toc" aria-label="本页目录"><a href="#sec-0">案例 1：人力公司虚构劳动关系替孕妇「挂靠」参保，骗取生育津贴 249.16 万元，主犯获刑十年</a><a href="#sec-1">案例 2：空壳公司给 36 名孕产妇「代缴」生育保险，8 人诈骗罪获刑</a></nav>
+  <main class="content">
+
+<blockquote>
+<p>案例一来自国家医保局公布的骗取生育保险基金典型案例，案例二来自新华社报道的法院判决。教训部分对应 <a href="../book/03-%E5%B7%A5%E4%BD%9C%E4%B8%8E%E8%81%8C%E4%B8%9A/C-14-%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%BC%B4%E7%81%B5%E6%B4%BB%E5%B0%B1%E4%B8%9A%E7%A4%BE%E4%BF%9D.html">C-14 第一次缴灵活就业社保</a> 正文要点。</p>
+</blockquote>
+<h2 id="sec-0">案例 1：人力公司虚构劳动关系替孕妇「挂靠」参保，骗取生育津贴 249.16 万元，主犯获刑十年</h2>
+<ul>
+<li>来源：<a href="https://www.nhsa.gov.cn/art/2025/10/16/art_14_18218.html">国家医保局：骗取生育保险基金典型案例（第一期），2025-10-16</a></li>
+</ul>
+<p><strong>经过</strong>：2020 年 7 月起，湖北省大冶市禾顺人力资源有限公司以「代缴医保（含生育保险）」为名，为已怀孕但未参保的人员虚构劳动关系办参保。到 2022 年 11 月，这家公司名下累计参保 189 人，其中 127 人领取了住院分娩生育津贴，累计骗取生育津贴 249.16 万元；当地 16 名乡村医生和村妇联主任专门向公司介绍孕妇，成了「货源」。医保部门发现异常后移送公安机关，抓捕公司实际控制人和财务人员等 4 人，对 16 名介绍孕妇的乡村医生及村妇联主任采取刑拘、监视居住等强制措施。2025 年 4 月，大冶市人民法院判决：主犯张某某犯诈骗罪，判处有期徒刑十年，并处罚金 5 万元；从犯陈某某等 5 人分别判处有期徒刑二至三年、缓期执行，并处罚金。</p>
+<p><strong>哪一步走错</strong>：把「挂靠」包装成一项人力资源服务——公司出面、按月缴费、手续齐全，参保人看着一切都「正规」。但社保以单位职工身份参保的前提是真实劳动关系，没有劳动关系就是虚构参保条件，骗领的每一笔生育津贴都是社保基金的钱；介绍人也一样，一个电话牵线就可能变成诈骗罪共犯。</p>
+<p><strong>正确做法</strong>：正文避坑提醒「找中介挂靠代缴：虚构劳动关系挂靠公司缴社保，官方明令禁止，钱和年限都可能白搭。用个人身份参保，同样有效」——怀孕、待业都不是例外，按正文 2.1、2.2 的流程以灵活就业人员身份参加职工养老和职工医保，生育待遇按当地规定享受，一分服务费不用给中介，也担不了刑责。户籍顾虑先打 12333 确认（正文 30 秒速查「卡住找谁」）。</p>
+<p><strong>结果</strong>：主犯张某某获刑十年、罚金 5 万元，5 名从犯获刑二至三年缓刑；249.16 万元生育津贴属诈骗所得，16 名牵线搭桥的乡村医生和村妇联主任被采取刑事强制措施——「帮忙介绍」也要付出法律代价。</p>
+<h2 id="sec-1">案例 2：空壳公司给 36 名孕产妇「代缴」生育保险，8 人诈骗罪获刑</h2>
+<ul>
+<li>来源：<a href="http://www.xinhuanet.com/politics/2021-07/14/c_1127655710.htm">新华社（新华网 2021-07-14）：骗取生育补贴近百万！北京一公司 8 人被判刑</a></li>
+</ul>
+<p><strong>经过</strong>：2017 年 3 月至 2019 年 10 月，宋某（北京磐博企业管理有限公司法定代表人）组织李某、刘某、吴某等 7 名主管和员工，把北京成蹊科技有限公司——一家主营「代缴社保、报销生育津贴」的空壳公司——当成通道，为 36 名不具备参保条件的孕产妇虚构劳动关系，以成蹊公司职工名义向北京市朝阳区医疗保障局缴纳城镇职工生育保险，累计骗取生育津贴 98 万余元。2021 年 7 月 14 日，北京市朝阳区人民法院一审宣判：8 名被告人构成诈骗罪，判处有期徒刑三年六个月至九个月不等，并处相应罚金；宋某系自首、其余 7 人系从犯，依法减轻或从轻处罚，赃款案发后全部退还。</p>
+<p><strong>哪一步走错</strong>：孕产妇的算盘是「没工作缴不了职工社保，找公司挂靠几个月就能多领一笔生育津贴」；公司的算盘是按人头收服务费。双方都把「社保局能查到缴费记录」当护身符——可缴费记录恰恰就是虚构劳动关系的证据，参保名单一比对，谁是「突击参保、集中领取」一目了然。</p>
+<p><strong>正确做法</strong>：正文 30 秒速查第一条「先登记后缴费：参保登记找人社和医保部门，缴费找税务部门，顺序不能反」，正文 2.1 到 2.3 把整条正路写清了：掌上 12333 或社保经办机构办登记，电子税务局选档缴费，养老 20% 比例、医保待遇与职工一致。个人身份参保连续缴满当地规定月份，生育相关待遇按当地政策照样能享受，不需要任何「公司」。</p>
+<p><strong>结果</strong>：8 人获刑三年六个月至九个月，98 万余元全额退还；36 名挂靠的孕产妇没有劳动关系作支撑，待遇资格随之清零，还留下了参保造假的记录。</p>
+<hr>
+<p>以上案例对应正文的一条红线：灵活就业社保没有「代缴」这个选项——个人身份参保登记免费、渠道官方（掌上 12333、电子税务局），挂靠代缴则是虚构劳动关系的造假行为，轻则待遇清零、罚款两到五倍，重则诈骗罪获刑；给中介的服务费、给「介绍人」的感谢费，最后都变成了判决书里的诈骗金额。</p>
+
+  </main>
+  
+  
+  <div class="back-row"><a href="../index.html">← 返回检索首页</a><a href="../README.html">总目录</a></div>
+</div>
+
+<footer class="site">
+  <div class="footer-in">
+    <span>文字内容 CC BY 4.0 · 图片来自 Unsplash（<a href="../assets/CREDITS.html">来源与许可</a>）</span>
+    <span>内容不构成医疗、法律、投资建议 · 办事前以官方最新公告为准</span>
+  </div>
+</footer>
+</body>
+</html>
